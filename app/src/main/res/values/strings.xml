@@ -55,6 +55,10 @@
     <string name="lunch">Lunch</string>
     <string name="dinner">Dinner</string>
     <string name="snack">Snack</string>
+    <string name="legal_section">Health &amp; Privacy</string>
+    <string name="medical_disclaimer">GlucoCalculateur is a calculation aid. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Check the values of the foods you use and consult a healthcare professional for any medical advice, diagnosis or treatment.</string>
+    <string name="privacy_summary">Your foods, recipes and meals are stored on your device. The app sends them to no one.</string>
+    <string name="privacy_policy_link">Privacy policy</string>
     <string name="credits_section">Credits &amp; Info</string>
     <string name="version_label">Version: %1$s</string>
     <string name="github_link">Source code on GitHub</string>

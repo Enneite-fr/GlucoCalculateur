@@ -59,6 +59,9 @@ import com.example.glucocalculateur.ui.theme.Dimens
 import java.time.LocalDate
 
 private const val GITHUB_URL = "https://github.com/Enneite-fr/GlucoCalculateur"
+
+/** Politique de confidentialité publique : la même adresse est à déclarer dans Play Console. */
+private const val PRIVACY_URL = "$GITHUB_URL/blob/master/PRIVACY.md"
 private val CSV_TYPES = arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/octet-stream")
 private val JSON_TYPES = arrayOf("application/json", "text/plain", "application/octet-stream")
 
@@ -186,15 +189,27 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                 Hint(stringResource(R.string.export_json_subtitle))
             }
 
+            LegalCard()
+
             CreditsCard()
         }
+    }
+}
+
+/** Avertissement médical et politique de confidentialité, exigés dans l'application par Google Play. */
+@Composable
+private fun LegalCard() {
+    SettingsCard(title = stringResource(R.string.legal_section)) {
+        Text(stringResource(R.string.medical_disclaimer), style = MaterialTheme.typography.bodyMedium)
+        HorizontalDivider()
+        Text(stringResource(R.string.privacy_summary), style = MaterialTheme.typography.bodyMedium)
+        LinkButton(label = stringResource(R.string.privacy_policy_link), url = PRIVACY_URL)
     }
 }
 
 @Composable
 private fun CreditsCard() {
     val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
     val versionName = remember {
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -219,11 +234,18 @@ private fun CreditsCard() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(stringResource(R.string.technologies_list), style = MaterialTheme.typography.bodySmall)
-        TextButton(onClick = { runCatching { uriHandler.openUri(GITHUB_URL) } }) {
-            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
-            Spacer(Modifier.width(Dimens.spaceS))
-            Text(stringResource(R.string.github_link))
-        }
+        LinkButton(label = stringResource(R.string.github_link), url = GITHUB_URL)
+    }
+}
+
+/** Ouvre [url] dans le navigateur ; sans effet si aucun n'est installé. */
+@Composable
+private fun LinkButton(label: String, url: String) {
+    val uriHandler = LocalUriHandler.current
+    TextButton(onClick = { runCatching { uriHandler.openUri(url) } }) {
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
+        Spacer(Modifier.width(Dimens.spaceS))
+        Text(label)
     }
 }
 
