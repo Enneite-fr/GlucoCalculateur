@@ -58,9 +58,15 @@
     <string name="lunch">Déjeuner</string>
     <string name="dinner">Diner</string>
     <string name="snack">Collation</string>
+    <string name="legal_section">Santé et confidentialité</string>
+    <string name="medical_disclaimer">GlucoCalculateur est une aide au calcul. Ce n\'est pas un dispositif médical : elle ne permet pas de diagnostiquer, traiter, guérir ou prévenir une maladie. Vérifiez les valeurs des aliments que vous utilisez et consultez un professionnel de santé pour tout avis médical, diagnostic ou traitement.</string>
+    <string name="privacy_summary">Vos aliments, recettes et repas sont enregistrés sur votre appareil. L\'application ne les envoie à personne.</string>
+    <string name="privacy_policy_link">Politique de confidentialité</string>
     <string name="credits_section">Crédits &amp; Infos</string>
     <string name="version_label">Version : %1$s</string>
     <string name="github_link">Code source sur GitHub</string>
+    <string name="food_data_source">Aliments fournis : sélection issue de la table de composition nutritionnelle des aliments Ciqual de l\'Anses, sous Licence Ouverte.</string>
+    <string name="ciqual_link">Table Ciqual</string>
     <string name="technologies_label">Technologies utilisées :</string>
     <string name="ai_designed_text">Cette application a été conçue entièrement à l\'aide d\'IA.</string>
     <string name="technologies_list">Kotlin, Jetpack Compose, Material 3, Room, Coroutines &amp; Flow</string>

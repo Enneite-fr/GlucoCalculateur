@@ -2,6 +2,9 @@ package com.example.glucocalculateur.data
 
 /**
  * Données initiales d'aliments intégrées à l'application.
+ *
+ * Source : Anses, table de composition nutritionnelle des aliments Ciqual, https://ciqual.anses.fr/
+ * (Licence Ouverte / Open Licence). La mention de la source est obligatoire.
  */
 val INITIAL_FOODS = listOf(
     FoodEntity(name = "Abricot, dénoyauté, cru", carbsPer100g = 9.01),

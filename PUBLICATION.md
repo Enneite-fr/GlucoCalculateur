@@ -67,11 +67,14 @@ Encoder la clé (PowerShell) puis coller le contenu du presse-papiers dans le se
    - **Sécurité des données** : aucune donnée collectée ni partagée ; données stockées uniquement sur l'appareil ;
    - **Classification du contenu**, **public cible** (adultes), **accès à l'application** (aucun identifiant requis),
      **publicités** (aucune) ;
-   - catégorie suggérée : *Santé et remise en forme* ou *Médecine*. Une application de calcul de glucides n'est pas
-     un dispositif médical, mais la console peut poser des questions sur les « applications de santé » : y répondre
-     en précisant qu'il s'agit d'un outil de calcul, sans diagnostic ni conseil médical.
-4. Fiche Play Store : description courte et longue, icône 512 × 512 (`app/src/main/ic_launcher-playstore.png`),
-   image de présentation 1024 × 500, au moins deux captures d'écran de téléphone.
+   - **Applications de santé** : cocher uniquement *Nutrition et gestion du poids* (Health & fitness) ;
+   - **Catégorie** : *Santé et remise en forme*, et non *Médecine* : Google réserve les applications médicales aux
+     [comptes d'organisation](https://support.google.com/googleplay/android-developer/answer/13634885).
+4. Fiche Play Store : description courte et longue, icône 512 × 512 (`docs/play-store/icone-512.png`), image de
+   présentation 1024 × 500 (`docs/play-store/image-presentation.png`), captures d'écran (`docs/captures`).
+   La description doit indiquer que l'application
+   [n'est pas un dispositif médical](https://support.google.com/googleplay/android-developer/answer/16679511) et
+   inviter à consulter un professionnel de santé.
 5. **Comptes personnels récents** : Google impose un **test fermé avec au moins 12 testeurs pendant 14 jours**
    avant de pouvoir publier en production. Commencer par la piste *Test fermé* (ou *Test interne* pour vous seul).
 

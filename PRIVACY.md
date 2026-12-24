@@ -1,30 +1,119 @@
-# Politique de confidentialité — GlucoCalculateur
+# Politique de confidentialité de GlucoCalculateur
 
-*Dernière mise à jour : 11 novembre 2026*
+🇫🇷 Français · 🇬🇧 [English](#privacy-policy-for-glucocalculateur)
 
-GlucoCalculateur est une application de calcul de glucides qui fonctionne entièrement sur votre appareil.
+*Dernière mise à jour : 24 décembre 2026*
 
-- **Aucune donnée collectée.** L'application ne collecte, ne transmet et ne vend aucune donnée personnelle.
-  Elle n'utilise ni compte, ni publicité, ni outil d'analyse ou de suivi.
-- **Stockage local.** Les aliments, recettes et repas que vous saisissez sont enregistrés uniquement sur votre
-  appareil. Ils peuvent être inclus dans la sauvegarde Android de votre appareil si vous l'avez activée.
-- **Import et export.** Les fichiers CSV et JSON ne sont lus ou écrits qu'à l'emplacement que vous choisissez,
-  à votre demande. L'application n'y accède pas autrement.
-- **Autorisations.** L'application ne demande aucune autorisation particulière (ni Internet, ni localisation,
-  ni contacts).
-- **Suppression.** Désinstaller l'application, ou effacer ses données dans les paramètres Android, supprime
-  toutes les données qu'elle contient.
+Cette politique concerne l'application Android GlucoCalculateur (`fr.enneite.glucocalculateur`), éditée par Enneite.
 
-L'application est un outil d'aide au calcul ; elle ne fournit ni diagnostic ni conseil médical.
+**En bref :** l'application fonctionne sur votre appareil. Son éditeur ne reçoit, ne consulte et ne vend aucune de vos données.
 
-Contact : via les [issues du dépôt GitHub](https://github.com/Enneite-fr/GlucoCalculateur/issues).
+## Données enregistrées par l'application
+
+L'application enregistre sur votre appareil ce que vous y saisissez :
+
+- les aliments et leurs glucides pour 100 g ;
+- les recettes, leurs ingrédients et leurs poids ;
+- les repas, avec leur nom, leur date, leur heure et leur composition ;
+- vos réglages (thème et langue).
+
+L'historique de vos repas peut donner des indications sur votre santé. Il sert uniquement à calculer et à afficher vos glucides dans l'application.
+
+L'application ne demande ni nom, ni adresse e-mail, ni compte.
+
+## Collecte et partage
+
+L'application n'envoie aucune donnée à son éditeur ni à des tiers. Elle ne contient ni publicité, ni outil de mesure d'audience, ni suivi. Elle ne demande pas l'autorisation d'accéder à Internet, à votre position, à vos contacts ou à vos photos.
+
+## Sauvegarde Android
+
+Si la sauvegarde est activée sur votre appareil, Android peut copier les données de l'application dans votre compte Google et les transférer lors d'un changement de téléphone. Cette sauvegarde est gérée par Android et par Google, selon les [règles de confidentialité de Google](https://policies.google.com/privacy). L'éditeur de l'application n'y a pas accès. Vous pouvez la désactiver dans les paramètres de votre appareil.
+
+## Import et export
+
+L'application lit ou crée un fichier CSV ou JSON uniquement quand vous le demandez, à l'emplacement que vous choisissez. Un fichier exporté n'est pas chiffré : vous décidez où le conserver et avec qui le partager.
+
+## Sécurité
+
+Les données sont enregistrées dans l'espace privé de l'application, auquel Android interdit l'accès aux autres applications. Le verrouillage de votre appareil contribue à les protéger.
+
+## Conservation et suppression
+
+Les données restent sur votre appareil jusqu'à ce que vous les supprimiez. Vous pouvez :
+
+- supprimer un aliment, une recette ou un repas dans l'application ;
+- tout effacer dans les paramètres Android de l'application, ou en la désinstallant.
+
+Les fichiers que vous avez exportés et les sauvegardes Android sont à supprimer séparément. L'éditeur ne détient aucune donnée et n'a donc rien à supprimer de son côté.
+
+## Liens externes
+
+Les paramètres de l'application contiennent des liens vers GitHub, qui s'ouvrent dans votre navigateur. GitHub applique alors sa propre politique de confidentialité.
+
+## Modifications
+
+Toute modification de cette politique est publiée sur cette page, avec sa date de mise à jour.
+
+## Contact
+
+Pour toute question sur vos données, écrivez à l'adresse e-mail indiquée sur la fiche de l'application dans Google Play, ou ouvrez une [demande sur GitHub](https://github.com/Enneite-fr/GlucoCalculateur/issues). Les demandes GitHub sont publiques : n'y indiquez aucune information de santé.
 
 ---
 
-# Privacy policy — GlucoCalculateur
+# Privacy policy for GlucoCalculateur
 
-GlucoCalculateur runs entirely on your device. It does not collect, transmit or sell any personal data, and uses
-no account, advertising, analytics or tracking. Foods, recipes and meals are stored only on your device (and in
-your Android device backup if enabled). CSV and JSON files are read or written only where you choose, when you
-ask. The app requests no special permissions. Uninstalling the app or clearing its data deletes everything it
-stores. The app is a calculation aid and does not provide medical advice or diagnosis.
+*Last updated: December 24, 2026*
+
+This policy covers the GlucoCalculateur Android app (`fr.enneite.glucocalculateur`), published by Enneite.
+
+**In short:** the app works on your device. Its publisher does not receive, view or sell any of your data.
+
+## Data stored by the app
+
+The app stores what you enter on your device:
+
+- foods and their carbs per 100 g;
+- recipes, their ingredients and their weights;
+- meals, with their name, date, time and contents;
+- your settings (theme and language).
+
+Your meal history may reveal information about your health. It is used only to calculate and display your carbs in the app.
+
+The app does not ask for a name, an email address or an account.
+
+## Collection and sharing
+
+The app sends no data to its publisher or to third parties. It contains no ads, analytics or tracking. It does not request permission to access the Internet, your location, your contacts or your photos.
+
+## Android backup
+
+If backup is turned on for your device, Android may copy the app's data to your Google Account and transfer it when you change phones. This backup is handled by Android and Google, under [Google's privacy policy](https://policies.google.com/privacy). The app's publisher has no access to it. You can turn it off in your device settings.
+
+## Import and export
+
+The app reads or creates a CSV or JSON file only when you ask, in the location you choose. Exported files are not encrypted: you decide where to keep them and who to share them with.
+
+## Security
+
+Data is stored in the app's private storage, which Android prevents other apps from accessing. Your device's screen lock helps protect it.
+
+## Retention and deletion
+
+Data stays on your device until you delete it. You can:
+
+- delete a food, recipe or meal in the app;
+- erase everything from the app's Android settings, or by uninstalling it.
+
+Files you exported and Android backups must be deleted separately. The publisher holds no data, so there is nothing to delete on its side.
+
+## External links
+
+The app's settings contain links to GitHub, which open in your browser. GitHub's own privacy policy then applies.
+
+## Changes
+
+Any change to this policy is published on this page, with its update date.
+
+## Contact
+
+For any question about your data, write to the email address shown on the app's Google Play listing, or open a [request on GitHub](https://github.com/Enneite-fr/GlucoCalculateur/issues). GitHub requests are public: do not include any health information.
