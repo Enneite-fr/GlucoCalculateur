@@ -180,7 +180,9 @@ while ($immobile -lt 2) {
         $message = "Repas affiché $($groupe.Count) fois à l'identique, récupéré une seule fois : $($groupe.Name)"
         if ($alertes -notcontains $message) { $alertes += $message }
     }
+    # Le bas de l'écran est couvert par la barre d'onglets, sauf en fin de liste où l'application laisse une marge.
     $limite = [int]($Hauteur * 0.75)
+    if ($immobile -gt 0) { $limite = $Hauteur }
     $vu = $ecran.Repas | Where-Object { -not $lus.Contains($_.Cle) -and $_.PointDate.Bas -lt $limite } | Select-Object -First 1
     $deplacement = [int]($Hauteur * 0.3)
     if ($vu) {
@@ -211,6 +213,10 @@ while ($immobile -lt 2) {
     Move-Liste $deplacement
     $ecran = Read-Ecran
     if ($ecran.Empreinte -eq $avant) { $immobile++ } else { $immobile = 0 }
+}
+
+foreach ($vu in $ecran.Repas) {
+    if (-not $lus.Contains($vu.Cle)) { $alertes += "Repas non lu : $($vu.Cle)" }
 }
 
 # --- Résultat ---
