@@ -59,7 +59,7 @@ Ce projet est entièrement réalisé avec l'aide de Google Gémini et Android St
 Cette application devait répondre à un besoin d'un proche je ne garanti donc aucun support dédié ni l'ajout de fonctionnalité dans le futur.
 
 ## Virus Total Scan
-SHA-256 : b100ee3b55a093e065086a56e40abe3e437f2a613c8c4dec24cf3fd4a51bb935
+SHA-256 (version 1.2.0) : 5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7
 
 # 🇬🇧 GlucoCalculator
 
@@ -125,7 +125,7 @@ This project was developed entirely using Google Gemini and Android Studio. I am
 This app was created to meet the needs of a loved one, so I cannot guarantee any dedicated support or future feature updates.
 
 ## VirusTotal Scan
-SHA-256: b100ee3b55a093e065086a56e40abe3e437f2a613c8c4dec24cf3fd4a51bb935
+SHA-256 (version 1.2.0): 5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7
 
 ## Publication
 
