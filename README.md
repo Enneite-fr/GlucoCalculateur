@@ -77,7 +77,7 @@ Pâte à pain;Eau;325
 
 GlucoCalculateur est une aide au calcul, pas un dispositif médical : elle ne donne ni diagnostic ni conseil sur les doses. Vérifiez les valeurs des aliments que vous utilisez et suivez les recommandations de votre équipe soignante.
 
-Ce projet est entièrement réalisé avec l'aide de Google Gemini et Android Studio. Je ne suis pas développeur. Cette application répond au besoin d'un proche : je ne garantis donc ni support dédié, ni ajout de fonctionnalités dans le futur.
+Ce projet est entièrement réalisé avec l'aide de Google Gemini puis de Claude Code. Je ne suis pas développeur. Cette application répond initialement au besoin d'un proche : je ne garantis donc ni support dédié, ni ajout de fonctionnalités dans le futur.
 
 Vos données : [politique de confidentialité](PRIVACY.md).
 
@@ -149,7 +149,7 @@ Bread dough;Water;325
 
 GlucoCalculateur is a calculation aid, not a medical device: it gives no diagnosis and no dosing advice. Check the values of the foods you use and follow your care team's recommendations.
 
-This project was developed entirely with the help of Google Gemini and Android Studio. I am not a developer. The app was created to meet the needs of a loved one, so I cannot guarantee dedicated support or future features.
+This project was developed entirely with the help of Google Gemini and Claude Code. I am not a developer. The app was created to meet the needs of a loved one, so I cannot guarantee dedicated support or future features.
 
 Your data: [privacy policy](PRIVACY.md).
 
