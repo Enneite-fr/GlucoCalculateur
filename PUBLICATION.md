@@ -100,13 +100,35 @@ Sans GitHub Actions : `./gradlew bundleRelease assembleRelease` en local, puis m
 Le changement d'identifiant (`com.example.glucocalculateur` → `fr.enneite.glucocalculateur`) fait de la version
 publiée une **nouvelle application** : elle s'installe à côté de l'ancienne, sans en reprendre les données.
 
-1. Dans l'ancienne application (version de test de la branche `optimisation` ou ultérieure) :
-   *Paramètres → Sauvegarde complète (JSON) → Exporter*. Ce fichier contient aliments, recettes **et repas**.
-2. Installer la nouvelle application, puis *Paramètres → Sauvegarde complète (JSON) → Importer* ce fichier.
-3. Vérifier les repas, puis désinstaller l'ancienne application.
+**Ne désinstallez pas l'ancienne application** et n'effacez pas ses données avant la dernière étape : ses repas
+n'existent que sur le téléphone.
 
-Les versions antérieures à la branche `optimisation` n'exportent pas les repas : seuls les aliments et recettes
-peuvent alors être repris.
+### 3.1 L'ancienne application n'exporte pas les repas (1.0.2 et antérieures)
+
+La sauvegarde JSON de ces versions ne contient que les aliments et les recettes. Il faut d'abord les mettre à jour
+avec la **version de transition** : l'application actuelle, construite sous l'ancien identifiant.
+
+1. Construire l'APK, avec **la clé qui a signé l'ancienne application** :
+   - sur GitHub : *Actions → Version de transition → Run workflow*, puis télécharger l'artefact
+     `GlucoCalculateur-transition`. Le workflow utilise les secrets de la section 1.3 et s'arrête si la clé n'est
+     pas celle de l'APK 1.0.2 ;
+   - ou en local : `./gradlew assembleRelease -PancienneApp`
+     (fichier `app/build/outputs/apk/release/app-release.apk`).
+2. Installer cet APK sur le téléphone, **par-dessus** l'ancienne application. Android doit proposer une *mise à jour*.
+   S'il refuse (« application non installée », conflit de signature), la clé est différente : s'arrêter là, rien
+   n'est perdu, et surtout ne pas désinstaller l'ancienne application pour contourner le refus.
+3. L'ouvrir (elle s'appelle désormais « Ancien GlucoCalculateur ») et vérifier que les repas sont là.
+
+### 3.2 Transférer les repas
+
+1. Si la nouvelle application contient déjà des données, y faire d'abord une sauvegarde JSON : l'import remplace les
+   aliments et recettes de même nom par ceux du fichier.
+2. Dans l'ancienne application : *Paramètres → Sauvegarde complète (JSON) → Exporter*. Ce fichier contient aliments,
+   recettes **et repas**.
+3. Dans la nouvelle application : *Paramètres → Sauvegarde complète (JSON) → Importer* ce fichier. Un second import
+   n'ajoute pas les repas en double.
+4. Vérifier les repas dans la nouvelle application, garder le fichier JSON en lieu sûr, puis seulement désinstaller
+   l'ancienne application.
 
 La version de développement (`debug`) porte l'identifiant `fr.enneite.glucocalculateur.debug` et s'installe à côté
 de la version publiée, sans la remplacer.
