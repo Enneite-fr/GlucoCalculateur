@@ -112,7 +112,12 @@ fun GlucoCalculateurTheme(
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            when {
+                needsTonalColorScheme() ->
+                    if (darkTheme) tonalDarkColorScheme(context) else tonalLightColorScheme(context)
+                darkTheme -> dynamicDarkColorScheme(context)
+                else -> dynamicLightColorScheme(context)
+            }
         }
         darkTheme -> DarkColors
         else -> LightColors
