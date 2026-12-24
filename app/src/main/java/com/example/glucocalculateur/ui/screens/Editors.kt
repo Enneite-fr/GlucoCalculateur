@@ -43,6 +43,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
+import com.example.glucocalculateur.data.FoodNames
 import com.example.glucocalculateur.data.MealItemDraft
 import com.example.glucocalculateur.data.MealLabels
 import com.example.glucocalculateur.data.MealWithItems
@@ -132,7 +133,7 @@ fun MealEditorScreen(
                 value = draft.name,
                 onValueChange = { draft = draft.copy(name = it) },
                 label = stringResource(R.string.meal_name_label),
-                showError = draft.name.isBlank()
+                error = stringResource(R.string.error_name_required).takeIf { draft.name.isBlank() }
             )
         }
         item {
@@ -204,18 +205,30 @@ fun MealEditorScreen(
     }
 }
 
-/** Éditeur plein écran d'une recette. */
+/**
+ * Éditeur plein écran d'une recette. Avec [duplicate], [recipe] sert de modèle à une nouvelle recette,
+ * qui doit porter un nom différent de toutes les recettes existantes.
+ */
 @Composable
 fun RecipeEditorScreen(
     recipe: RecipeWithComponents?,
+    duplicate: Boolean,
+    recipes: List<RecipeWithComponents>,
     foods: List<FoodEntity>,
     foodMap: Map<Long, FoodEntity>,
     onSave: (name: String, components: List<RecipeComponentDraft>) -> Unit,
     onClose: () -> Unit
 ) {
+    val context = LocalContext.current
     val initialDraft = rememberSaveable {
+        val sourceName = recipe?.recipe?.name.orEmpty()
         RecipeDraft(
-            name = recipe?.recipe?.name.orEmpty(),
+            name = if (duplicate) {
+                FoodNames.firstAvailable(
+                    context.getString(R.string.recipe_variant_name, sourceName),
+                    recipes.map { it.recipe.name }
+                )
+            } else sourceName,
             components = recipe?.components.orEmpty().map { RecipeComponentDraft(it.foodId, it.weightGrams) }
         )
     }
@@ -231,16 +244,26 @@ fun RecipeEditorScreen(
             Line(label = food?.name, weight = comp.weightGrams, carbsPer100g = food?.carbsPer100g)
         }
     }
-    val error = when {
+    val nameTaken = remember(draft.name, recipes, duplicate) {
+        duplicate && FoodNames.key(draft.name).let { key -> recipes.any { FoodNames.key(it.recipe.name) == key } }
+    }
+    val nameError = when {
         draft.name.isBlank() -> stringResource(R.string.error_name_required)
-        draft.components.isEmpty() -> stringResource(R.string.error_ingredients_required)
+        nameTaken -> stringResource(R.string.recipe_name_taken)
         else -> null
     }
+    val ingredientsError = stringResource(R.string.error_ingredients_required).takeIf { draft.components.isEmpty() }
 
     EditorScaffold(
-        title = stringResource(if (recipe == null) R.string.new_recipe_title else R.string.edit_recipe_title),
+        title = stringResource(
+            when {
+                duplicate -> R.string.duplicate_recipe_title
+                recipe == null -> R.string.new_recipe_title
+                else -> R.string.edit_recipe_title
+            }
+        ),
         isDirty = draft != initialDraft,
-        canSave = error == null,
+        canSave = nameError == null && ingredientsError == null,
         onSave = { onSave(draft.name.trim(), draft.components) },
         onClose = onClose,
         totalCarbs = lines.sumOf { lineCarbs(it.carbsPer100g, it.weight) ?: 0.0 },
@@ -251,14 +274,14 @@ fun RecipeEditorScreen(
                 value = draft.name,
                 onValueChange = { draft = draft.copy(name = it); nameTouched = true },
                 label = stringResource(R.string.recipe_name_label),
-                showError = nameTouched && draft.name.isBlank()
+                error = nameError.takeIf { nameTouched }
             )
         }
         compositionSection(
             title = R.string.ingredients_title,
             lines = lines,
             unknownLabel = unknown,
-            error = error.takeIf { draft.components.isEmpty() },
+            error = ingredientsError,
             onAdd = { showPicker = true },
             onEdit = { editingIndex = it },
             onRemove = { index ->
@@ -350,15 +373,13 @@ private fun EditorScaffold(
 }
 
 @Composable
-private fun NameField(value: String, onValueChange: (String) -> Unit, label: String, showError: Boolean) {
+private fun NameField(value: String, onValueChange: (String) -> Unit, label: String, error: String?) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
-        isError = showError,
-        supportingText = if (showError) {
-            { Text(stringResource(R.string.error_name_required)) }
-        } else null,
+        isError = error != null,
+        supportingText = error?.let { { Text(it) } },
         singleLine = true,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
         modifier = Modifier.fillMaxWidth()

@@ -60,6 +60,7 @@ fun RecipeScreen(
     foodMap: Map<Long, FoodEntity>,
     onCreateRecipe: () -> Unit,
     onEditRecipe: (RecipeWithComponents) -> Unit,
+    onDuplicateRecipe: (RecipeWithComponents) -> Unit,
     onDeleteRecipe: (RecipeWithComponents) -> Unit,
     countMealsUsingRecipe: suspend (Long) -> Int,
     onSettingsClick: () -> Unit,
@@ -120,6 +121,7 @@ fun RecipeScreen(
                 onClick = { expandedId = if (expanded) null else recipe.recipe.id },
                 onClickLabel = stringResource(if (expanded) R.string.collapse else R.string.show_details),
                 onEdit = { onEditRecipe(recipe) },
+                onDuplicate = { onDuplicateRecipe(recipe) },
                 onDelete = { toDeleteId = recipe.recipe.id },
                 expanded = expanded,
                 modifier = Modifier.animateItem()

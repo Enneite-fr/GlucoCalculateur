@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
@@ -75,7 +76,7 @@ fun AppCard(
 
 /**
  * Élément de liste : titre, sous-titre, valeur mise en avant (glucides) et menu d'actions
- * (Modifier / Supprimer). L'appui long est un raccourci vers « Modifier ».
+ * (Modifier / Dupliquer / Supprimer). L'appui long est un raccourci vers « Modifier ».
  */
 @Composable
 fun EntityListItem(
@@ -87,6 +88,7 @@ fun EntityListItem(
     onClick: (() -> Unit)? = null,
     onClickLabel: String? = null,
     onEdit: (() -> Unit)? = null,
+    onDuplicate: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null,
     expanded: Boolean = false,
     expandedContent: (@Composable ColumnScope.() -> Unit)? = null
@@ -132,8 +134,8 @@ fun EntityListItem(
                     )
                 }
             }
-            if (onEdit != null || onDelete != null) {
-                ActionsMenu(onEdit = onEdit, onDelete = onDelete)
+            if (onEdit != null || onDuplicate != null || onDelete != null) {
+                ActionsMenu(onEdit = onEdit, onDuplicate = onDuplicate, onDelete = onDelete)
             }
         }
         if (expandedContent != null) {
@@ -148,7 +150,7 @@ fun EntityListItem(
 }
 
 @Composable
-private fun ActionsMenu(onEdit: (() -> Unit)?, onDelete: (() -> Unit)?) {
+private fun ActionsMenu(onEdit: (() -> Unit)?, onDuplicate: (() -> Unit)?, onDelete: (() -> Unit)?) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
@@ -160,6 +162,13 @@ private fun ActionsMenu(onEdit: (() -> Unit)?, onDelete: (() -> Unit)?) {
                     text = { Text(stringResource(R.string.edit)) },
                     leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) },
                     onClick = { open = false; onEdit() }
+                )
+            }
+            if (onDuplicate != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.duplicate)) },
+                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+                    onClick = { open = false; onDuplicate() }
                 )
             }
             if (onDelete != null) {
