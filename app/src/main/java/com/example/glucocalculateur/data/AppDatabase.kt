@@ -37,8 +37,8 @@ abstract class AppDatabase : RoomDatabase() {
         private fun build(context: Context): AppDatabase =
             Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, NAME)
                 .addMigrations(MIGRATION_2_3)
-                // La version 1 n'a jamais été diffusée avec un schéma exporté : pas de migration possible.
-                .fallbackToDestructiveMigrationFrom(1)
+                // Pas de repli destructif : sans migration possible, mieux vaut échouer à l'ouverture
+                // que d'effacer les repas.
                 .addCallback(SeedCallback)
                 .build()
     }

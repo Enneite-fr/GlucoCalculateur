@@ -1,0 +1,64 @@
+# Version de transition : l'application actuelle sous l'ancien identifiant (com.example.glucocalculateur),
+# à installer par-dessus l'ancienne application pour en exporter les repas. Voir PUBLICATION.md, section 3.
+# À lancer à la main : Actions > Version de transition > Run workflow.
+name: Version de transition
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Certificat (SHA-256) qui signe l'APK 1.0.2 publié : Android n'accepte la mise à jour qu'avec la même clé.
+  OLD_APP_CERT: 8865ddb651874d72c48f7b34687b08b01a762387deb1db2e024f5162310ea337
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Restaurer la clé de signature
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "::error::Les secrets de signature ne sont pas définis (PUBLICATION.md, section 1.3)."
+            exit 1
+          fi
+          echo "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+
+      - name: Construire l'APK signé
+        env:
+          SIGNING_STORE_FILE: ${{ runner.temp }}/upload.jks
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease -PancienneApp
+
+      - name: Supprimer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - name: Vérifier que la clé est celle de l'ancienne application
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          CERTS=$("$APKSIGNER" verify --print-certs "$APK")
+          echo "$CERTS"
+          if ! grep -qi "SHA-256 digest: $OLD_APP_CERT" <<< "$CERTS"; then
+            echo "::error::Cette clé n'est pas celle de l'APK 1.0.2 : le téléphone refuserait la mise à jour. Ne pas désinstaller l'ancienne application ; retrouver la clé d'origine."
+            exit 1
+          fi
+          cp "$APK" GlucoCalculateur-transition.apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: GlucoCalculateur-transition
+          path: GlucoCalculateur-transition.apk

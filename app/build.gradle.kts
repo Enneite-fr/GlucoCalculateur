@@ -39,17 +39,26 @@ val signingProblem: String? = when {
     else -> null
 }
 
+/*
+ * Version de transition (-PancienneApp) : l'application actuelle sous l'identifiant d'origine. Installée par-dessus
+ * l'ancienne application, elle en ouvre la base et permet d'exporter les repas. Voir PUBLICATION.md, section 3.
+ */
+val transitionBuild = project.hasProperty("ancienneApp")
+
 android {
     namespace = "com.example.glucocalculateur"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "fr.enneite.glucocalculateur"
+        applicationId = if (transitionBuild) "com.example.glucocalculateur" else "fr.enneite.glucocalculateur"
+        // Les deux applications cohabitent sur le téléphone : leur nom doit les distinguer.
+        manifestPlaceholders["appLabel"] = if (transitionBuild) "Ancien GlucoCalculateur" else "@string/app_name"
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
         versionCode = 3
         versionName = "1.1.0"
+        if (transitionBuild) versionNameSuffix = "-transition"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
