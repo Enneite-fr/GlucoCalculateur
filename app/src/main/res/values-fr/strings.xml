@@ -65,6 +65,8 @@
     <string name="credits_section">Crédits &amp; Infos</string>
     <string name="version_label">Version : %1$s</string>
     <string name="github_link">Code source sur GitHub</string>
+    <string name="food_data_source">Aliments fournis : sélection issue de la table de composition nutritionnelle des aliments Ciqual de l\'Anses, sous Licence Ouverte.</string>
+    <string name="ciqual_link">Table Ciqual</string>
     <string name="technologies_label">Technologies utilisées :</string>
     <string name="ai_designed_text">Cette application a été conçue entièrement à l\'aide d\'IA.</string>
     <string name="technologies_list">Kotlin, Jetpack Compose, Material 3, Room, Coroutines &amp; Flow</string>

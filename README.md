@@ -4,7 +4,7 @@
 
 ## Français
 
-GlucoCalculateur est une application Android gratuite qui calcule les glucides de vos repas. Elle est pensée pour les personnes diabétiques qui comptent leurs glucides, par exemple pour adapter leurs doses d'insuline.
+GlucoCalculateur est une application Android gratuite qui calcule les glucides de vos repas. Elle est pensée pour les personnes diabétiques qui comptent leurs glucides.
 
 Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total de glucides et garde l'historique de vos repas. Tout reste sur votre téléphone, sans compte, sans publicité et sans connexion Internet.
 
@@ -21,7 +21,7 @@ Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total
 
 L'app a trois onglets :
 
-  - **Aliments** : une liste d'environ 500 aliments est fournie, avec leurs glucides pour 100 g. Vous pouvez les modifier et ajouter les vôtres.
+  - **Aliments** : une liste d'environ 500 aliments est fournie, avec leurs glucides pour 100 g. Elle est tirée de la [table Ciqual](https://ciqual.anses.fr/) de l'Anses. Vous pouvez les modifier et ajouter les vôtres.
   - **Recettes** : indiquez les ingrédients et leur poids, l'app calcule les glucides pour 100 g de la recette. Une recette se duplique pour en créer une variante.
   - **Repas** : ajoutez des aliments et des recettes avec leur poids. Le total se calcule au fur et à mesure, pour chaque repas et pour chaque jour.
 
@@ -75,7 +75,7 @@ Pâte à pain;Eau;325
 
 ### À savoir
 
-GlucoCalculateur est une aide au calcul, pas un dispositif médical : elle ne donne ni diagnostic ni conseil sur les doses. Vérifiez les valeurs des aliments que vous utilisez et suivez les recommandations de votre équipe soignante.
+GlucoCalculateur est une aide au calcul, pas un dispositif médical : elle ne donne ni diagnostic ni conseil médical. Vérifiez les valeurs des aliments que vous utilisez et suivez les recommandations de votre équipe soignante.
 
 Ce projet est entièrement réalisé avec l'aide de Google Gemini puis de Claude Code. Je ne suis pas développeur. Cette application répond initialement au besoin d'un proche : je ne garantis donc ni support dédié, ni ajout de fonctionnalités dans le futur.
 
@@ -83,7 +83,7 @@ Vos données : [politique de confidentialité](PRIVACY.md).
 
 ## English
 
-GlucoCalculateur is a free Android app that works out the carbohydrates in your meals. It is designed for people with diabetes who count carbs, for example to adjust their insulin doses.
+GlucoCalculateur is a free Android app that works out the carbohydrates in your meals. It is designed for people with diabetes who count carbs.
 
 Enter what you eat and how much of it: the app shows the total carbs and keeps a history of your meals. Everything stays on your phone, with no account, no ads and no Internet connection.
 
@@ -93,7 +93,7 @@ The [screenshots above](#français) show the app in French. You can switch it to
 
 The app has three tabs:
 
-  - **Food**: a list of about 500 foods is included, with their carbs per 100 g. You can edit them and add your own.
+  - **Food**: a list of about 500 foods is included, with their carbs per 100 g. It comes from the [Ciqual table](https://ciqual.anses.fr/) published by Anses, the French food safety agency. You can edit them and add your own.
   - **Recipes**: enter the ingredients and their weights, and the app works out the carbs per 100 g of the recipe. You can duplicate a recipe to create a variant.
   - **Meals**: add foods and recipes with their weights. The total is updated as you go, for each meal and each day.
 
@@ -147,7 +147,7 @@ Bread dough;Water;325
 
 ### Good to know
 
-GlucoCalculateur is a calculation aid, not a medical device: it gives no diagnosis and no dosing advice. Check the values of the foods you use and follow your care team's recommendations.
+GlucoCalculateur is a calculation aid, not a medical device: it gives no diagnosis and no medical advice. Check the values of the foods you use and follow your care team's recommendations.
 
 This project was developed entirely with the help of Google Gemini and Claude Code. I am not a developer. The app was created to meet the needs of a loved one, so I cannot guarantee dedicated support or future features.
 
@@ -162,3 +162,5 @@ SHA-256 : `5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7`
 ## Projet / Project
 
 Publier une nouvelle version / Publishing a new version : [PUBLICATION.md](PUBLICATION.md) · Licence / License : [GNU GPL v3](LICENSE)
+
+Aliments fournis / Included foods : Anses, table de composition nutritionnelle des aliments Ciqual, <https://ciqual.anses.fr/>, [Licence Ouverte / Open Licence](https://www.data.gouv.fr/pages/legal/licences/etalab-2.0).

@@ -62,6 +62,8 @@
     <string name="credits_section">Credits &amp; Info</string>
     <string name="version_label">Version: %1$s</string>
     <string name="github_link">Source code on GitHub</string>
+    <string name="food_data_source">Included foods: selected from the Ciqual nutritional composition table published by Anses, under the French Open Licence.</string>
+    <string name="ciqual_link">Ciqual table</string>
     <string name="technologies_label">Technologies used:</string>
     <string name="ai_designed_text">This application was designed entirely using AI.</string>
     <string name="technologies_list">Kotlin, Jetpack Compose, Material 3, Room, Coroutines &amp; Flow</string>

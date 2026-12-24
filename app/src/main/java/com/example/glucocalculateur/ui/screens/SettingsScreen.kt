@@ -62,6 +62,9 @@ private const val GITHUB_URL = "https://github.com/Enneite-fr/GlucoCalculateur"
 
 /** Politique de confidentialité publique : la même adresse est à déclarer dans Play Console. */
 private const val PRIVACY_URL = "$GITHUB_URL/blob/master/PRIVACY.md"
+
+/** Source des aliments fournis : sa mention est exigée par la Licence Ouverte. */
+private const val CIQUAL_URL = "https://ciqual.anses.fr/"
 private val CSV_TYPES = arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/octet-stream")
 private val JSON_TYPES = arrayOf("application/json", "text/plain", "application/octet-stream")
 
@@ -227,6 +230,9 @@ private fun CreditsCard() {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.secondary
         )
+        HorizontalDivider()
+        Text(stringResource(R.string.food_data_source), style = MaterialTheme.typography.bodyMedium)
+        LinkButton(label = stringResource(R.string.ciqual_link), url = CIQUAL_URL)
         HorizontalDivider()
         Text(
             stringResource(R.string.technologies_label),
