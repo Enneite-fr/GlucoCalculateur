@@ -10,6 +10,7 @@
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File outils\recuperer-repas.ps1
 #>
+[CmdletBinding()]
 param(
     [string]$Adb = "",
     [string]$Sortie = "gluco-repas.json"
@@ -73,6 +74,7 @@ function Read-Ecran {
     if (-not $xml.SelectSingleNode("//node[@package='$App']")) {
         throw "L'ancienne application n'est plus à l'écran. Relancez le script sans toucher au téléphone."
     }
+    Write-Verbose "$(Get-Date -Format HH:mm:ss) écran lu"
     $textes = @($xml.SelectNodes("//node[@text!='']"))
     $ecran = @{ Repas = @(); Liste = $null; Empreinte = (($textes | ForEach-Object { $_.GetAttribute("text") + $_.GetAttribute("bounds") }) -join "|") }
     foreach ($noeud in $textes) {
@@ -95,6 +97,7 @@ function Read-Ecran {
             Cadre    = ConvertTo-Cadre $carte.GetAttribute("bounds")
             PointDate = ConvertTo-Cadre $noeud.GetAttribute("bounds")
         }
+        Write-Verbose "  $($contenu -join ' / ') $($carte.GetAttribute('bounds')) liste $($liste.GetAttribute('bounds'))"
     }
     return $ecran
 }
@@ -107,6 +110,7 @@ function Move-Liste([int]$pixels) {
     $pixels = [Math]::Max($haut - $bas, [Math]::Min($bas - $haut, $pixels))
     if ($pixels -ge 0) { Invoke-Adb shell input swipe $x $bas $x ($bas - $pixels) 1000 | Out-Null }
     else { Invoke-Adb shell input swipe $x $haut $x ($haut - $pixels) 1000 | Out-Null }
+    Write-Verbose "défilement de $pixels"
     Start-Sleep -Milliseconds 400
 }
 
