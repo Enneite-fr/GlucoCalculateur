@@ -1,31 +1,56 @@
-# 🇫🇷 GlucoCalculateur
+# GlucoCalculateur
 
-Une application toute simple destinée aux personnes diabétiques pour leur permettre de calculer facilement et de suivre leur consommation de glucides.  
-L'idée est de proposer une alternative gratuite et facile d'utilisation pour calculer ses glucides et pouvoir adapter ses doses d'insulines.
+🇫🇷 [Français](#français) · 🇬🇧 [English](#english) · ⬇️ [Télécharger / Download](https://github.com/Enneite-fr/GlucoCalculateur/releases/latest)
 
-L'app fonctionne en 3 onglets:
-  - Ajout d'aliments de bases
-  - Ajout de recettes
-  - Ajout de repas
+## Français
 
-    
+GlucoCalculateur est une application Android gratuite qui calcule les glucides de vos repas. Elle est pensée pour les personnes diabétiques qui comptent leurs glucides, par exemple pour adapter leurs doses d'insuline.
+
+Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total de glucides et garde l'historique de vos repas. Tout reste sur votre téléphone, sans compte, sans publicité et sans connexion Internet.
+
 <div>
-  <img src="https://github.com/user-attachments/assets/e2d8f179-2311-4ff7-b4bd-5dd52c4d17f5" width="24%">
-  <img src="https://github.com/user-attachments/assets/e0b31fbd-7698-4690-ad51-d0c34d22eb40" width="24%">
-  <img src="https://github.com/user-attachments/assets/51bc3949-e3a7-45a5-b061-4636c4779108" width="24%">
-  <img src="https://github.com/user-attachments/assets/6d663465-9215-47b6-8c2a-83cac4f85497" width="24%">
-</div>  
+  <img src="docs/captures/repas.png" width="32%" alt="Les repas de la journée et leur total de glucides">
+  <img src="docs/captures/repas-composition.png" width="32%" alt="La composition d'un repas">
+  <img src="docs/captures/recettes.png" width="32%" alt="La liste des recettes et le détail des crêpes">
+  <img src="docs/captures/recette-dupliquer.png" width="32%" alt="La duplication d'une recette">
+  <img src="docs/captures/aliments.png" width="32%" alt="La recherche dans la liste des aliments">
+  <img src="docs/captures/theme-sombre.png" width="32%" alt="Les repas en thème sombre">
+</div>
 
-<br>
+### Comment ça marche
 
-## Import et export
+L'app a trois onglets :
+
+  - **Aliments** : une liste d'environ 500 aliments est fournie, avec leurs glucides pour 100 g. Vous pouvez les modifier et ajouter les vôtres.
+  - **Recettes** : indiquez les ingrédients et leur poids, l'app calcule les glucides pour 100 g de la recette. Une recette se duplique pour en créer une variante.
+  - **Repas** : ajoutez des aliments et des recettes avec leur poids. Le total se calcule au fur et à mesure, pour chaque repas et pour chaque jour.
+
+Exemple : pour 90 g de crêpes à 22,58 g de glucides pour 100 g, l'app affiche 20,32 g de glucides.
+
+**Astuce pour les recettes :** comptez aussi les ingrédients sans glucides, car leur poids compte dans le calcul. Si vous ajoutez de l'eau, créez un aliment « Eau » à 0 g de glucides.
+
+Dans les paramètres, vous pouvez choisir le thème clair ou sombre et la langue (français ou anglais).
+
+### Installation
+
+L'app fonctionne à partir d'Android 9.
+
+1. Sur votre téléphone, téléchargez le fichier `.apk` de la [dernière version](https://github.com/Enneite-fr/GlucoCalculateur/releases/latest).
+2. Ouvrez-le et, si Android le demande, autorisez l'installation depuis cette source.
+
+**Vous utilisez la version 1.0.2 ?** La nouvelle app s'installe à côté de l'ancienne et ne reprend pas ses données. Exportez vos aliments et vos recettes en JSON depuis les paramètres de l'ancienne, puis importez le fichier dans la nouvelle. La version 1.0.2 n'exporte pas les repas : gardez-la installée si vous voulez conserver votre historique.
+
+### Import et export
 
 Tout se passe dans les paramètres de l'app.
 
-### Aliments et recettes (CSV)
+#### Sauvegarde complète (JSON)
 
-L'import d'aliments ou de recettes par fichier CSV est faisable, vous pouvez utiliser le fichier de données disponible avec la version 1.0.2 comme point de départ ([DBglucides.csv](https://github.com/Enneite-fr/GlucoCalculateur/releases/download/v1.0.2/DBglucides.csv)).  
-Penser à créer un aliment neutre en glucides (l'eau par exemple) pour respecter les proportions lors de la création d'une recette.
+Elle regroupe les aliments, les recettes et les repas dans un seul fichier, pratique pour changer de téléphone. À l'import, les repas déjà présents ne sont pas ajoutés une deuxième fois.
+
+#### Aliments et recettes (CSV)
+
+Ces fichiers se modifient dans un tableur. Vous pouvez partir de [DBglucides.csv](https://github.com/Enneite-fr/GlucoCalculateur/releases/download/v1.0.2/DBglucides.csv), fourni avec la version 1.0.2.
 
 Aliments : `nom ; glucides pour 100 g`
 
@@ -48,50 +73,56 @@ Pâte à pain;Eau;325
   - Importez les aliments avant les recettes : une recette dont un ingrédient est inconnu est ignorée.
   - Un aliment ou une recette qui porte déjà le même nom est mis à jour.
 
-### Sauvegarde complète (JSON)
+### À savoir
 
-À partir de la version 1.1.0, la sauvegarde complète regroupe les aliments, les recettes et les repas dans un seul fichier, pratique pour changer de téléphone.  
-À l'import, les repas déjà présents ne sont pas ajoutés une deuxième fois.
+GlucoCalculateur est une aide au calcul, pas un dispositif médical : elle ne donne ni diagnostic ni conseil sur les doses. Vérifiez les valeurs des aliments que vous utilisez et suivez les recommandations de votre équipe soignante.
 
-## Attention
+Ce projet est entièrement réalisé avec l'aide de Google Gemini et Android Studio. Je ne suis pas développeur. Cette application répond au besoin d'un proche : je ne garantis donc ni support dédié, ni ajout de fonctionnalités dans le futur.
 
-Ce projet est entièrement réalisé avec l'aide de Google Gémini et Android Studio. Je ne suis pas développeur.  
-Cette application devait répondre à un besoin d'un proche je ne garanti donc aucun support dédié ni l'ajout de fonctionnalité dans le futur.
+Vos données : [politique de confidentialité](PRIVACY.md).
 
-## Virus Total Scan
-SHA-256 (version 1.2.0) : 5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7
+## English
 
-# 🇬🇧 GlucoCalculator
+GlucoCalculateur is a free Android app that works out the carbohydrates in your meals. It is designed for people with diabetes who count carbs, for example to adjust their insulin doses.
 
-A simple app designed for people with diabetes to help them easily calculate and track their carbohydrate intake.
-The idea is to offer a free, easy-to-use alternative for calculating carbohydrates and adjusting insulin doses.
+Enter what you eat and how much of it: the app shows the total carbs and keeps a history of your meals. Everything stays on your phone, with no account, no ads and no Internet connection.
 
-The app features three tabs:
-  - Add basic foods
-  - Add recipes
-  - Add meals
+The [screenshots above](#français) show the app in French. You can switch it to English in the settings, but the built-in food names are in French only.
 
-    
-<div>
-  <img src="https://github.com/user-attachments/assets/e2d8f179-2311-4ff7-b4bd-5dd52c4d17f5" width="24%">
-  <img src="https://github.com/user-attachments/assets/e0b31fbd-7698-4690-ad51-d0c34d22eb40" width="24%">
-  <img src="https://github.com/user-attachments/assets/51bc3949-e3a7-45a5-b061-4636c4779108" width="24%">
-  <img src="https://github.com/user-attachments/assets/6d663465-9215-47b6-8c2a-83cac4f85497" width="24%">
-</div>  
+### How it works
 
-<br>
+The app has three tabs:
 
+  - **Food**: a list of about 500 foods is included, with their carbs per 100 g. You can edit them and add your own.
+  - **Recipes**: enter the ingredients and their weights, and the app works out the carbs per 100 g of the recipe. You can duplicate a recipe to create a variant.
+  - **Meals**: add foods and recipes with their weights. The total is updated as you go, for each meal and each day.
 
-You can switch to English in the app settings.
+Example: for 90 g of crêpes at 22.58 g of carbs per 100 g, the app shows 20.32 g of carbs.
 
-## Import and Export
+**Recipe tip:** include carb-free ingredients too, because their weight counts in the calculation. If you add water, create a "Water" food with 0 g of carbs.
+
+In the settings, you can choose a light or dark theme and the language (French or English).
+
+### Installation
+
+The app runs on Android 9 and later.
+
+1. On your phone, download the `.apk` file from the [latest release](https://github.com/Enneite-fr/GlucoCalculateur/releases/latest).
+2. Open it and, if Android asks, allow installation from this source.
+
+**Using version 1.0.2?** The new app installs alongside the old one and does not take over its data. Export your foods and recipes as JSON from the old app's settings, then import the file into the new one. Version 1.0.2 does not export meals: keep it installed if you want to keep your history.
+
+### Import and export
 
 Everything is in the app settings.
 
-### Foods and recipes (CSV)
+#### Full backup (JSON)
 
-You can import foods or recipes via a CSV file; you can use the data file provided with version 1.0.2 as a starting point ([DBglucides.csv](https://github.com/Enneite-fr/GlucoCalculateur/releases/download/v1.0.2/DBglucides.csv), in French).  
-Consider creating a carbohydrate-neutral food (water, for example) to maintain the correct proportions when creating a recipe.
+It puts foods, recipes and meals in a single file, which is handy when changing phones. When importing, meals that are already there are not added a second time.
+
+#### Foods and recipes (CSV)
+
+You can edit these files in a spreadsheet. [DBglucides.csv](https://github.com/Enneite-fr/GlucoCalculateur/releases/download/v1.0.2/DBglucides.csv) (in French), provided with version 1.0.2, is a good starting point.
 
 Foods: `name ; carbs per 100 g`
 
@@ -114,19 +145,20 @@ Bread dough;Water;325
   - Import foods before recipes: a recipe with an unknown ingredient is skipped.
   - A food or recipe that already has the same name is updated.
 
-### Full backup (JSON)
+### Good to know
 
-From version 1.1.0, the full backup puts foods, recipes and meals in a single file, which is handy when changing phones.  
-When importing, meals that are already there are not added a second time.
+GlucoCalculateur is a calculation aid, not a medical device: it gives no diagnosis and no dosing advice. Check the values of the foods you use and follow your care team's recommendations.
 
-## Important Notice
+This project was developed entirely with the help of Google Gemini and Android Studio. I am not a developer. The app was created to meet the needs of a loved one, so I cannot guarantee dedicated support or future features.
 
-This project was developed entirely using Google Gemini and Android Studio. I am not a developer.
-This app was created to meet the needs of a loved one, so I cannot guarantee any dedicated support or future feature updates.
+Your data: [privacy policy](PRIVACY.md).
 
-## VirusTotal Scan
-SHA-256 (version 1.2.0): 5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7
+## Vérifier le fichier / Check the file
 
-## Publication
+`GlucoCalculateur-v1.2.0.apk` · [VirusTotal](https://www.virustotal.com/gui/file/5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7)
 
-Création de la clé, signature, publication automatique et mise en ligne sur le Play Store : voir [PUBLICATION.md](PUBLICATION.md). Politique de confidentialité : [PRIVACY.md](PRIVACY.md).
+SHA-256 : `5950e927438800faca33a75c8677192bdf0e3d329936ba4907bd4ecf2b7ad9d7`
+
+## Projet / Project
+
+Publier une nouvelle version / Publishing a new version : [PUBLICATION.md](PUBLICATION.md) · Licence / License : [GNU GPL v3](LICENSE)
