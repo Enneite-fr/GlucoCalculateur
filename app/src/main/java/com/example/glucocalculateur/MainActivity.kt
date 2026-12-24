@@ -108,8 +108,9 @@ sealed interface Editor : Parcelable {
     @Parcelize
     data class Meal(val mealId: Long?, val epochDay: Long) : Editor
 
+    /** Avec [duplicate], [recipeId] n'est que le modèle : l'enregistrement crée une nouvelle recette. */
     @Parcelize
-    data class Recipe(val recipeId: Long?) : Editor
+    data class Recipe(val recipeId: Long?, val duplicate: Boolean = false) : Editor
 }
 
 /** Dialogue d'aliment ouvert (création si [foodId] est nul). */
@@ -185,10 +186,12 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
                 if (current.recipeId == null || recipe != null) {
                     RecipeEditorScreen(
                         recipe = recipe,
+                        duplicate = current.duplicate,
+                        recipes = recipes,
                         foods = foods,
                         foodMap = foodMap,
                         onSave = { name, components ->
-                            viewModel.saveRecipe(current.recipeId, name, components)
+                            viewModel.saveRecipe(current.recipeId.takeUnless { current.duplicate }, name, components)
                             editor = null
                         },
                         onClose = { editor = null }
@@ -223,6 +226,7 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
                             foodMap = foodMap,
                             onCreateRecipe = { editor = Editor.Recipe(null) },
                             onEditRecipe = { editor = Editor.Recipe(it.recipe.id) },
+                            onDuplicateRecipe = { editor = Editor.Recipe(it.recipe.id, duplicate = true) },
                             onDeleteRecipe = { viewModel.deleteRecipe(it.recipe.id) },
                             countMealsUsingRecipe = viewModel::countMealsUsingRecipe,
                             onSettingsClick = { settingsOpen = true },
