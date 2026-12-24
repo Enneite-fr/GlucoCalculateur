@@ -188,7 +188,9 @@ while ($immobile -lt 2) {
     if ($vu) {
         $essais[$vu.Cle] = 1 + $essais[$vu.Cle]
         $marge = $vu.Cadre.Haut - $ecran.Liste.Haut - [int]($Hauteur * 0.06)
-        $rogne = $vu.Cadre.Bas -ge $ecran.Liste.Bas
+        $repas = ConvertTo-Repas $vu
+        # Le bas de la carte peut être hors de l'écran ou caché par la barre d'onglets.
+        $cache = $vu.Cadre.Bas -ge $ecran.Liste.Bas -or -not $repas.Coherent
         if ($vu.Details.Count -eq 0 -and $essais[$vu.Cle] -le 6) {
             # Appui court sur la date : déplie la carte (l'appui long, lui, ouvrirait la modification).
             $x = $vu.PointDate.Gauche + 20
@@ -198,12 +200,11 @@ while ($immobile -lt 2) {
             $ecran = Read-Ecran
             continue
         }
-        if ($rogne -and $marge -gt 40 -and $essais[$vu.Cle] -le 6) {
+        if ($cache -and $marge -gt 40 -and $essais[$vu.Cle] -le 6) {
             Move-Liste $marge
             $ecran = Read-Ecran
             continue
         }
-        $repas = ConvertTo-Repas $vu
         $lus[$vu.Cle] = $repas.Json
         if (-not $repas.Coherent) { $alertes += "À vérifier (détail incomplet ou total différent) : $($vu.Cle)" }
         Write-Host ("{0,4}  {1}  {2}" -f $lus.Count, $vu.Date, $vu.Nom)

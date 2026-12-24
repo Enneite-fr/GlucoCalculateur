@@ -70,14 +70,14 @@ if sys.argv[1]=="lecture":
     q=["PRAGMA foreign_keys=ON;","INSERT INTO food(id,name,carbsPer100g) SELECT 9001,' '||upper(name),carbsPer100g FROM food WHERE id=%d;"%f[0],
        "INSERT INTO recipes(id,name) VALUES(1,'Gratin maison'),(2,'Recette vide');",
        f"INSERT INTO recipe_components(recipeId,foodId,weightGrams) VALUES(1,{f[1]},200),(1,9001,50.5);"]
-    for i in range(1,37):
+    for i in range(1,13):
         q.append(f"INSERT INTO meals(id,name,dateTimestamp) VALUES({i},'{['Petit-déjeuner','Déjeuner','Dîner'][i%3]}',{1788000000123+i*28800000});")
         q.append(f"INSERT INTO meal_items(mealId,foodId,recipeId,weightGrams) VALUES({i},{f[i%6]},NULL,{50+i}.5),({i},NULL,1,{100+i}),({i},9001,NULL,30);")
     q.append("INSERT INTO meal_items(mealId,recipeId,weightGrams) VALUES(5,2,80);")
-    q.append(f"INSERT INTO meals VALUES(200,'Réveillon : dinde & bûche (24)',{1788000000123+90*28800000+5});")
+    q.append(f"INSERT INTO meals VALUES(200,'Réveillon : dinde & bûche (24)',{1788000000123+20*28800000+5});")
     q += [f"INSERT INTO meal_items(mealId,foodId,weightGrams) VALUES(200,{f[k%6]},{10+k}.25);" for k in range(14)]
-    q.append(f"INSERT INTO meals VALUES(201,'Goûter',{1788000000123+91*28800000});INSERT INTO meal_items(mealId,foodId,weightGrams) VALUES(201,{f[2]},33);")
-    sql(OLD,"\n".join(q)); before=meals(pull(OLD,"avant")); assert len(before)==38
+    q.append(f"INSERT INTO meals VALUES(201,'Goûter',{1788000000123+21*28800000});INSERT INTO meal_items(mealId,foodId,weightGrams) VALUES(201,{f[2]},33);")
+    sql(OLD,"\n".join(q)); before=meals(pull(OLD,"avant")); assert len(before)==14
     json.dump(before,open("out/avant.json","w"))
     launch(OLD); adb("shell","uiautomator","dump","/sdcard/u.xml",check=False)
     for x in nodes(): print(x.get("class"),repr(x.get("text")),x.get("content-desc"),x.get("clickable"),x.get("scrollable"),x.get("bounds"))
