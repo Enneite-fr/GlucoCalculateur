@@ -21,7 +21,8 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
     fun describe(jpeg: ByteArray, prompt: String): String {
         val photo = Base64.getEncoder().encodeToString(jpeg)
         val answer = if (isClaude) askClaude(photo, prompt) else askChatCompletions(photo, prompt)
-        return answer.takeIf { it.isNotBlank() } ?: throw PlateAnalysisException(Reason.OTHER)
+        // Certains modèles ouverts écrivent leur réflexion avant la réponse.
+        return answer.substringAfterLast("</think>").takeIf { it.isNotBlank() } ?: throw PlateAnalysisException(Reason.OTHER)
     }
 
     private fun askClaude(photo: String, prompt: String): String {
@@ -59,13 +60,22 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
         return message?.let(::textOf).orEmpty()
     }
 
-    /** Modèles proposés par le service, par ordre alphabétique. */
+    /** Modèles proposés par le service, par ordre alphabétique, sans ceux qu'il signale incapables de lire une image. */
     fun listModels(): List<String> {
         val data = (request(if (isClaude) "models?limit=1000" else "models", null) as? JSONObject)?.optJSONArray("data") ?: return emptyList()
-        return (0 until data.length())
-            .mapNotNull { data.optJSONObject(it)?.optString("id")?.removePrefix("models/")?.takeIf(String::isNotEmpty) }
+        val models = (0 until data.length()).mapNotNull(data::optJSONObject)
+        return models.filter(::mayReadImages).ifEmpty { models }
+            .mapNotNull { it.optString("id").removePrefix("models/").takeIf(String::isNotEmpty) }
             .distinct()
             .sorted()
+    }
+
+    /** Chaque service décrit les capacités à sa façon, ou pas du tout : dans le doute, le modèle est proposé. */
+    private fun mayReadImages(model: JSONObject): Boolean = when (val capabilities = model.opt("capabilities")) {
+        is JSONArray -> (0 until capabilities.length()).any { capabilities.optString(it) == "vision" }
+        is JSONObject -> capabilities.optJSONObject("image_input")?.optBoolean("supported", true)
+            ?: capabilities.optBoolean("vision", true)
+        else -> true
     }
 
     private fun textOf(message: JSONObject): String = when (val content = message.opt("content")) {
@@ -134,7 +144,7 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
         val root = if (json is JSONArray) json.optJSONObject(0) else json as? JSONObject
         val error = root?.opt("error")
         val message = when (error) {
-            is JSONObject -> error.optString("message")
+            is JSONObject -> error.optString("message").ifEmpty { error.optString("description") }
             is String -> error
             else -> root?.optString("message")
         }

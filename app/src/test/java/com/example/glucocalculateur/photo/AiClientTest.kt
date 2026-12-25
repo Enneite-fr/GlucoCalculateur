@@ -116,6 +116,30 @@ class AiClientTest {
     }
 
     @Test
+    fun hidesModelsThatCannotReadImages() {
+        val listed = client(
+            200,
+            """{"data":[{"id":"texte","capabilities":["chat"]},{"id":"lumo","capabilities":["chat","vision"]},
+                {"id":"sourd","capabilities":{"vision":false}},{"id":"mistral","capabilities":{"vision":true}},
+                {"id":"ancien","capabilities":{"image_input":{"supported":false}}},{"id":"inconnu"}]}"""
+        ).listModels()
+        assertEquals(listOf("inconnu", "lumo", "mistral"), listed)
+        // Si aucun modèle ne déclare la lecture d'images, l'utilisateur garde la liste entière.
+        assertEquals(listOf("a"), client(200, """{"data":[{"id":"a","capabilities":["chat"]}]}""").listModels())
+    }
+
+    @Test
+    fun ignoresReasoningAndReadsInfomaniakErrors() {
+        val answer = client(200, """{"choices":[{"message":{"content":"<think>pain ; cuit ; 1 ; 1</think>riz ; cuit ; 150 ; 28"}}]}""")
+            .describe(byteArrayOf(1), "")
+        assertEquals("riz ; cuit ; 150 ; 28", answer)
+        val error = failure {
+            client(401, """{"result":"error","error":{"code":"not_authorized","description":"Accès refusé"}}""").listModels()
+        }
+        assertEquals("Accès refusé", error.message)
+    }
+
+    @Test
     fun explainsErrorsWithoutShowingKey() {
         val error = failure { client(401, """{"error":{"message":"Bad key cle-secrete"}}""").listModels() }
         assertEquals(Reason.AUTH, error.reason)

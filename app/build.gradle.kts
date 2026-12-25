@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 8
-        versionName = "1.4.0"
+        versionCode = 9
+        versionName = "1.5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -122,6 +122,9 @@ dependencies {
     
     // Sauvegarde automatique planifiée
     implementation(libs.androidx.work.runtime)
+
+    // Gemini Nano, sur les téléphones compatibles
+    implementation(libs.mlkit.genai.prompt)
 
     // Room
     implementation(libs.androidx.room.runtime)

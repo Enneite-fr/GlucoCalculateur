@@ -29,7 +29,7 @@ class AiConnectionStore(context: Context) {
     fun find(provider: AiProvider): AiConnection? {
         val model = prefs.getString("${provider.name}_model", null) ?: return null
         val key = decrypt(prefs.getString("${provider.name}_key", null)) ?: return null
-        val baseUrl = if (provider == AiProvider.CUSTOM) prefs.getString("custom_url", null) ?: return null else provider.baseUrl
+        val baseUrl = urlKey(provider)?.let { prefs.getString(it, null) ?: return null } ?: provider.baseUrl
         return AiConnection(provider, baseUrl, key, model)
     }
 
@@ -40,7 +40,7 @@ class AiConnectionStore(context: Context) {
         prefs.edit {
             putString("${connection.provider.name}_key", encryptedKey)
             putString("${connection.provider.name}_model", connection.model)
-            if (connection.provider == AiProvider.CUSTOM) putString("custom_url", connection.baseUrl)
+            urlKey(connection.provider)?.let { putString(it, connection.baseUrl) }
             putString("active", connection.provider.name)
         }
         _active.value = connection
@@ -50,9 +50,16 @@ class AiConnectionStore(context: Context) {
         prefs.edit {
             remove("${provider.name}_key")
             remove("${provider.name}_model")
-            if (provider == AiProvider.CUSTOM) remove("custom_url")
+            urlKey(provider)?.let(::remove)
         }
         if (_active.value?.provider == provider) _active.value = null
+    }
+
+    /** Réglage qui contient l'adresse, quand elle dépend de l'utilisateur. */
+    private fun urlKey(provider: AiProvider): String? = when {
+        provider == AiProvider.CUSTOM -> "custom_url"
+        provider.needsProductId -> "${provider.name}_url"
+        else -> null
     }
 
     private fun readActive(): AiConnection? =

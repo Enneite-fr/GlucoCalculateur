@@ -177,6 +177,7 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
                             editor = null
                         },
                         preparePlate = viewModel::preparePlate,
+                        saveFood = viewModel::saveFoodNow,
                         onClose = { editor = null }
                     )
                 } else {
@@ -196,6 +197,8 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
                             viewModel.saveRecipe(current.recipeId.takeUnless { current.duplicate }, name, components)
                             editor = null
                         },
+                        preparePlate = viewModel::preparePlate,
+                        saveFood = viewModel::saveFoodNow,
                         onClose = { editor = null }
                     )
                 } else {

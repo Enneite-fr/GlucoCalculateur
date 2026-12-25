@@ -68,7 +68,10 @@ Encoder la clé (PowerShell) puis coller le contenu du presse-papiers dans le se
      pour le fonctionnement de l'application. Google appelle
      [« collecte »](https://support.google.com/googleplay/android-developer/answer/10787469) tout envoi hors de
      l'appareil, même si l'éditeur ne reçoit rien. L'envoi est déclenché par l'utilisateur vers l'IA qu'il a
-     connectée, cas que Google exclut du « partage ». Les autres données restent sur l'appareil ;
+     connectée, cas que Google exclut du « partage ». Les autres données restent sur l'appareil.
+     À partir de la version 1.5.0, suivre aussi la
+     [page de ML Kit](https://developers.google.com/ml-kit/android-data-disclosure) pour les informations techniques
+     envoyées à Google par Gemini Nano ;
    - **Contenu généré par IA** : vérifier dans la console si l'analyse de photo relève de la
      [règle de Google](https://support.google.com/googleplay/android-developer/answer/13985936), qui demande alors
      un moyen de signalement dans l'application ;

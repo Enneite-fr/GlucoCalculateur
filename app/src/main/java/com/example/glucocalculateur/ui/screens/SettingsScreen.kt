@@ -30,6 +30,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -41,7 +42,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -51,6 +55,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.glucocalculateur.R
+import com.example.glucocalculateur.photo.PhotoMeal
 import com.example.glucocalculateur.ui.AppLanguage
 import com.example.glucocalculateur.ui.GlucoCalculateurViewModel
 import com.example.glucocalculateur.ui.ThemeMode
@@ -77,6 +82,10 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
     BackHandler(onBack = onBack)
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     val language = remember { AppLanguage.current() }
+    val context = LocalContext.current
+    val photoAnalyzer = remember { PhotoMeal.analyzer(context) }
+    val connectedAi by photoAnalyzer.connectedTo.collectAsStateWithLifecycle()
+    var connectingAi by rememberSaveable { mutableStateOf(false) }
 
     val exportFoods = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri: Uri? ->
         uri?.let(viewModel::exportFoodsCsv)
@@ -174,6 +183,17 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                 Hint(stringResource(R.string.number_format_note))
             }
 
+            SettingsCard(title = stringResource(R.string.ai_section)) {
+                Text(
+                    connectedAi?.let { stringResource(R.string.ai_connected_to, it.name) } ?: stringResource(R.string.ai_none),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                OutlinedButton(onClick = { connectingAi = true }) {
+                    Text(stringResource(if (connectedAi == null) R.string.photo_connect else R.string.photo_change_ai))
+                }
+                Hint(stringResource(R.string.ai_section_hint))
+            }
+
             AndroidBackupCard()
 
             FolderBackupSection(viewModel)
@@ -215,6 +235,8 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
             CreditsCard()
         }
     }
+
+    if (connectingAi) photoAnalyzer.ConnectionScreen(onDone = { connectingAi = false })
 }
 
 /** Avertissement médical et politique de confidentialité, exigés dans l'application par Google Play. */

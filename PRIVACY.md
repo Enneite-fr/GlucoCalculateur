@@ -24,15 +24,16 @@ L'application ne demande ni nom, ni adresse e-mail, ni compte.
 
 ## Collecte et partage
 
-L'application n'envoie aucune donnée à son éditeur. Elle ne contient ni publicité, ni outil de mesure d'audience, ni suivi. Elle n'envoie rien à des tiers, sauf si vous utilisez l'analyse de photo décrite ci-dessous, seule fonction qui utilise l'accès à Internet. Elle ne demande pas l'autorisation d'accéder à votre position, à vos contacts ou à l'ensemble de vos photos.
+L'application n'envoie aucune donnée à son éditeur. Elle ne contient ni publicité, ni outil de mesure d'audience, ni suivi. Elle n'envoie rien à des tiers, sauf pour l'analyse de photo décrite ci-dessous, seule fonction qui utilise l'accès à Internet. Elle ne demande pas l'autorisation d'accéder à votre position, à vos contacts ou à l'ensemble de vos photos.
 
 ## Analyse de photo par une IA (facultative)
 
-Cette fonction est inactive tant que vous n'avez pas connecté une IA de votre choix : Google Gemini, OpenAI, Mistral, Claude (Anthropic) ou une adresse que vous saisissez.
+Cette fonction est inactive tant que vous n'avez pas connecté une IA de votre choix : Google Gemini, OpenAI, Claude (Anthropic), Mistral, Lumo (Proton), Infomaniak, Scaleway, OVHcloud, une adresse que vous saisissez ou Gemini Nano, intégré à certains téléphones.
 
-- **Ce qui est envoyé** : la photo que vous prenez ou choisissez, réduite et sans son lieu ni sa date, une consigne fixe et votre clé API. Vos aliments, vos recettes et l'historique de vos repas ne sont pas envoyés.
-- **À qui** : directement au service que vous avez connecté, sans passer par l'éditeur de l'application. Ce service traite la photo selon ses propres conditions, éventuellement hors de l'Union européenne. Certaines offres gratuites utilisent les données reçues pour améliorer leurs produits : consultez ses conditions avant de l'utiliser.
+- **Ce qui est envoyé** : la photo que vous prenez ou choisissez, réduite et sans son lieu ni sa date, la description que vous écrivez éventuellement, une consigne fixe et votre clé API. Vos aliments, vos recettes et l'historique de vos repas ne sont pas envoyés.
+- **À qui** : directement au service que vous avez connecté, sans passer par l'éditeur de l'application. Ce service traite la photo et la description selon ses propres conditions, éventuellement hors de l'Union européenne. Certaines offres gratuites utilisent les données reçues pour améliorer leurs produits : consultez ses conditions avant de l'utiliser.
 - **Sur votre appareil** : la photo prise depuis l'application est supprimée quand vous quittez l'écran d'analyse. La clé API est chiffrée et exclue des sauvegardes.
+- **Avec Gemini Nano** : la photo et la description sont analysées sur votre téléphone et n'en sortent pas. Le composant de Google utilisé, ML Kit, peut envoyer à Google des informations techniques sur l'appareil et l'utilisation de la fonction (modèle du téléphone, identifiants techniques, langue, durée, erreurs), sans la photo, la description ni la réponse. C'est aussi le cas quand l'écran de connexion vérifie si votre téléphone est compatible. Voir les [conditions de ML Kit](https://developers.google.com/ml-kit/terms).
 - **Pour arrêter** : touchez « Oublier cette clé » dans l'écran de connexion. Vous pouvez aussi révoquer la clé auprès du service.
 
 Évitez de photographier des personnes, une ordonnance ou tout autre document personnel. Une adresse en `http://`, non chiffrée, n'est acceptée que sur votre réseau local.
@@ -100,15 +101,16 @@ The app does not ask for a name, an email address or an account.
 
 ## Collection and sharing
 
-The app sends no data to its publisher. It contains no ads, analytics or tracking. It sends nothing to third parties unless you use the photo analysis described below, the only feature that uses Internet access. It does not request permission to access your location, your contacts or your whole photo library.
+The app sends no data to its publisher. It contains no ads, analytics or tracking. It sends nothing to third parties except for the photo analysis described below, the only feature that uses Internet access. It does not request permission to access your location, your contacts or your whole photo library.
 
 ## Photo analysis by an AI (optional)
 
-This feature is inactive until you connect an AI of your choice: Google Gemini, OpenAI, Mistral, Claude (Anthropic) or an address you enter.
+This feature is inactive until you connect an AI of your choice: Google Gemini, OpenAI, Claude (Anthropic), Mistral, Lumo (Proton), Infomaniak, Scaleway, OVHcloud, an address you enter or Gemini Nano, built into some phones.
 
-- **What is sent**: the photo you take or choose, reduced in size and without its location or date, a fixed instruction and your API key. Your foods, recipes and meal history are not sent.
-- **To whom**: directly to the service you connected, without going through the app's publisher. That service processes the photo under its own terms, possibly outside the European Union. Some free tiers use the data they receive to improve their products: read the service's terms before using it.
+- **What is sent**: the photo you take or choose, reduced in size and without its location or date, the description you may write, a fixed instruction and your API key. Your foods, recipes and meal history are not sent.
+- **To whom**: directly to the service you connected, without going through the app's publisher. That service processes the photo and description under its own terms, possibly outside the European Union. Some free tiers use the data they receive to improve their products: read the service's terms before using it.
 - **On your device**: a photo taken from the app is deleted when you leave the analysis screen. The API key is encrypted and excluded from backups.
+- **With Gemini Nano**: the photo and description are analyzed on your phone and do not leave it. The Google component used, ML Kit, may send Google technical information about the device and the use of the feature (phone model, technical identifiers, language, duration, errors), without the photo, the description or the answer. This also applies when the connection screen checks whether your phone is compatible. See the [ML Kit terms](https://developers.google.com/ml-kit/terms).
 - **To stop**: tap "Forget this key" on the connection screen. You can also revoke the key with the service.
 
 Avoid photographing people, prescriptions or other personal documents. An unencrypted `http://` address is accepted only on your local network.

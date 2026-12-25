@@ -23,18 +23,22 @@ object PhotoMeal {
 }
 
 private class ConnectedAnalyzer(private val store: AiConnectionStore) : PlateAnalyzer {
-    override val connectedTo: StateFlow<String?> = store.active
-        .map { it?.displayName }
-        .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, store.active.value?.displayName)
+    override val connectedTo: StateFlow<ConnectedAi?> = store.active
+        .map(::describe)
+        .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, describe(store.active.value))
 
-    override suspend fun analyze(photo: Bitmap): String {
+    override suspend fun analyze(photo: Bitmap, prompt: String): String {
         val connection = store.active.value ?: throw PlateAnalysisException(PlateAnalysisException.Reason.AUTH)
+        if (connection.provider == AiProvider.GEMINI_NANO) return GeminiNano.analyze(photo, prompt)
         return withContext(Dispatchers.IO) {
             // Réencodée depuis les pixels : ni lieu, ni date, ni modèle de téléphone ne partent avec la photo.
             val jpeg = ByteArrayOutputStream().also { photo.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
-            AiClient(connection).describe(jpeg, PlateAnswer.PROMPT)
+            AiClient(connection).describe(jpeg, prompt)
         }
     }
+
+    private fun describe(connection: AiConnection?): ConnectedAi? =
+        connection?.let { ConnectedAi(it.displayName, onDevice = it.provider == AiProvider.GEMINI_NANO) }
 
     @Composable
     override fun ConnectionScreen(onDone: () -> Unit) = AiConnectionScreen(store, onDone)

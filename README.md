@@ -6,7 +6,7 @@
 
 GlucoCalculateur est une application Android gratuite qui calcule les glucides de vos repas. Elle est pensée pour les personnes diabétiques qui comptent leurs glucides.
 
-Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total de glucides et garde l'historique de vos repas. Vos données restent sur votre téléphone, sans compte et sans publicité. L'app n'utilise Internet que si vous connectez une IA pour analyser vos photos de repas.
+Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total de glucides et garde l'historique de vos repas. Vos données restent sur votre téléphone, sans compte et sans publicité. L'app n'utilise Internet que pour l'analyse de photos par une IA, si vous l'activez.
 
 <div>
   <img src="docs/captures/repas.png" width="32%" alt="Les repas de la journée et leur total de glucides">
@@ -29,17 +29,21 @@ Exemple : pour 90 g de crêpes à 22,58 g de glucides pour 100 g, l'app affiche 
 
 **Astuce pour les recettes :** comptez aussi les ingrédients sans glucides, car leur poids compte dans le calcul. Si vous ajoutez de l'eau, créez un aliment « Eau » à 0 g de glucides.
 
-### Repas par photo (facultatif)
+### Repas et recettes par photo (facultatif)
 
-Une IA peut proposer les aliments d'une assiette et leur poids à partir d'une photo. Vous vérifiez chaque ligne, puis l'app calcule les glucides avec vos propres aliments. Un aliment absent de votre liste peut être créé, et l'assiette enregistrée comme recette.
+Une IA peut proposer les aliments d'un repas ou d'une recette et leur poids à partir d'une photo. Une description facultative, comme « riz complet, 150 g », l'aide à être plus juste. Vous vérifiez chaque ligne, puis l'app calcule les glucides avec vos propres aliments. Un aliment absent de votre liste peut être créé, et l'assiette enregistrée comme recette.
 
 L'app ne fournit pas d'IA : vous connectez la vôtre.
 
-1. Dans un repas, touchez *Analyser une photo*, puis *Connecter une IA*.
-2. Choisissez Google Gemini, OpenAI, Mistral, Claude ou une adresse personnelle compatible avec l'API d'OpenAI, comme [Ollama](https://ollama.com/).
-3. Collez votre clé API et choisissez un modèle qui accepte les images.
+1. Dans les réglages, touchez *Connecter une IA*.
+2. Choisissez un service :
+   - Google Gemini, OpenAI ou Claude ;
+   - un service européen : Mistral, Lumo (Proton), Infomaniak (l'hébergeur d'Euria), Scaleway ou OVHcloud ;
+   - Gemini Nano, sur les téléphones compatibles : il fonctionne sur l'appareil, sans clé, mais reconnaît moins bien les aliments ;
+   - une adresse personnelle compatible avec l'API d'OpenAI, comme [Ollama](https://ollama.com/).
+3. Sauf pour Gemini Nano, collez votre clé API et choisissez un modèle qui accepte les images.
 
-Gemini propose une offre gratuite limitée. Les autres services peuvent être payants, et un abonnement comme ChatGPT Plus ou Claude Pro ne comprend pas l'accès par clé API. La photo part directement au service choisi, sans son lieu ni sa date. La clé est conservée chiffrée sur le téléphone.
+Gemini propose une offre gratuite limitée. Les autres services peuvent être payants, et un abonnement comme ChatGPT Plus ou Claude Pro ne comprend pas l'accès par clé API. La photo et la description partent directement au service choisi, sans le lieu ni la date de la photo. Avec Gemini Nano, elles restent sur le téléphone. La clé est conservée chiffrée sur le téléphone.
 
 **L'IA se trompe, surtout sur les poids.** Pesez vos aliments chaque fois que possible et n'utilisez pas une estimation non vérifiée pour calculer une dose d'insuline.
 
@@ -129,7 +133,7 @@ Vos données : [politique de confidentialité](PRIVACY.md).
 
 GlucoCalculateur is a free Android app that works out the carbohydrates in your meals. It is designed for people with diabetes who count carbs.
 
-Enter what you eat and how much of it: the app shows the total carbs and keeps a history of your meals. Your data stays on your phone, with no account and no ads. The app uses the Internet only if you connect an AI to analyze your meal photos.
+Enter what you eat and how much of it: the app shows the total carbs and keeps a history of your meals. Your data stays on your phone, with no account and no ads. The app uses the Internet only for photo analysis by an AI, if you turn it on.
 
 The [screenshots above](#français) show the app in French. You can switch it to English in the settings, but the built-in food names are in French only.
 
@@ -145,17 +149,21 @@ Example: for 90 g of crêpes at 22.58 g of carbs per 100 g, the app shows 20.32 
 
 **Recipe tip:** include carb-free ingredients too, because their weight counts in the calculation. If you add water, create a "Water" food with 0 g of carbs.
 
-### Meals from a photo (optional)
+### Meals and recipes from a photo (optional)
 
-An AI can suggest the foods on a plate and their weights from a photo. You check every line, then the app works out the carbs from your own foods. A food missing from your list can be created, and the plate saved as a recipe.
+An AI can suggest the foods in a meal or recipe and their weights from a photo. An optional description, such as "brown rice, 150 g", helps it be more accurate. You check every line, then the app works out the carbs from your own foods. A food missing from your list can be created, and the plate saved as a recipe.
 
 The app does not include an AI: you connect your own.
 
-1. In a meal, tap *Analyze a photo*, then *Connect an AI*.
-2. Choose Google Gemini, OpenAI, Mistral, Claude or a personal address compatible with the OpenAI API, such as [Ollama](https://ollama.com/).
-3. Paste your API key and choose a model that accepts images.
+1. In the settings, tap *Connect an AI*.
+2. Choose a service:
+   - Google Gemini, OpenAI or Claude;
+   - a European service: Mistral, Lumo (Proton), Infomaniak (the company behind Euria), Scaleway or OVHcloud;
+   - Gemini Nano, on compatible phones: it runs on the device, without a key, but recognizes foods less well;
+   - a personal address compatible with the OpenAI API, such as [Ollama](https://ollama.com/).
+3. Except for Gemini Nano, paste your API key and choose a model that accepts images.
 
-Gemini has a limited free tier. The other services may charge you, and a subscription such as ChatGPT Plus or Claude Pro does not include API key access. The photo goes directly to the chosen service, without its location or date. The key is stored encrypted on the phone.
+Gemini has a limited free tier. The other services may charge you, and a subscription such as ChatGPT Plus or Claude Pro does not include API key access. The photo and description go directly to the chosen service, without the photo's location or date. With Gemini Nano, they stay on the phone. The key is stored encrypted on the phone.
 
 **The AI makes mistakes, especially on weights.** Weigh your food whenever you can, and do not use an unchecked estimate to work out an insulin dose.
 

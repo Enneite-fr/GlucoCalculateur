@@ -5,13 +5,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
@@ -22,6 +25,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -49,7 +53,7 @@ enum class SortOption(val labelRes: Int) {
 
 /**
  * Liste filtrable et triable : barre de recherche (sans accents ni casse), tri, état vide
- * et « aucun résultat ».
+ * et « aucun résultat ». Avec [onCreate], un bouton [createLabel] suit les résultats, même absents.
  */
 @Composable
 fun <T> SearchableList(
@@ -64,6 +68,8 @@ fun <T> SearchableList(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
     emptyContent: @Composable () -> Unit = {},
+    createLabel: String? = null,
+    onCreate: (() -> Unit)? = null,
     itemContent: @Composable LazyItemScope.(T) -> Unit
 ) {
     val locale = currentLocale()
@@ -86,7 +92,9 @@ fun <T> SearchableList(
             items.isEmpty() -> emptyContent()
             visible.isEmpty() -> EmptyState(
                 message = stringResource(R.string.no_results, query.trim()),
-                icon = Icons.Default.SearchOff
+                icon = Icons.Default.SearchOff,
+                actionLabel = createLabel,
+                onAction = onCreate
             )
             else -> LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -94,6 +102,15 @@ fun <T> SearchableList(
                 verticalArrangement = Arrangement.spacedBy(Dimens.spaceS)
             ) {
                 items(visible, key = key) { itemContent(it) }
+                if (createLabel != null && onCreate != null) {
+                    item {
+                        OutlinedButton(onClick = onCreate, modifier = Modifier.fillMaxWidth()) {
+                            Icon(Icons.Default.Add, contentDescription = null)
+                            Spacer(Modifier.width(Dimens.spaceS))
+                            Text(createLabel)
+                        }
+                    }
+                }
             }
         }
     }

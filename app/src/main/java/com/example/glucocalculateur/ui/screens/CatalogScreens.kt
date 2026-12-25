@@ -220,10 +220,11 @@ fun FoodDialog(
     food: FoodEntity?,
     foods: List<FoodEntity>,
     onSave: (id: Long?, name: String, carbsPer100g: Double) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    initialName: String = ""
 ) {
     val locale = currentLocale()
-    var name by rememberSaveable { mutableStateOf(food?.name.orEmpty()) }
+    var name by rememberSaveable { mutableStateOf(food?.name ?: initialName) }
     var carbsText by rememberSaveable {
         mutableStateOf(food?.carbsPer100g?.let { Formatter.formatNumber(it, locale) }.orEmpty())
     }

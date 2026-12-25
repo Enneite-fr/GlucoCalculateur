@@ -1,10 +1,31 @@
 package com.example.glucocalculateur.photo
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PlateAnswerTest {
+    @Test
+    fun promptIncludesOnlyAFilledDescription() {
+        assertFalse(PlateAnswer.prompt(PlateKind.MEAL, "  ").contains("Description"))
+        val hinted = PlateAnswer.prompt(PlateKind.MEAL, " riz complet, 150 g ")
+        assertTrue(hinted.endsWith("## Description\nriz complet, 150 g"))
+        val long = PlateAnswer.prompt(PlateKind.MEAL, "x".repeat(2_000)).substringAfterLast("\n")
+        assertEquals(PlateAnswer.MAX_DESCRIPTION_LENGTH, long.length)
+        assertTrue(PlateAnswer.prompt(PlateKind.RECIPE, "").contains("ingrédients de la recette"))
+    }
+
+    /** La lecture de la réponse dépend de ce format, quelle que soit la demande. */
+    @Test
+    fun everyPromptAsksForTheSameFormat() {
+        PlateKind.entries.forEach { kind ->
+            listOf("", "crêpes").forEach { description ->
+                assertTrue(PlateAnswer.prompt(kind, description).contains("\nnom ; état ; poids ; glucides\n"))
+            }
+        }
+    }
+
     @Test
     fun readsExpectedFormat() {
         assertEquals(
