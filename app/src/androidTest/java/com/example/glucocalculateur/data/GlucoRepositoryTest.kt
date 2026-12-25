@@ -8,6 +8,7 @@ import com.example.glucocalculateur.data.io.BackupComponent
 import com.example.glucocalculateur.data.io.BackupMeal
 import com.example.glucocalculateur.data.io.BackupMealItem
 import com.example.glucocalculateur.data.io.BackupRecipe
+import com.example.glucocalculateur.data.io.CsvCodec
 import com.example.glucocalculateur.data.io.FoodRow
 import com.example.glucocalculateur.data.io.ImportIssue
 import com.example.glucocalculateur.data.io.RecipeRow
@@ -138,6 +139,34 @@ class GlucoRepositoryTest {
         } finally {
             emptyDb.close()
         }
+    }
+
+    @Test
+    fun mealsCsvIsNotImportedTwiceAndLinksItsItems() = runBlocking {
+        val apple = addFood("Pomme", 12.0)
+        val puree = addFood("Purée", 14.0)
+        val recipe = repository.saveRecipe(null, "Purée", listOf(RecipeComponentDraft(apple, 100.0)))
+        // Horodatage à la milliseconde, que le CSV ne conserve pas.
+        repository.saveMeal(
+            null, "Goûter", 1_794_439_812_345L,
+            listOf(MealItemDraft.Food(puree, 50.0), MealItemDraft.Recipe(recipe, 150.0))
+        )
+        val header = List(7) { "Colonne" }
+        val meals = CsvCodec.parseMeals(
+            CsvCodec.writeMeals(repository.exportBackup().meals, header, ','), monthFirst = false
+        ).rows
+
+        val again = repository.importMeals(meals)
+        assertEquals(0, again.added)
+        assertEquals(1, again.alreadyPresent)
+
+        val original = repository.meals.first().single()
+        repository.deleteMeal(original.meal.id)
+        assertEquals(1, repository.importMeals(meals).added)
+        assertEquals(
+            listOf(MealItemDraft.Food(puree, 50.0), MealItemDraft.Recipe(recipe, 150.0)),
+            repository.meals.first().single().items.map { MealItemDraft.from(it) }
+        )
     }
 
     @Test

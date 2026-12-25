@@ -139,19 +139,17 @@ fun FloatingBottomBar(
 
 /** Rangée Exporter / Importer des paramètres. */
 @Composable
-fun ImportExportRow(onExport: () -> Unit, modifier: Modifier = Modifier, onImport: (() -> Unit)? = null) {
+fun ImportExportRow(onExport: () -> Unit, onImport: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
         OutlinedButton(onClick = onExport, modifier = Modifier.weight(1f), contentPadding = PaddingValues(Dimens.spaceM)) {
             Icon(Icons.Default.Download, contentDescription = null)
             Spacer(Modifier.width(Dimens.spaceS))
             Text(stringResource(R.string.export_btn))
         }
-        if (onImport != null) {
-            OutlinedButton(onClick = onImport, modifier = Modifier.weight(1f), contentPadding = PaddingValues(Dimens.spaceM)) {
-                Icon(Icons.Default.Upload, contentDescription = null)
-                Spacer(Modifier.width(Dimens.spaceS))
-                Text(stringResource(R.string.import_btn))
-            }
+        OutlinedButton(onClick = onImport, modifier = Modifier.weight(1f), contentPadding = PaddingValues(Dimens.spaceM)) {
+            Icon(Icons.Default.Upload, contentDescription = null)
+            Spacer(Modifier.width(Dimens.spaceS))
+            Text(stringResource(R.string.import_btn))
         }
     }
 }

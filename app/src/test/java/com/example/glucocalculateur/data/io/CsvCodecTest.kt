@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.ZoneId
+import java.util.Locale
 
 class CsvCodecTest {
 
@@ -84,6 +85,56 @@ class CsvCodecTest {
                 "2026-11-12;00:30;\"Dîner; tardif\";Pain;150;43,33;65\r\n" +
                 "2026-11-12;00:30;\"Dîner; tardif\";Ancien aliment;12,5;;\r\n",
             CsvCodec.writeMeals(meals, header, ',', ZoneId.of("Europe/Paris"))
+        )
+    }
+
+    private val paris = ZoneId.of("Europe/Paris")
+
+    private fun item(name: String, weight: Double, carbs: Double?) =
+        BackupMealItem(foodName = name, recipeName = name, label = name, carbsPer100g = carbs, weightGrams = weight)
+
+    @Test
+    fun exportedMealsAreReadBack() {
+        val meals = listOf(
+            BackupMeal("Dîner; tardif", 1_794_439_800_000L, listOf(item("Pain", 150.0, 43.33), item("Eau", 12.5, null))),
+            BackupMeal("Collation", 1_794_439_800_000L, listOf(item("Pomme", 100.0, 12.0)))
+        )
+        val header = listOf("Date", "Heure", "Repas", "Élément", "Poids", "Glucides pour 100 g", "Glucides")
+        val parsed = CsvCodec.parseMeals(CsvCodec.writeMeals(meals, header, ',', paris), monthFirst = false, zone = paris)
+        assertEquals(meals, parsed.rows)
+        assertTrue(parsed.issues.isEmpty())
+    }
+
+    @Test
+    fun mealDatesRewrittenBySpreadsheets() {
+        fun dates(text: String, monthFirst: Boolean) = CsvCodec.parseMeals(text, monthFirst, ZoneId.of("UTC")).rows
+            .map { java.time.Instant.ofEpochMilli(it.timestamp).toString() }
+
+        val ambiguous = "05/11/2026;12:30:00;Midi;Pomme;100"
+        assertEquals(listOf("2026-11-05T12:30:00Z"), dates(ambiguous, monthFirst = false))
+        assertEquals(listOf("2026-05-11T12:30:00Z"), dates(ambiguous, monthFirst = true))
+        // Une seule date sans ambiguïté fixe l'ordre de tout le fichier.
+        assertEquals(
+            listOf("2026-11-05T12:30:00Z", "2026-11-25T13:05:00Z"),
+            dates("$ambiguous\n25/11/26;1:05 PM;Midi;Pomme;100", monthFirst = true)
+        )
+        assertTrue(FileDates.isMonthFirst(Locale.US))
+        assertEquals(false, FileDates.isMonthFirst(Locale.FRANCE))
+    }
+
+    @Test
+    fun mealWithAnInvalidLineIsSkippedEntirely() {
+        val text = "Date;Heure;Repas;Élément;Poids;Glucides pour 100 g\n" +
+            "2026-11-11;12:30;Midi;Pomme;100;12\n" +
+            "2026-11-11;12:30;midi;Pain;abc;50\n" +
+            "2026-11-11;19:00;Soir;Riz;200;28\n" +
+            "2026-02-30;19:00;Soir;Riz;200;28\n" +
+            "2026-11-12;19:00;Soir;Riz;200;150"
+        val parsed = CsvCodec.parseMeals(text, monthFirst = false, zone = paris)
+        assertEquals(listOf(listOf(item("Riz", 200.0, 28.0))), parsed.rows.map { it.items })
+        assertEquals(
+            listOf(3 to ImportIssue.Type.INVALID_NUMBER, 5 to ImportIssue.Type.MALFORMED_LINE, 6 to ImportIssue.Type.INVALID_NUMBER),
+            parsed.issues.map { it.line to it.type }
         )
     }
 
