@@ -90,6 +90,9 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
     val importRecipes = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         uri?.let(viewModel::importRecipesCsv)
     }
+    val exportMeals = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri: Uri? ->
+        uri?.let(viewModel::exportMealsCsv)
+    }
     val exportBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         uri?.let(viewModel::exportBackup)
     }
@@ -182,6 +185,11 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                     onImport = { importRecipes.launch(CSV_TYPES) }
                 )
                 Hint(stringResource(R.string.recipe_csv_format_hint))
+            }
+
+            SettingsCard(title = stringResource(R.string.meal_csv_section)) {
+                ImportExportRow(onExport = { exportMeals.launch(exportFileName("meals", "csv")) })
+                Hint(stringResource(R.string.meal_csv_format_hint))
             }
 
             SettingsCard(title = stringResource(R.string.backup_json_section)) {

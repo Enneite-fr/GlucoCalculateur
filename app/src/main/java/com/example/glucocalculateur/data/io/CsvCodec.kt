@@ -1,9 +1,15 @@
 package com.example.glucocalculateur.data.io
 
 import com.example.glucocalculateur.data.FoodNames
+import com.example.glucocalculateur.domain.CarbCalculator
+import com.example.glucocalculateur.domain.DateUtils
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /**
  * CSV des aliments (« nom ; glucides pour 100 g ») et des recettes (« recette ; ingrédient ; poids »).
+ * Les repas sont seulement écrits, pour être consultés dans un tableur (une ligne par élément).
  * Fonctions pures : texte → lignes, lignes → texte.
  *
  * Lecture : séparateur `;` (ou tabulation), champs entre guillemets, virgule décimale,
@@ -44,7 +50,37 @@ object CsvCodec {
     fun writeRecipes(rows: List<RecipeRow>, header: List<String>, decimalSeparator: Char): String =
         write(header, rows.map { listOf(it.recipeName, it.foodName, FileNumbers.format(it.weightGrams, decimalSeparator)) })
 
+    /**
+     * Une ligne par élément de repas : date ; heure ; repas ; élément ; poids ; glucides pour 100 g ; glucides.
+     * La date (`2026-11-11`) et l'heure (`12:30`) sont celles du fuseau [zone], dans un format que les
+     * tableurs reconnaissent quelle que soit la langue. Les glucides sont arrondis à deux décimales, et
+     * laissés vides s'ils sont inconnus.
+     */
+    fun writeMeals(
+        meals: List<BackupMeal>,
+        header: List<String>,
+        decimalSeparator: Char,
+        zone: ZoneId = ZoneId.systemDefault()
+    ): String = write(header, meals.flatMap { meal ->
+        val date = DateUtils.localDate(meal.timestamp, zone).toString()
+        val time = DateUtils.localTime(meal.timestamp, zone).format(TIME_FORMAT)
+        meal.items.map { item ->
+            val carbs = item.carbsPer100g?.let { CarbCalculator.componentCarbs(it, item.weightGrams) }
+            listOf(
+                date,
+                time,
+                meal.name,
+                item.label.orEmpty(),
+                FileNumbers.format(item.weightGrams, decimalSeparator),
+                item.carbsPer100g?.let { FileNumbers.formatRounded(it, decimalSeparator) }.orEmpty(),
+                carbs?.let { FileNumbers.formatRounded(it, decimalSeparator) }.orEmpty()
+            )
+        }
+    })
+
     // --- Implémentation ---
+
+    private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
 
     private const val SEPARATOR = ';'
     private const val LINE_END = "\r\n"

@@ -3,6 +3,7 @@ package com.example.glucocalculateur.data.io
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.ZoneId
 
 class CsvCodecTest {
 
@@ -63,6 +64,27 @@ class CsvCodecTest {
         val recipes = listOf(RecipeRow("Gratin", "Crème", 200.0))
         val recipeText = CsvCodec.writeRecipes(recipes, listOf("R", "I", "P"), '.')
         assertEquals(recipes, CsvCodec.parseRecipes(recipeText).rows)
+    }
+
+    @Test
+    fun mealsAreWrittenOneLinePerItemInLocalTime() {
+        // 2026-11-11T23:30Z : déjà le lendemain à Paris.
+        val meals = listOf(
+            BackupMeal(
+                "Dîner; tardif", 1_794_439_800_000L,
+                listOf(
+                    BackupMealItem(recipeName = "Pain", label = "Pain", carbsPer100g = 130.0 / 3, weightGrams = 150.0),
+                    BackupMealItem(label = "Ancien aliment", weightGrams = 12.5)
+                )
+            )
+        )
+        val header = listOf("Date", "Heure", "Repas", "Élément", "Poids", "Glucides pour 100 g", "Glucides")
+        assertEquals(
+            "\uFEFFDate;Heure;Repas;Élément;Poids;Glucides pour 100 g;Glucides\r\n" +
+                "2026-11-12;00:30;\"Dîner; tardif\";Pain;150;43,33;65\r\n" +
+                "2026-11-12;00:30;\"Dîner; tardif\";Ancien aliment;12,5;;\r\n",
+            CsvCodec.writeMeals(meals, header, ',', ZoneId.of("Europe/Paris"))
+        )
     }
 
     @Test

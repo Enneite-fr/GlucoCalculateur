@@ -1,6 +1,7 @@
 package com.example.glucocalculateur.data.io
 
 import java.math.BigDecimal
+import java.math.RoundingMode
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
@@ -42,4 +43,8 @@ object FileNumbers {
     /** Écriture sans exposant ni zéros superflus, avec le séparateur décimal demandé. */
     fun format(value: Double, decimalSeparator: Char): String =
         BigDecimal.valueOf(value).stripTrailingZeros().toPlainString().replace('.', decimalSeparator)
+
+    /** Comme [format], arrondi à deux décimales : pour les valeurs calculées. */
+    fun formatRounded(value: Double, decimalSeparator: Char): String =
+        format(BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP).toDouble(), decimalSeparator)
 }
