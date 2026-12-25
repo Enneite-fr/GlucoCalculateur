@@ -142,7 +142,6 @@ fun WeightInputDialog(
     var touched by rememberSaveable { mutableStateOf(false) }
     val input = validateDecimal(text, max = MAX_WEIGHT_GRAMS, allowZero = false, touched = touched)
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
     val preview = (input as? DecimalInput.Valid)?.let { valid ->
         carbsPer100g?.let { formatCarbs(CarbCalculator.componentCarbs(it, valid.value)) }
@@ -153,6 +152,8 @@ fun WeightInputDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
+            // Dans le contenu du dialogue : à l'extérieur, le champ peut ne pas encore exister.
+            LaunchedEffect(Unit) { focusRequester.requestFocus() }
             DecimalField(
                 value = text,
                 onValueChange = { text = it; touched = true },
