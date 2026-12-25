@@ -26,7 +26,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.MealItemDraft
-import com.example.glucocalculateur.photo.PlateAnalysis
 import com.example.glucocalculateur.photo.PlateAnalyzer
 import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateSource
@@ -52,7 +51,7 @@ class PhotoMealScreenTest {
         @Composable
         override fun ConnectionScreen(onDone: () -> Unit) = Unit
         override suspend fun analyze(photo: Bitmap) =
-            PlateAnalysis("riz blanc ; cuit ; 150 ; 28\nsteak haché ; cuit ; 100 ; 1", "simulé", 1200)
+            "riz blanc ; cuit ; 150 ; 28\nsteak haché ; cuit ; 100 ; 1"
     }
 
     private fun string(id: Int, vararg args: Any) = rule.activity.getString(id, *args)

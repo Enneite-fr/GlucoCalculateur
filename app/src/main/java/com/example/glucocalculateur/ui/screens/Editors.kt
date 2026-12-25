@@ -156,13 +156,11 @@ fun MealEditorScreen(
                 }
             }
         }
-        if (photoAnalyzer != null) {
-            item {
-                OutlinedButton(onClick = { showPhoto = true }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
-                    Spacer(Modifier.width(Dimens.spaceS))
-                    Text(stringResource(R.string.photo_analyze))
-                }
+        item {
+            OutlinedButton(onClick = { showPhoto = true }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
+                Spacer(Modifier.width(Dimens.spaceS))
+                Text(stringResource(R.string.photo_analyze))
             }
         }
         compositionSection(
@@ -186,7 +184,7 @@ fun MealEditorScreen(
             onDone = { showPicker = false }
         )
     }
-    if (showPhoto && photoAnalyzer != null) {
+    if (showPhoto) {
         PhotoMealScreen(
             analyzer = photoAnalyzer,
             foods = foods,

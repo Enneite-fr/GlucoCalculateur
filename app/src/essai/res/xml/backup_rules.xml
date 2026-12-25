@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Copie des règles de l'application, qui exclut aussi les clés des IA connectées. -->
-<!-- Sauvegarde Android jusqu'à la version 11 : tout est inclus, sauf ce qui est exclu ici. -->
-<full-backup-content>
-    <!-- Dossier de sauvegarde choisi : l'autorisation d'accès ne suit pas sur un autre téléphone. -->
-    <exclude domain="sharedpref" path="auto_backup.xml" />
-    <exclude domain="sharedpref" path="connexion_ia.xml" />
-</full-backup-content>

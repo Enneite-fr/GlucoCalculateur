@@ -2,7 +2,6 @@ package com.example.glucocalculateur.ui.screens
 
 import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
@@ -75,14 +74,12 @@ import com.example.glucocalculateur.data.RecipeWithComponents
 import com.example.glucocalculateur.data.io.CsvCodec
 import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.photo.FoodMatcher
-import com.example.glucocalculateur.photo.PhotoTrialLog
 import com.example.glucocalculateur.photo.PlateAnalysisException
 import com.example.glucocalculateur.photo.PlateAnalyzer
 import com.example.glucocalculateur.photo.PlateAnswer
 import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateSource
 import com.example.glucocalculateur.photo.RecognizedFood
-import com.example.glucocalculateur.photo.TrialLogLine
 import com.example.glucocalculateur.ui.Formatter
 import com.example.glucocalculateur.ui.components.CarbTotalBar
 import com.example.glucocalculateur.ui.components.DecimalField
@@ -95,7 +92,6 @@ import com.example.glucocalculateur.ui.components.validateDecimal
 import com.example.glucocalculateur.ui.currentLocale
 import com.example.glucocalculateur.ui.formatCarbsPer100g
 import com.example.glucocalculateur.ui.formatGrams
-import com.example.glucocalculateur.ui.formatNumber
 import com.example.glucocalculateur.ui.theme.Dimens
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -104,26 +100,20 @@ import kotlinx.parcelize.Parcelize
 import java.io.File
 import java.io.IOException
 
-/** Ligne à vérifier. [seen] est nul pour un aliment ajouté à la main ; [removed] garde sa trace dans le journal. */
+/** Ligne à vérifier. [seen] est nul pour un aliment ajouté à la main. */
 @Parcelize
 private data class PlateLine(
     val seen: RecognizedFood?,
     val source: PlateSource?,
     val ambiguous: Boolean = false,
     val weightGrams: Double?,
-    val weightChecked: Boolean = false,
-    val removed: Boolean = false
+    val weightChecked: Boolean = false
 ) : Parcelable {
     val complete get() = source != null && weightGrams != null
 }
 
 @Parcelize
-private data class PlateResult(
-    val lines: List<PlateLine>,
-    val answer: String,
-    val model: String,
-    val durationMillis: Long
-) : Parcelable
+private data class PlateResult(val lines: List<PlateLine>) : Parcelable
 
 /** Aliment ou recette de l'application, candidat au rapprochement. */
 private data class Candidate(val source: PlateSource, val name: String, val carbsPer100g: Double)
@@ -146,7 +136,6 @@ fun PhotoMealScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val trialLog = remember { PhotoTrialLog(context) }
 
     var photo by rememberSaveable { mutableStateOf<Uri?>(null) }
     var result by rememberSaveable { mutableStateOf<PlateResult?>(null) }
@@ -161,7 +150,6 @@ fun PhotoMealScreen(
     var asRecipe by rememberSaveable { mutableStateOf(false) }
     var recipeName by rememberSaveable { mutableStateOf("") }
     var confirmClose by rememberSaveable { mutableStateOf(false) }
-    var logEmpty by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
 
     val candidates = remember(foods, recipes, foodMap) {
@@ -191,15 +179,15 @@ fun PhotoMealScreen(
         errorRes = null
         errorDetail = null
         try {
-            val analysis = analyzer.analyze(image)
+            val answer = analyzer.analyze(image)
             val lines = withContext(Dispatchers.Default) {
                 val matcher = FoodMatcher(candidates, { it.name }, { it.carbsPer100g })
-                PlateAnswer.parse(analysis.text).map { seen ->
+                PlateAnswer.parse(answer).map { seen ->
                     val match = matcher.match(seen.name, seen.state)
                     PlateLine(seen, match?.item?.source, match?.ambiguous == true, seen.weightGrams)
                 }
             }
-            result = PlateResult(lines, analysis.text, analysis.model, analysis.durationMillis)
+            result = PlateResult(lines)
         } catch (e: PlateAnalysisException) {
             errorRes = photoErrorMessage(e.reason)
             errorDetail = e.message
@@ -241,38 +229,19 @@ fun PhotoMealScreen(
 
     val current = result
     val lines = current?.lines.orEmpty()
-    val kept = lines.filterNot { it.removed }
-    val canBeRecipe = kept.none { it.source is PlateSource.Recipe }
+    val canBeRecipe = lines.none { it.source is PlateSource.Recipe }
     val recipeNameTaken = remember(recipeName, recipes) {
         FoodNames.key(recipeName).let { key -> recipes.any { FoodNames.key(it.recipe.name) == key } }
     }
     val savesRecipe = asRecipe && canBeRecipe
-    val canAdd = kept.isNotEmpty() && kept.all { it.complete } && !saving &&
+    val canAdd = lines.isNotEmpty() && lines.all { it.complete } && !saving &&
         (!savesRecipe || (recipeName.isNotBlank() && !recipeNameTaken))
 
     val confirm = {
         saving = true
         scope.launch {
-            val items = kept.map { PlateItem(checkNotNull(it.source), checkNotNull(it.weightGrams)) }
+            val items = lines.map { PlateItem(checkNotNull(it.source), checkNotNull(it.weightGrams)) }
             val drafts = preparePlate(items, recipeName.trim().takeIf { savesRecipe })
-            if (current != null) {
-                withContext(Dispatchers.IO) {
-                    trialLog.append(
-                        current.model,
-                        current.durationMillis,
-                        lines.map { line ->
-                            val source = line.source.takeUnless { line.removed }
-                            TrialLogLine(
-                                seen = line.seen,
-                                keptName = source?.let(::nameOf),
-                                keptCarbsPer100g = source?.let(::carbsOf),
-                                keptWeightGrams = line.weightGrams.takeUnless { line.removed },
-                                weightChecked = line.weightChecked
-                            )
-                        }
-                    )
-                }
-            }
             photoFile(context).delete()
             onAdd(drafts)
         }
@@ -291,12 +260,12 @@ fun PhotoMealScreen(
             )
         },
         bottomBar = {
-            if (kept.isNotEmpty()) {
+            if (lines.isNotEmpty()) {
                 CarbTotalBar(
-                    totalCarbs = kept.sumOf { line ->
+                    totalCarbs = lines.sumOf { line ->
                         line.source?.let { lineCarbs(carbsOf(it), line.weightGrams ?: 0.0) } ?: 0.0
                     },
-                    totalWeight = kept.sumOf { it.weightGrams ?: 0.0 }
+                    totalWeight = lines.sumOf { it.weightGrams ?: 0.0 }
                 )
             }
         }
@@ -356,17 +325,15 @@ fun PhotoMealScreen(
                     )
                 }
                 itemsIndexed(lines) { index, line ->
-                    if (!line.removed) {
-                        PlateLineCard(
-                            line = line,
-                            name = line.source?.let(::nameOf),
-                            carbsPer100g = line.source?.let(::carbsOf),
-                            onPick = { pickingIndex = index },
-                            onCreate = { creatingIndex = index },
-                            onWeigh = { weighingIndex = index },
-                            onRemove = { update(index) { it.copy(removed = true) } }
-                        )
-                    }
+                    PlateLineCard(
+                        line = line,
+                        name = line.source?.let(::nameOf),
+                        carbsPer100g = line.source?.let(::carbsOf),
+                        onPick = { pickingIndex = index },
+                        onCreate = { creatingIndex = index },
+                        onWeigh = { weighingIndex = index },
+                        onRemove = { result = PlateResult(lines.filterIndexed { i, _ -> i != index }) }
+                    )
                 }
                 item {
                     OutlinedButton(onClick = { pickingIndex = NEW_LINE }, modifier = Modifier.fillMaxWidth()) {
@@ -375,7 +342,7 @@ fun PhotoMealScreen(
                         Text(stringResource(R.string.photo_add_missing))
                     }
                 }
-                if (kept.isNotEmpty()) {
+                if (lines.isNotEmpty()) {
                     item {
                         RecipeOption(
                             checked = savesRecipe,
@@ -390,7 +357,7 @@ fun PhotoMealScreen(
                         Button(onClick = confirm, enabled = canAdd, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.photo_add_to_meal))
                         }
-                        if (kept.any { !it.complete }) {
+                        if (lines.any { !it.complete }) {
                             Text(
                                 stringResource(R.string.photo_unresolved),
                                 style = MaterialTheme.typography.bodySmall,
@@ -398,21 +365,6 @@ fun PhotoMealScreen(
                             )
                         }
                     }
-                }
-                item { RawAnswer(current) }
-            }
-            item {
-                TextButton(
-                    onClick = {
-                        scope.launch {
-                            val text = withContext(Dispatchers.IO) { trialLog.read() }
-                            logEmpty = text == null
-                            text?.let { shareText(context, it) }
-                        }
-                    }
-                ) { Text(stringResource(R.string.photo_share_log)) }
-                if (logEmpty) {
-                    Text(stringResource(R.string.photo_log_empty), style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
@@ -697,22 +649,6 @@ private fun RecipeOption(
     }
 }
 
-/** Réponse brute, repliée : utile pour comprendre une erreur pendant l'essai. */
-@Composable
-private fun RawAnswer(result: PlateResult) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    Column {
-        TextButton(onClick = { open = !open }) { Text(stringResource(R.string.photo_raw_answer)) }
-        if (open) {
-            Text(
-                stringResource(R.string.photo_raw_details, result.model, formatNumber(result.durationMillis / 1000.0)),
-                style = MaterialTheme.typography.labelMedium
-            )
-            Text(result.answer, style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
 internal fun photoErrorMessage(reason: PlateAnalysisException.Reason): Int = when (reason) {
     PlateAnalysisException.Reason.AUTH -> R.string.photo_error_auth
     PlateAnalysisException.Reason.MODEL_NOT_FOUND -> R.string.photo_error_model
@@ -743,8 +679,3 @@ private fun decodePhoto(context: Context, uri: Uri): Bitmap =
         }
         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
     }
-
-private fun shareText(context: Context, text: String) {
-    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-    context.startActivity(Intent.createChooser(send, null))
-}

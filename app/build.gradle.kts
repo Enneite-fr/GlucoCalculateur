@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 7
-        versionName = "1.3.0"
+        versionCode = 8
+        versionName = "1.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -84,15 +84,6 @@ android {
                 "proguard-rules.pro"
             )
         }
-        // Essai des repas par photo, avec l'IA choisie par l'utilisateur. Seule cette variante accède à Internet :
-        // elle s'installe à côté de l'application et n'est pas destinée au Play Store.
-        create("essai") {
-            initWith(getByName("debug"))
-            isDebuggable = false
-            applicationIdSuffix = ".essaiphoto"
-            versionNameSuffix = "-essai-photo"
-            matchingFallbacks += "release"
-        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
@@ -104,9 +95,6 @@ android {
     sourceSets {
         // Schémas Room exportés, utilisés par les tests de migration
         getByName("androidTest").assets.srcDir("$projectDir/schemas")
-        // Hors de la variante d'essai, l'analyse de photo est absente
-        getByName("debug").java.srcDir("src/sansPhoto/java")
-        getByName("release").java.srcDir("src/sansPhoto/java")
     }
 }
 

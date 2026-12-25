@@ -74,6 +74,40 @@ class AiClientTest {
     }
 
     @Test
+    fun claudeUsesItsOwnFormat() {
+        val answer = client(
+            200,
+            """{"content":[{"type":"thinking","thinking":"","signature":"x"},{"type":"text","text":"riz ; cuit ; 150 ; 28"}],"stop_reason":"end_turn"}""",
+            AiProvider.CLAUDE
+        ).describe(byteArrayOf(1, 2, 3), "Consigne")
+        assertEquals("riz ; cuit ; 150 ; 28", answer)
+        assertTrue(requestHead.startsWith("POST /v1/messages "))
+        assertTrue(requestHead.contains("x-api-key: cle-secrete"))
+        assertTrue(requestHead.contains("anthropic-version: "))
+        assertFalse(requestHead.contains("Authorization"))
+        val body = JSONObject(requestBody)
+        assertTrue(body.getInt("max_tokens") > 0)
+        val image = body.getJSONArray("messages").getJSONObject(0).getJSONArray("content").getJSONObject(0)
+        assertEquals("image/jpeg", image.getJSONObject("source").getString("media_type"))
+        assertEquals("AQID", image.getJSONObject("source").getString("data"))
+    }
+
+    @Test
+    fun claudeRefusalAndErrorsAreExplained() {
+        val refusal = failure {
+            client(200, """{"content":[],"stop_reason":"refusal","stop_details":{"type":"refusal","explanation":null}}""", AiProvider.CLAUDE)
+                .describe(byteArrayOf(1), "")
+        }
+        assertEquals(Reason.REJECTED, refusal.reason)
+        assertEquals(null, refusal.message)
+        val overloaded = failure {
+            client(529, """{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}""", AiProvider.CLAUDE).listModels()
+        }
+        assertEquals(Reason.BUSY, overloaded.reason)
+        assertEquals("Overloaded", overloaded.message)
+    }
+
+    @Test
     fun listsModelsWithoutKey() {
         val models = client(200, """{"data":[{"id":"models/b"},{"id":"a"}]}""", key = "").listModels()
         assertEquals(listOf("a", "b"), models)

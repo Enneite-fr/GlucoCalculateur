@@ -171,8 +171,8 @@
     <string name="recipe_variant_name">%1$s – variant</string>
     <string name="recipe_name_taken">Another recipe already has this name</string>
 
-    <!-- Repas par photo (variante d'essai) -->
-    <string name="photo_analyze">Analyze a photo (trial)</string>
+    <!-- Repas par photo -->
+    <string name="photo_analyze">Analyze a photo</string>
     <string name="photo_connect">Connect an AI</string>
     <string name="photo_connect_info">To analyze a photo, first connect the AI of your choice.</string>
     <string name="photo_connected_to">The photo is sent to %1$s, without its location or date.</string>
@@ -209,10 +209,6 @@
     <string name="photo_add_to_meal">Add to meal</string>
     <string name="photo_unresolved">Complete or remove the lines without a food or a weight.</string>
     <string name="photo_estimated_name">%1$s (estimated)</string>
-    <string name="photo_raw_answer">AI answer</string>
-    <string name="photo_raw_details">%1$s, %2$s s</string>
-    <string name="photo_share_log">Share the trial log</string>
-    <string name="photo_log_empty">The log is empty: add a plate to a meal first.</string>
     <string name="photo_no_camera">No camera app is available.</string>
     <string name="android_backup_section">Android backup</string>
     <string name="android_backup_text">If backup is turned on for your phone, Android copies your foods, recipes, meals and settings to your Google Account, roughly every night over Wi-Fi. Your data comes back when you reinstall the app or change phones.</string>
@@ -236,4 +232,24 @@
     <string name="restore_title">Restore a backup</string>
     <string name="restore_explanation">The backup is added to your current data and nothing is deleted. Foods and recipes with the same name go back to their backed-up values.</string>
     <string name="restore_empty">No backup found in this folder.</string>
+
+    <!-- Connexion d'une IA -->
+    <string name="ai_title">Connect an AI</string>
+    <string name="ai_service">Service</string>
+    <string name="ai_custom">Personal address (Ollama, other…)</string>
+    <string name="ai_address">API address</string>
+    <string name="ai_address_hint">Example: http://192.168.1.20:11434/v1</string>
+    <string name="ai_address_invalid">Invalid address. It starts with http:// or https://.</string>
+    <string name="ai_address_insecure">On the Internet, the address must start with https://. http:// is only for the local network.</string>
+    <string name="ai_key">API key</string>
+    <string name="ai_key_optional">API key (optional)</string>
+    <string name="ai_key_hint">Stored encrypted on this phone, outside backups.</string>
+    <string name="ai_get_key">Create a key</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_model_hint">It must accept images.</string>
+    <string name="ai_model_list">Choose from the list</string>
+    <string name="ai_model_search">Search for a model</string>
+    <string name="ai_no_model">No model found.</string>
+    <string name="ai_notice">Your photos are sent directly to the chosen service, under its terms and prices. A subscription such as ChatGPT Plus or Claude Pro does not include API key access.</string>
+    <string name="ai_disconnect">Forget this key</string>
 </resources>

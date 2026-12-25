@@ -64,7 +64,14 @@ Encoder la clé (PowerShell) puis coller le contenu du presse-papiers dans le se
 3. Remplir les déclarations demandées par la console :
    - **Règles de confidentialité** : URL de [PRIVACY.md](PRIVACY.md) sur GitHub
      (`https://github.com/Enneite-fr/GlucoCalculateur/blob/master/PRIVACY.md`) ;
-   - **Sécurité des données** : aucune donnée collectée ni partagée ; données stockées uniquement sur l'appareil ;
+   - **Sécurité des données** : à partir de la version 1.4.0, déclarer *Photos* comme donnée collectée, facultative,
+     pour le fonctionnement de l'application. Google appelle
+     [« collecte »](https://support.google.com/googleplay/android-developer/answer/10787469) tout envoi hors de
+     l'appareil, même si l'éditeur ne reçoit rien. L'envoi est déclenché par l'utilisateur vers l'IA qu'il a
+     connectée, cas que Google exclut du « partage ». Les autres données restent sur l'appareil ;
+   - **Contenu généré par IA** : vérifier dans la console si l'analyse de photo relève de la
+     [règle de Google](https://support.google.com/googleplay/android-developer/answer/13985936), qui demande alors
+     un moyen de signalement dans l'application ;
    - **Classification du contenu**, **public cible** (adultes), **accès à l'application** (aucun identifiant requis),
      **publicités** (aucune) ;
    - **Applications de santé** : cocher uniquement *Nutrition et gestion du poids* (Health & fitness) ;

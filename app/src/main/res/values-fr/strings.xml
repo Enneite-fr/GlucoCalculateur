@@ -180,8 +180,8 @@
     <string name="recipe_variant_name">%1$s – variante</string>
     <string name="recipe_name_taken">Une autre recette porte déjà ce nom</string>
 
-    <!-- Repas par photo (variante d'essai) -->
-    <string name="photo_analyze">Analyser une photo (essai)</string>
+    <!-- Repas par photo -->
+    <string name="photo_analyze">Analyser une photo</string>
     <string name="photo_connect">Connecter une IA</string>
     <string name="photo_connect_info">Pour analyser une photo, connectez d\'abord l\'IA de votre choix.</string>
     <string name="photo_connected_to">La photo est envoyée à %1$s, sans son lieu ni sa date.</string>
@@ -218,10 +218,6 @@
     <string name="photo_add_to_meal">Ajouter au repas</string>
     <string name="photo_unresolved">Complétez ou supprimez les lignes sans aliment ou sans poids.</string>
     <string name="photo_estimated_name">%1$s (estimé)</string>
-    <string name="photo_raw_answer">Réponse de l\'IA</string>
-    <string name="photo_raw_details">%1$s, %2$s s</string>
-    <string name="photo_share_log">Partager le journal d\'essai</string>
-    <string name="photo_log_empty">Le journal est vide : ajoutez d\'abord une assiette à un repas.</string>
     <string name="photo_no_camera">Aucune application d\'appareil photo n\'est disponible.</string>
     <string name="android_backup_section">Sauvegarde Android</string>
     <string name="android_backup_text">Si la sauvegarde est activée sur votre téléphone, Android copie vos aliments, recettes, repas et réglages dans votre compte Google, environ chaque nuit en Wi-Fi. Vous les retrouvez en réinstallant l\'application ou en changeant de téléphone.</string>
@@ -245,4 +241,24 @@
     <string name="restore_title">Restaurer une sauvegarde</string>
     <string name="restore_explanation">La sauvegarde complète vos données actuelles et ne supprime rien. Les aliments et recettes du même nom reprennent leurs valeurs sauvegardées.</string>
     <string name="restore_empty">Aucune sauvegarde trouvée dans ce dossier.</string>
+
+    <!-- Connexion d'une IA -->
+    <string name="ai_title">Connecter une IA</string>
+    <string name="ai_service">Service</string>
+    <string name="ai_custom">Adresse personnelle (Ollama, autre…)</string>
+    <string name="ai_address">Adresse de l\'API</string>
+    <string name="ai_address_hint">Exemple : http://192.168.1.20:11434/v1</string>
+    <string name="ai_address_invalid">Adresse invalide. Elle commence par http:// ou https://.</string>
+    <string name="ai_address_insecure">Sur Internet, l\'adresse doit commencer par https://. http:// est réservé au réseau local.</string>
+    <string name="ai_key">Clé API</string>
+    <string name="ai_key_optional">Clé API (facultative)</string>
+    <string name="ai_key_hint">Conservée chiffrée sur ce téléphone, hors des sauvegardes.</string>
+    <string name="ai_get_key">Créer une clé</string>
+    <string name="ai_model">Modèle</string>
+    <string name="ai_model_hint">Il doit accepter les images.</string>
+    <string name="ai_model_list">Choisir dans la liste</string>
+    <string name="ai_model_search">Rechercher un modèle</string>
+    <string name="ai_no_model">Aucun modèle trouvé.</string>
+    <string name="ai_notice">Vos photos sont envoyées directement au service choisi, selon ses conditions et ses tarifs. Un abonnement comme ChatGPT Plus ou Claude Pro ne comprend pas l\'accès par clé API.</string>
+    <string name="ai_disconnect">Oublier cette clé</string>
 </resources>
