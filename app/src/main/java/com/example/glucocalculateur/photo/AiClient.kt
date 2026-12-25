@@ -31,6 +31,7 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
         val message = JSONObject().put("role", "user").put("content", "Réponds seulement : OK")
         val body = JSONObject().put("model", connection.model).put("messages", JSONArray().put(message))
         if (isClaude) body.put("max_tokens", 1_000)
+        limitReasoning(body)
         request(if (isClaude) "messages" else "chat/completions", body)
     }
 
@@ -63,10 +64,17 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
         val body = JSONObject()
             .put("model", connection.model)
             .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
+        limitReasoning(body)
 
         val response = request("chat/completions", body)
         val message = (response as? JSONObject)?.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")
         return message?.let(::textOf).orEmpty()
+    }
+
+    /** Certains modèles Gemini 4 réfléchissent très longtemps par défaut, au point de dépasser le délai de réponse. */
+    private fun limitReasoning(body: JSONObject) {
+        val slow = connection.model.startsWith("gemini-4") || connection.model.startsWith("gemini-helium")
+        if (connection.provider == AiProvider.GEMINI && slow) body.put("reasoning_effort", "low")
     }
 
     /** Modèles proposés par le service, par ordre alphabétique, sans ceux qu'il signale incapables de lire une image. */

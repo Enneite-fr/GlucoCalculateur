@@ -388,11 +388,11 @@
     <string name="ai_error_rate">Too many requests</string>
     <string name="ai_error_rate_info">The service limits the number of analyses. Please wait a moment.</string>
     <string name="ai_error_down">The service is down</string>
-    <string name="ai_error_down_info">The problem is not on your side. Try again in a few minutes.</string>
+    <string name="ai_error_down_info">The problem is not on your side. Try again in a few minutes, or choose another model in the settings.</string>
     <string name="ai_error_offline">No Internet connection</string>
     <string name="ai_error_offline_info">Check Wi-Fi or mobile data.</string>
     <string name="ai_error_network">The service is not responding</string>
-    <string name="ai_error_network_info">The connection may be slow. For a personal server, check its address too.</string>
+    <string name="ai_error_network_info">The connection may be slow, or the model may take too long to answer: try another one in the settings. For a personal server, check its address too.</string>
     <string name="ai_error_rejected">Request refused by the service</string>
     <string name="ai_error_rejected_info">The chosen model may not accept photos.</string>
     <string name="ai_error_storage">Not enough space</string>

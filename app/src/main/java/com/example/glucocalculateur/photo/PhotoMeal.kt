@@ -10,6 +10,7 @@ import com.example.glucocalculateur.photo.setup.SetupGoal
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -40,11 +41,11 @@ internal class ConnectedAnalyzer(private val context: Context, private val store
         // Dernier contrôle avant tout envoi, quel que soit l'écran appelant.
         if (!store.hasConsent(connection)) throw PlateAnalysisException(Reason.NO_CONSENT)
         if (connection.provider == AiProvider.GEMINI_NANO) return GeminiNano.analyze(context, photo, prompt)
-        return callService(context) {
-            // Réencodée depuis les pixels : ni lieu, ni date, ni modèle de téléphone ne partent avec la photo.
-            val jpeg = ByteArrayOutputStream().also { photo.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
-            AiClient(connection).describe(jpeg, prompt)
+        // Réencodée depuis les pixels : ni lieu, ni date, ni modèle de téléphone ne partent avec la photo.
+        val jpeg = withContext(Dispatchers.Default) {
+            ByteArrayOutputStream().also { photo.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
         }
+        return retryWhenOverloaded { callService(context) { AiClient(connection).describe(jpeg, prompt) } }
     }
 
     private fun describe(connection: AiConnection?): ConnectedAi? =
@@ -53,6 +54,19 @@ internal class ConnectedAnalyzer(private val context: Context, private val store
     @Composable
     override fun ConnectionScreen(goal: SetupGoal, onDone: (connected: Boolean) -> Unit) =
         AiSetup(store, goal, onDone = { onDone(store.active.value != null) })
+}
+
+/** Nouvel essai après une courte attente : une surcharge du service ne dure souvent que quelques secondes. */
+internal suspend fun <T> retryWhenOverloaded(waitsMillis: List<Long> = listOf(2_000, 6_000), block: suspend () -> T): T {
+    for (wait in waitsMillis) {
+        try {
+            return block()
+        } catch (e: PlateAnalysisException) {
+            if (e.reason != Reason.SERVICE_DOWN) throw e
+            delay(wait)
+        }
+    }
+    return block()
 }
 
 /** Exécute un appel réseau hors du fil principal, en distinguant un téléphone hors ligne d'un service muet. */

@@ -397,11 +397,11 @@
     <string name="ai_error_rate">Trop de demandes</string>
     <string name="ai_error_rate_info">Le service limite le nombre d\'analyses. Patientez un peu.</string>
     <string name="ai_error_down">Le service est en panne</string>
-    <string name="ai_error_down_info">Le problème ne vient pas de vous. Réessayez dans quelques minutes.</string>
+    <string name="ai_error_down_info">Le problème ne vient pas de vous. Réessayez dans quelques minutes, ou choisissez un autre modèle dans les paramètres.</string>
     <string name="ai_error_offline">Pas de connexion internet</string>
     <string name="ai_error_offline_info">Vérifiez le Wi-Fi ou les données mobiles.</string>
     <string name="ai_error_network">Le service ne répond pas</string>
-    <string name="ai_error_network_info">La connexion est peut-être lente. Pour un serveur personnel, vérifiez aussi son adresse.</string>
+    <string name="ai_error_network_info">La connexion est peut-être lente, ou le modèle trop long à répondre : essayez-en un autre dans les paramètres. Pour un serveur personnel, vérifiez aussi son adresse.</string>
     <string name="ai_error_rejected">Demande refusée par le service</string>
     <string name="ai_error_rejected_info">Le modèle choisi n\'accepte peut-être pas les photos.</string>
     <string name="ai_error_storage">Espace insuffisant</string>
