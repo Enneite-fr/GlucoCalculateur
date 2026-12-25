@@ -2,7 +2,7 @@
 
 🇫🇷 Français · 🇬🇧 [English](#privacy-policy-for-glucocalculateur)
 
-*Dernière mise à jour : 24 décembre 2026*
+*Dernière mise à jour : 25 décembre 2026*
 
 Cette politique concerne l'application Android GlucoCalculateur (`fr.enneite.glucocalculateur`), éditée par Enneite.
 
@@ -31,7 +31,11 @@ Si la sauvegarde est activée sur votre appareil, Android peut copier les donné
 
 ## Import et export
 
-L'application lit ou crée un fichier CSV ou JSON uniquement quand vous le demandez, à l'emplacement que vous choisissez. Un fichier exporté n'est pas chiffré : vous décidez où le conserver et avec qui le partager.
+L'application lit ou crée un fichier CSV ou JSON uniquement quand vous le demandez, à l'emplacement que vous choisissez, sauf si vous activez la sauvegarde automatique décrite ci-dessous. Un fichier exporté n'est pas chiffré : vous décidez où le conserver et avec qui le partager.
+
+## Sauvegarde automatique dans un dossier
+
+Si vous activez cette option, l'application dépose régulièrement un fichier JSON dans le dossier que vous avez choisi et y garde les 10 dernières sauvegardes. Ces fichiers contiennent vos aliments, vos recettes et vos repas, et ne sont pas chiffrés. L'application ne les envoie nulle part. Si vous choisissez un dossier géré par une autre application, ou synchronisé par elle, cette application applique sa propre politique de confidentialité. Vous pouvez désactiver l'option à tout moment ; les fichiers déjà créés restent dans le dossier.
 
 ## Sécurité
 
@@ -62,7 +66,7 @@ Pour toute question sur vos données, écrivez à l'adresse e-mail indiquée sur
 
 # Privacy policy for GlucoCalculateur
 
-*Last updated: December 24, 2026*
+*Last updated: December 25, 2026*
 
 This policy covers the GlucoCalculateur Android app (`fr.enneite.glucocalculateur`), published by Enneite.
 
@@ -91,7 +95,11 @@ If backup is turned on for your device, Android may copy the app's data to your 
 
 ## Import and export
 
-The app reads or creates a CSV or JSON file only when you ask, in the location you choose. Exported files are not encrypted: you decide where to keep them and who to share them with.
+The app reads or creates a CSV or JSON file only when you ask, in the location you choose, unless you turn on the automatic backup described below. Exported files are not encrypted: you decide where to keep them and who to share them with.
+
+## Automatic backup to a folder
+
+If you turn on this option, the app regularly saves a JSON file in the folder you chose and keeps the last 10 backups there. These files contain your foods, recipes and meals, and are not encrypted. The app does not send them anywhere. If you choose a folder managed or synced by another app, that app's own privacy policy applies. You can turn the option off at any time; files already created stay in the folder.
 
 ## Security
 

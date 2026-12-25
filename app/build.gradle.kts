@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 6
-        versionName = "1.2.2"
+        versionCode = 7
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -120,6 +120,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.appcompat)
     
+    // Sauvegarde automatique planifiée
+    implementation(libs.androidx.work.runtime)
+
     // Room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

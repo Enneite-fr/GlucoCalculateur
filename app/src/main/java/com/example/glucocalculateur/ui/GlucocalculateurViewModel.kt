@@ -14,6 +14,11 @@ import com.example.glucocalculateur.data.MealItemDraft
 import com.example.glucocalculateur.data.MealWithItems
 import com.example.glucocalculateur.data.RecipeComponentDraft
 import com.example.glucocalculateur.data.RecipeWithComponents
+import com.example.glucocalculateur.data.backup.AutoBackup
+import com.example.glucocalculateur.data.backup.AutoBackupState
+import com.example.glucocalculateur.data.backup.AvailableBackup
+import com.example.glucocalculateur.data.backup.BackupError
+import com.example.glucocalculateur.data.backup.BackupFrequency
 import com.example.glucocalculateur.data.io.CsvCodec
 import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.data.io.JsonBackupCodec
@@ -42,6 +47,10 @@ sealed interface UiEvent {
     data class ImportFinished(val report: ImportReport) : UiEvent
     data class ExportFinished(val itemCount: Int) : UiEvent
     data class OperationFailed(val operation: FileOperation, val detail: String?) : UiEvent
+    /** Sauvegarde demandée dans les paramètres : [error] est nul si elle est à jour. */
+    data class BackupFinished(val error: BackupError?) : UiEvent
+    /** Au démarrage : la dernière sauvegarde automatique a échoué. */
+    data object AutoBackupFailing : UiEvent
     data class MealDeleted(val meal: MealWithItems) : UiEvent
 }
 
@@ -151,6 +160,48 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
     fun importBackup(uri: Uri) = import(uri) { text ->
         val decoded = JsonBackupCodec.decode(text)
         repository.importBackup(decoded.backup).let { it.copy(issues = decoded.issues + it.issues) }
+    }
+
+    // --- Sauvegarde automatique ---
+
+    private val backup = AutoBackup(application)
+    val autoBackup: StateFlow<AutoBackupState> = backup.state
+
+    private val _backupRunning = MutableStateFlow(false)
+    val backupRunning: StateFlow<Boolean> = _backupRunning.asStateFlow()
+
+    init {
+        if (autoBackup.value.enabled && autoBackup.value.error != null) _events.trySend(UiEvent.AutoBackupFailing)
+    }
+
+    fun chooseBackupFolder(uri: Uri) = runBackup { backup.chooseFolder(uri) }
+
+    fun setAutoBackupEnabled(enabled: Boolean) {
+        backup.setEnabled(enabled)
+        if (enabled) backupNow()
+    }
+
+    fun setBackupFrequency(frequency: BackupFrequency) = backup.setFrequency(frequency)
+
+    fun backupNow() = runBackup {}
+
+    /** Sauvegardes du dossier ; s'il est inaccessible, la liste est vide et l'erreur est affichée. */
+    suspend fun availableBackups(): List<AvailableBackup> =
+        backup.available() ?: emptyList<AvailableBackup>().also {
+            _events.trySend(UiEvent.BackupFinished(BackupError.FOLDER_UNAVAILABLE))
+        }
+
+    private fun runBackup(prepare: suspend () -> Unit) {
+        viewModelScope.launch {
+            _backupRunning.value = true
+            // La préparation échoue si le dossier choisi n'accorde pas d'autorisation durable.
+            val error = runCatching { prepare() }.fold(
+                onSuccess = { backup.run() },
+                onFailure = { BackupError.FOLDER_UNAVAILABLE }
+            )
+            _backupRunning.value = false
+            _events.send(UiEvent.BackupFinished(error))
+        }
     }
 
     private fun export(uri: Uri, build: suspend () -> Pair<String, Int>) {

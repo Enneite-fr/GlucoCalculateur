@@ -163,4 +163,26 @@
     <string name="duplicate_recipe_title">Duplicate Recipe</string>
     <string name="recipe_variant_name">%1$s – variant</string>
     <string name="recipe_name_taken">Another recipe already has this name</string>
+    <string name="android_backup_section">Android backup</string>
+    <string name="android_backup_text">If backup is turned on for your phone, Android copies your foods, recipes, meals and settings to your Google Account, roughly every night over Wi-Fi. Your data comes back when you reinstall the app or change phones.</string>
+    <string name="android_backup_hint">To turn it on, search for “Backup” in your phone\'s settings. It is end-to-end encrypted if your phone has a screen lock.</string>
+    <string name="folder_backup_section">Automatic backup to a folder</string>
+    <string name="folder_backup_switch">Back up to a folder of your choice</string>
+    <string name="folder_backup_hint">The last %1$d backups are kept. The files are not encrypted. If you lose your phone, you lose this folder too, unless a sync app copies it elsewhere (cloud, Nextcloud, SFTP…).</string>
+    <string name="backup_folder_label">Backup folder</string>
+    <string name="change_folder">Change</string>
+    <string name="backup_daily">Every day</string>
+    <string name="backup_weekly">Every week</string>
+    <string name="backup_now">Back up</string>
+    <string name="restore_btn">Restore</string>
+    <string name="backup_last_success">Backup up to date on %1$s at %2$s</string>
+    <string name="backup_never">No backup yet</string>
+    <string name="backup_date_time">%1$s at %2$s</string>
+    <string name="backup_done">Backup up to date</string>
+    <string name="backup_error_folder">The backup folder can no longer be accessed. Choose it again.</string>
+    <string name="backup_error_write">The last backup failed. Check the free space, or choose another folder.</string>
+    <string name="auto_backup_failing">Automatic backup is no longer working.</string>
+    <string name="restore_title">Restore a backup</string>
+    <string name="restore_explanation">The backup is added to your current data and nothing is deleted. Foods and recipes with the same name go back to their backed-up values.</string>
+    <string name="restore_empty">No backup found in this folder.</string>
 </resources>
