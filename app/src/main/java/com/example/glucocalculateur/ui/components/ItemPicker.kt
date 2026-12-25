@@ -1,12 +1,13 @@
 package com.example.glucocalculateur.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.union
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
@@ -15,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Tab
@@ -22,6 +24,7 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -31,10 +34,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.MealItemDraft
@@ -47,6 +49,9 @@ import kotlinx.coroutines.launch
 /**
  * Sélecteur plein écran d'aliments (et, si [recipes] est fourni, de recettes).
  * Il reste ouvert après chaque ajout : on compose un repas sans le rouvrir.
+ *
+ * À placer par-dessus l'écran appelant, et non dans un `Dialog` : depuis Android 15, une telle fenêtre
+ * dépasse le bas de l'écran et masque le message d'ajout.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,118 +88,121 @@ fun ItemPicker(
         }
     }
 
-    Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Column {
-                            Text(title)
-                            if (addedCount > 0) {
-                                Text(
-                                    pluralStringResource(R.plurals.items_added, addedCount, addedCount),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                        }
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = onDone) {
-                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close))
-                        }
-                    },
-                    actions = {
-                        Button(onClick = onDone, modifier = Modifier.padding(end = Dimens.spaceS)) {
-                            Text(stringResource(R.string.picker_done))
+    BackHandler(onBack = onDone)
+    // Referme le clavier si un champ de l'écran appelant était en cours de saisie.
+    val focusManager = LocalFocusManager.current
+    LaunchedEffect(Unit) { focusManager.clearFocus() }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(title)
+                        if (addedCount > 0) {
+                            Text(
+                                pluralStringResource(R.plurals.items_added, addedCount, addedCount),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         }
                     }
-                )
-            },
-            snackbarHost = { SnackbarHost(snackbarHostState) }
-        ) { padding ->
-            Column(modifier = Modifier.padding(padding)) {
-                if (recipes != null) {
-                    TabRow(selectedTabIndex = tab) {
-                        Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_food)) })
-                        Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_recipes)) })
+                },
+                navigationIcon = {
+                    IconButton(onClick = onDone) {
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close))
+                    }
+                },
+                actions = {
+                    Button(onClick = onDone, modifier = Modifier.padding(end = Dimens.spaceS)) {
+                        Text(stringResource(R.string.picker_done))
                     }
                 }
-                val listPadding = PaddingValues(
-                    start = Dimens.screenPadding,
-                    end = Dimens.screenPadding,
-                    top = Dimens.spaceS,
-                    bottom = Dimens.spaceXl
-                )
-                val addLabel = stringResource(R.string.add)
-                if (tab == 0 || recipes == null) {
-                    SearchableList(
-                        items = foods,
-                        key = { it.id },
-                        nameOf = { it.name },
-                        carbsOf = { it.carbsPer100g },
-                        query = foodQuery,
-                        onQueryChange = { foodQuery = it },
-                        sort = foodSort,
-                        onSortChange = { foodSort = it },
-                        contentPadding = listPadding,
-                        modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars),
-                        emptyContent = { EmptyState(stringResource(R.string.no_foods)) }
-                    ) { food ->
-                        EntityListItem(
-                            title = food.name,
-                            value = formatCarbsPer100g(food.carbsPer100g),
-                            onClick = { foodToWeigh = food },
-                            onClickLabel = addLabel
-                        )
-                    }
-                } else {
-                    SearchableList(
-                        items = recipes,
-                        key = { it.recipe.id },
-                        nameOf = { it.recipe.name },
-                        carbsOf = { recipeCarbs[it.recipe.id] ?: 0.0 },
-                        query = recipeQuery,
-                        onQueryChange = { recipeQuery = it },
-                        sort = recipeSort,
-                        onSortChange = { recipeSort = it },
-                        contentPadding = listPadding,
-                        modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars),
-                        emptyContent = { EmptyState(stringResource(R.string.no_recipes)) }
-                    ) { recipe ->
-                        EntityListItem(
-                            title = recipe.recipe.name,
-                            value = formatCarbsPer100g(recipeCarbs[recipe.recipe.id] ?: 0.0),
-                            onClick = { recipeToWeigh = recipe },
-                            onClickLabel = addLabel
-                        )
-                    }
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        // Le message et la fin de la liste restent aussi au-dessus du clavier.
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.union(WindowInsets.ime)
+    ) { padding ->
+        Column(modifier = Modifier.padding(padding)) {
+            if (recipes != null) {
+                TabRow(selectedTabIndex = tab) {
+                    Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_food)) })
+                    Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.tab_recipes)) })
+                }
+            }
+            val listPadding = PaddingValues(
+                start = Dimens.screenPadding,
+                end = Dimens.screenPadding,
+                top = Dimens.spaceS,
+                bottom = Dimens.spaceXl
+            )
+            val addLabel = stringResource(R.string.add)
+            if (tab == 0 || recipes == null) {
+                SearchableList(
+                    items = foods,
+                    key = { it.id },
+                    nameOf = { it.name },
+                    carbsOf = { it.carbsPer100g },
+                    query = foodQuery,
+                    onQueryChange = { foodQuery = it },
+                    sort = foodSort,
+                    onSortChange = { foodSort = it },
+                    contentPadding = listPadding,
+                    emptyContent = { EmptyState(stringResource(R.string.no_foods)) }
+                ) { food ->
+                    EntityListItem(
+                        title = food.name,
+                        value = formatCarbsPer100g(food.carbsPer100g),
+                        onClick = { foodToWeigh = food },
+                        onClickLabel = addLabel
+                    )
+                }
+            } else {
+                SearchableList(
+                    items = recipes,
+                    key = { it.recipe.id },
+                    nameOf = { it.recipe.name },
+                    carbsOf = { recipeCarbs[it.recipe.id] ?: 0.0 },
+                    query = recipeQuery,
+                    onQueryChange = { recipeQuery = it },
+                    sort = recipeSort,
+                    onSortChange = { recipeSort = it },
+                    contentPadding = listPadding,
+                    emptyContent = { EmptyState(stringResource(R.string.no_recipes)) }
+                ) { recipe ->
+                    EntityListItem(
+                        title = recipe.recipe.name,
+                        value = formatCarbsPer100g(recipeCarbs[recipe.recipe.id] ?: 0.0),
+                        onClick = { recipeToWeigh = recipe },
+                        onClickLabel = addLabel
+                    )
                 }
             }
         }
+    }
 
-        foodToWeigh?.let { food ->
-            WeightInputDialog(
-                title = food.name,
-                carbsPer100g = food.carbsPer100g,
-                onDismiss = { foodToWeigh = null },
-                onConfirm = { weight ->
-                    added(MealItemDraft.Food(food.id, weight), food.name)
-                    foodToWeigh = null
-                }
-            )
-        }
-        recipeToWeigh?.let { recipe ->
-            WeightInputDialog(
-                title = recipe.recipe.name,
-                carbsPer100g = recipeCarbs[recipe.recipe.id],
-                onDismiss = { recipeToWeigh = null },
-                onConfirm = { weight ->
-                    added(MealItemDraft.Recipe(recipe.recipe.id, weight), recipe.recipe.name)
-                    recipeToWeigh = null
-                }
-            )
-        }
+    foodToWeigh?.let { food ->
+        WeightInputDialog(
+            title = food.name,
+            carbsPer100g = food.carbsPer100g,
+            onDismiss = { foodToWeigh = null },
+            onConfirm = { weight ->
+                added(MealItemDraft.Food(food.id, weight), food.name)
+                foodToWeigh = null
+            }
+        )
+    }
+    recipeToWeigh?.let { recipe ->
+        WeightInputDialog(
+            title = recipe.recipe.name,
+            carbsPer100g = recipeCarbs[recipe.recipe.id],
+            onDismiss = { recipeToWeigh = null },
+            onConfirm = { weight ->
+                added(MealItemDraft.Recipe(recipe.recipe.id, weight), recipe.recipe.name)
+                recipeToWeigh = null
+            }
+        )
     }
 }

@@ -42,7 +42,8 @@ jobs:
       - name: Tests instrumentés
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          # Android 15 : premier niveau qui impose l'affichage bord à bord.
+          api-level: 35
           arch: x86_64
           disable-animations: true
           script: ./gradlew --no-daemon connectedDebugAndroidTest
