@@ -31,6 +31,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.glucocalculateur.R
@@ -98,7 +99,13 @@ fun DecimalField(
         label = { Text(label) },
         suffix = suffix?.let { { Text(it) } },
         isError = error != null,
-        supportingText = (error ?: supportingText)?.let { { Text(it) } },
+        supportingText = when {
+            error != null -> { { Text(error) } }
+            supportingText != null -> {
+                { Text(supportingText, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
+            }
+            else -> null
+        },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = imeAction),
         keyboardActions = KeyboardActions(onAny = { onImeAction() }),
         singleLine = true,

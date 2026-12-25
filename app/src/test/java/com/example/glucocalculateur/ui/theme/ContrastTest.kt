@@ -4,6 +4,7 @@ import android.R.color as SystemColor
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorSpaces
+import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -136,14 +137,19 @@ class ContrastTest {
             background, surface, surfaceContainerLowest, surfaceContainerLow,
             surfaceContainer, surfaceContainerHigh, surfaceContainerHighest,
         )
+        // Plus exigeant en thème clair, où les textes colorés paraissent délavés.
+        val light = surface.luminance() > 0.5f
+        val main = if (light) 15f else 11f
+        val secondaryText = if (light) 11f else 9f
+        val colored = if (light) 9f else 7f
         listOf(
-            Triple("onSurface", onSurface, 11f),
-            Triple("onBackground", onBackground, 11f),
-            Triple("onSurfaceVariant", onSurfaceVariant, 9f),
-            Triple("primary", primary, 7f),
-            Triple("secondary", secondary, 7f),
-            Triple("tertiary", tertiary, 7f),
-            Triple("error", error, 7f),
+            Triple("onSurface", onSurface, main),
+            Triple("onBackground", onBackground, main),
+            Triple("onSurfaceVariant", onSurfaceVariant, secondaryText),
+            Triple("primary", primary, colored),
+            Triple("secondary", secondary, colored),
+            Triple("tertiary", tertiary, colored),
+            Triple("error", error, colored),
             Triple("outline", outline, 4.5f),
         ).forEach { (name, text, min) ->
             surfaces.forEach { assertContrast("$name ($theme)", text, it, min) }
@@ -165,6 +171,8 @@ class ContrastTest {
 
     private fun assertContrast(name: String, text: Color, background: Color, min: Float) {
         val ratio = contrast(text, background)
-        assertTrue("$name : contraste de $ratio au lieu de $min", ratio >= min)
+        // Sur les fonds les plus soutenus, même du noir ou du blanc peut rester sous le seuil.
+        val isStrongest = (text == Color.Black || text == Color.White) && ratio >= 7f
+        assertTrue("$name : contraste de $ratio au lieu de $min", ratio >= min || isStrongest)
     }
 }

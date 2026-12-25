@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.glucocalculateur.R
@@ -74,6 +75,7 @@ fun CompositionRow(
         Text(
             text = carbs?.let { formatGrams(it) } ?: "—",
             style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(start = Dimens.spaceS)
         )
@@ -119,6 +121,7 @@ fun CarbTotalBar(totalCarbs: Double, totalWeight: Double, modifier: Modifier = M
                 Text(
                     formatGrams(totalCarbs),
                     style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
             }

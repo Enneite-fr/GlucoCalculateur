@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.glucocalculateur.R
@@ -211,14 +212,15 @@ private fun LazyListScope.dayHeader(group: DayGroup, formats: DateFormats) {
             Text(
                 text = formats.fullDate(group.date),
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
             if (group.meals.isNotEmpty()) {
                 Text(
                     text = formatCarbs(group.totalCarbs),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }
@@ -246,6 +248,7 @@ private fun MealCard(
         subtitle = "$time · $count",
         value = formatGrams(totalCarbs),
         valueLabel = stringResource(R.string.carbs_value_label),
+        highlightValue = true,
         onClick = onToggle,
         onClickLabel = stringResource(if (expanded) R.string.collapse else R.string.show_details),
         onEdit = onEdit,
