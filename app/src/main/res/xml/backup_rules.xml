@@ -2,5 +2,7 @@
 <!-- Sauvegarde Android jusqu'à la version 11 : tout est inclus, sauf ce qui est exclu ici. -->
 <full-backup-content>
     <!-- Dossier de sauvegarde choisi : l'autorisation d'accès ne suit pas sur un autre téléphone. -->
+    <!-- Clés des IA connectées : chiffrées par ce téléphone, elles ne quittent pas l'appareil. -->
     <exclude domain="sharedpref" path="auto_backup.xml" />
+    <exclude domain="sharedpref" path="connexion_ia.xml" />
 </full-backup-content>

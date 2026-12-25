@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 7
-        versionName = "1.3.0"
+        versionCode = 8
+        versionName = "1.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -51,6 +52,8 @@ import com.example.glucocalculateur.data.RecipeComponentDraft
 import com.example.glucocalculateur.data.RecipeWithComponents
 import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.domain.DateUtils
+import com.example.glucocalculateur.photo.PhotoMeal
+import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.ui.components.AppDatePickerDialog
 import com.example.glucocalculateur.ui.components.AppTimePickerDialog
 import com.example.glucocalculateur.ui.components.CarbTotalBar
@@ -83,9 +86,11 @@ fun MealEditorScreen(
     foodMap: Map<Long, FoodEntity>,
     recipeMap: Map<Long, RecipeWithComponents>,
     onSave: (name: String, timestamp: Long, items: List<MealItemDraft>) -> Unit,
+    preparePlate: suspend (items: List<PlateItem>, recipeName: String?) -> List<MealItemDraft>,
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    val photoAnalyzer = remember { PhotoMeal.analyzer(context) }
     val formats = rememberDateFormats()
     val initialDraft = rememberSaveable {
         meal?.let { MealDraft(it.meal.name, it.meal.dateTimestamp, it.items.map(MealItemDraft::from)) }
@@ -99,6 +104,7 @@ fun MealEditorScreen(
     }
     var draft by rememberSaveable { mutableStateOf(initialDraft) }
     var showPicker by rememberSaveable { mutableStateOf(false) }
+    var showPhoto by rememberSaveable { mutableStateOf(false) }
     var showDate by rememberSaveable { mutableStateOf(false) }
     var showTime by rememberSaveable { mutableStateOf(false) }
     var editingIndex by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -150,6 +156,13 @@ fun MealEditorScreen(
                 }
             }
         }
+        item {
+            OutlinedButton(onClick = { showPhoto = true }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
+                Spacer(Modifier.width(Dimens.spaceS))
+                Text(stringResource(R.string.photo_analyze))
+            }
+        }
         compositionSection(
             title = R.string.composition_section,
             lines = lines,
@@ -169,6 +182,21 @@ fun MealEditorScreen(
             foodMap = foodMap,
             onAdd = { draft = draft.copy(items = draft.items + it) },
             onDone = { showPicker = false }
+        )
+    }
+    if (showPhoto) {
+        PhotoMealScreen(
+            analyzer = photoAnalyzer,
+            foods = foods,
+            recipes = recipes,
+            foodMap = foodMap,
+            recipeMap = recipeMap,
+            preparePlate = preparePlate,
+            onAdd = { items ->
+                draft = draft.copy(items = draft.items + items)
+                showPhoto = false
+            },
+            onClose = { showPhoto = false }
         )
     }
     editingIndex?.takeIf { it in draft.items.indices }?.let { index ->
