@@ -34,7 +34,8 @@ class AiPrivacyTest {
 
     @Test
     fun nothingIsSentBeforeConsent() {
-        ServerSocket(0, 5, InetAddress.getLoopbackAddress()).use { server ->
+        // Pas getLoopbackAddress() : sur Android, elle désigne l'adresse IPv6 ::1.
+        ServerSocket(0, 5, InetAddress.getByName("127.0.0.1")).use { server ->
             val requests = AtomicInteger()
             thread(isDaemon = true) {
                 runCatching {
