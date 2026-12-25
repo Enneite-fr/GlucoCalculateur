@@ -35,12 +35,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 
 /** Carte standard de l'application : forme, couleur, clic et appui long. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -86,7 +86,6 @@ fun EntityListItem(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     valueLabel: String? = null,
-    highlightValue: Boolean = false,
     onClick: (() -> Unit)? = null,
     onClickLabel: String? = null,
     onEdit: (() -> Unit)? = null,
@@ -123,16 +122,11 @@ fun EntityListItem(
                 horizontalAlignment = Alignment.End,
                 modifier = Modifier.padding(start = Dimens.spaceM)
             ) {
-                if (highlightValue) {
-                    HighlightedValue(value)
-                } else {
-                    Text(
-                        text = value,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.carbColor
+                )
                 if (valueLabel != null) {
                     Text(
                         text = valueLabel,
@@ -153,22 +147,6 @@ fun EntityListItem(
                 }
             }
         }
-    }
-}
-
-/** Information principale d'une carte (glucides d'un repas) : en gras sur un fond coloré. */
-@Composable
-private fun HighlightedValue(text: String) {
-    Surface(
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.primary
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = Dimens.spaceS, vertical = Dimens.spaceXs)
-        )
     }
 }
 

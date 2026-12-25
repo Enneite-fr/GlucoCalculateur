@@ -31,7 +31,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.glucocalculateur.R
@@ -42,6 +41,7 @@ import com.example.glucocalculateur.ui.currentLocale
 import com.example.glucocalculateur.ui.formatCarbs
 import com.example.glucocalculateur.ui.formatNumber
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -102,7 +102,7 @@ fun DecimalField(
         supportingText = when {
             error != null -> { { Text(error) } }
             supportingText != null -> {
-                { Text(supportingText, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold) }
+                { Text(supportingText, color = MaterialTheme.carbColor) }
             }
             else -> null
         },

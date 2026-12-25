@@ -17,7 +17,7 @@ internal data class TextContrast(
     val main: Float,
     /** Heures, poids, légendes. */
     val secondary: Float,
-    /** Valeurs de glucides, titres de section. */
+    /** Titres de section, liens, boutons. */
     val colored: Float,
 )
 
@@ -25,14 +25,14 @@ internal data class TextContrast(
 internal val LightTextContrast = TextContrast(main = 15f, secondary = 11f, colored = 9f)
 internal val DarkTextContrast = TextContrast(main = 11f, secondary = 9f, colored = 7f)
 
-/** Texte posé sur un fond coloré (boutons, onglet actif, valeurs de glucides). */
+/** Texte posé sur un fond coloré (boutons, onglet actif). */
 internal const val CONTAINER_TEXT_CONTRAST = 7f
 
 /** Contours des champs et des boutons. */
 internal const val OUTLINE_CONTRAST = 4.5f
 
 /** Fonds neutres sur lesquels l'application et Material 3 posent du texte. */
-private fun ColorScheme.textSurfaces(): List<Color> = listOf(
+internal fun ColorScheme.textSurfaces(): List<Color> = listOf(
     background, surface, surfaceContainerLowest, surfaceContainerLow,
     surfaceContainer, surfaceContainerHigh, surfaceContainerHighest,
 )
@@ -119,4 +119,4 @@ private fun readablePair(container: Color, content: Color): Pair<Color, Color> {
 private fun Color.tone(): Float = convert(ColorSpaces.CieLab).component1()
 
 /** Luminance pour laquelle le noir et le blanc ressortent autant. */
-private const val MID_LUMINANCE = 0.18f
+internal const val MID_LUMINANCE = 0.18f

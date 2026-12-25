@@ -9,6 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 
 class ContrastTest {
@@ -61,6 +62,26 @@ class ContrastTest {
         assertReadable("fond moyen", scheme)
         assertEquals(Color.White, scheme.onPrimaryContainer)
     }
+
+    @Test
+    fun carbColorIsMoreVividThanPrimary() {
+        for (hue in 0 until 360 step 30) {
+            for (scheme in listOf(tonalLightColorScheme(palette(hue, 40f, 0f)), tonalDarkColorScheme(palette(hue, 40f, 0f)))) {
+                val readable = scheme.withReadableText()
+                val carbs = readable.vividCarbColor()
+                assertTrue("teinte $hue : $carbs", chroma(carbs) > chroma(readable.primary))
+            }
+        }
+    }
+
+    @Test
+    fun grayPaletteStillGetsVividCarbColor() {
+        val carbs = tonalLightColorScheme(palette(0, 0f, 0f)).withReadableText().vividCarbColor()
+        assertTrue("$carbs", chroma(carbs) > 0.1f)
+    }
+
+    private fun chroma(color: Color): Float =
+        color.convert(ColorSpaces.Oklab).let { hypot(it.component2(), it.component3()) }
 
     /** Imite les palettes d'Android : le ton vaut 100 - numéro / 10 (system_accent1_600 : ton 40). */
     private fun palette(hue: Int, chroma: Float, shift: Float): (Int) -> Color = { id ->
@@ -155,6 +176,7 @@ class ContrastTest {
             surfaces.forEach { assertContrast("$name ($theme)", text, it, min) }
         }
         assertContrast("onSurfaceVariant sur surfaceVariant ($theme)", onSurfaceVariant, surfaceVariant, 4.5f)
+        surfaces.forEach { assertContrast("glucides ($theme)", vividCarbColor(), it, 4.5f) }
         listOf(
             Triple("onPrimary", onPrimary, primary),
             Triple("onSecondary", onSecondary, secondary),
