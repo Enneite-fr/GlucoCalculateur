@@ -11,6 +11,8 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -123,10 +125,17 @@ fun GlucoCalculateurTheme(
         else -> LightColors
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme.withReadableText(),
-        typography = AppTypography,
-        shapes = AppShapes,
-        content = content
-    )
+    val readableScheme = colorScheme.withReadableText()
+    val carbColor = remember(readableScheme.primary, readableScheme.textSurfaces()) {
+        readableScheme.vividCarbColor()
+    }
+
+    CompositionLocalProvider(LocalCarbColor provides carbColor) {
+        MaterialTheme(
+            colorScheme = readableScheme,
+            typography = AppTypography,
+            shapes = AppShapes,
+            content = content
+        )
+    }
 }

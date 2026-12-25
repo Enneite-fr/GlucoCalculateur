@@ -63,6 +63,7 @@ import com.example.glucocalculateur.ui.formatCarbs
 import com.example.glucocalculateur.ui.formatGrams
 import com.example.glucocalculateur.ui.rememberDateFormats
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.time.LocalDate
 
@@ -211,14 +212,14 @@ private fun LazyListScope.dayHeader(group: DayGroup, formats: DateFormats) {
             Text(
                 text = formats.fullDate(group.date),
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
             if (group.meals.isNotEmpty()) {
                 Text(
                     text = formatCarbs(group.totalCarbs),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.carbColor
                 )
             }
         }

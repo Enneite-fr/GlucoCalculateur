@@ -41,6 +41,7 @@ import com.example.glucocalculateur.ui.currentLocale
 import com.example.glucocalculateur.ui.formatCarbs
 import com.example.glucocalculateur.ui.formatNumber
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -98,7 +99,13 @@ fun DecimalField(
         label = { Text(label) },
         suffix = suffix?.let { { Text(it) } },
         isError = error != null,
-        supportingText = (error ?: supportingText)?.let { { Text(it) } },
+        supportingText = when {
+            error != null -> { { Text(error) } }
+            supportingText != null -> {
+                { Text(supportingText, color = MaterialTheme.carbColor) }
+            }
+            else -> null
+        },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = imeAction),
         keyboardActions = KeyboardActions(onAny = { onImeAction() }),
         singleLine = true,

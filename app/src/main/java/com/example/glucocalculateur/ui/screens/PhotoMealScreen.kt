@@ -93,6 +93,7 @@ import com.example.glucocalculateur.ui.currentLocale
 import com.example.glucocalculateur.ui.formatCarbsPer100g
 import com.example.glucocalculateur.ui.formatGrams
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -528,7 +529,7 @@ private fun PlateLineCard(
                     }
                 }
                 lineCarbs(carbsPer100g, line.weightGrams ?: 0.0)?.let {
-                    Text(formatGrams(it), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(formatGrams(it), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.carbColor)
                 }
                 IconButton(onClick = onRemove) {
                     Icon(

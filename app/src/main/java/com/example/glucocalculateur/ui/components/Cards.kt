@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 
 /** Carte standard de l'application : forme, couleur, clic et appui long. */
 @OptIn(ExperimentalFoundationApi::class)
@@ -124,7 +125,7 @@ fun EntityListItem(
                 Text(
                     text = value,
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.carbColor
                 )
                 if (valueLabel != null) {
                     Text(

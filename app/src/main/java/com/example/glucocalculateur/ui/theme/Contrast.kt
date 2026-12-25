@@ -11,20 +11,28 @@ import androidx.compose.ui.graphics.luminance
  * Repère : 4,5 est le minimum des règles d'accessibilité WCAG (niveau AA), 7 le niveau renforcé (AAA).
  */
 
-/** Texte principal : noms des repas, des aliments, des recettes. */
-internal const val MAIN_TEXT_CONTRAST = 11f
+/** Contrastes minimaux des textes posés sur les fonds neutres. */
+internal data class TextContrast(
+    /** Noms des repas, des aliments, des recettes. */
+    val main: Float,
+    /** Heures, poids, légendes. */
+    val secondary: Float,
+    /** Titres de section, liens, boutons. */
+    val colored: Float,
+)
 
-/** Texte secondaire : heures, poids, légendes. */
-internal const val SECONDARY_TEXT_CONTRAST = 9f
+/** Sur un fond clair, un texte coloré paraît vite délavé : on y est plus exigeant. */
+internal val LightTextContrast = TextContrast(main = 15f, secondary = 11f, colored = 9f)
+internal val DarkTextContrast = TextContrast(main = 11f, secondary = 9f, colored = 7f)
 
-/** Texte coloré (valeurs de glucides, titres de section) et texte posé sur un fond coloré. */
-internal const val COLORED_TEXT_CONTRAST = 7f
+/** Texte posé sur un fond coloré (boutons, onglet actif). */
+internal const val CONTAINER_TEXT_CONTRAST = 7f
 
 /** Contours des champs et des boutons. */
 internal const val OUTLINE_CONTRAST = 4.5f
 
 /** Fonds neutres sur lesquels l'application et Material 3 posent du texte. */
-private fun ColorScheme.textSurfaces(): List<Color> = listOf(
+internal fun ColorScheme.textSurfaces(): List<Color> = listOf(
     background, surface, surfaceContainerLowest, surfaceContainerLow,
     surfaceContainer, surfaceContainerHigh, surfaceContainerHighest,
 )
@@ -33,13 +41,14 @@ private fun ColorScheme.textSurfaces(): List<Color> = listOf(
 internal fun ColorScheme.withReadableText(): ColorScheme {
     val surfaces = textSurfaces()
     val lighterText = surface.luminance() < MID_LUMINANCE
+    val target = if (lighterText) DarkTextContrast else LightTextContrast
     fun Color.onSurfaces(minContrast: Float) = readableOn(surfaces, minContrast, lighterText)
-    fun Color.onAccent(accent: Color) = readableOn(listOf(accent), COLORED_TEXT_CONTRAST, !lighterText)
+    fun Color.onAccent(accent: Color) = readableOn(listOf(accent), CONTAINER_TEXT_CONTRAST, !lighterText)
 
-    val primary = primary.onSurfaces(COLORED_TEXT_CONTRAST)
-    val secondary = secondary.onSurfaces(COLORED_TEXT_CONTRAST)
-    val tertiary = tertiary.onSurfaces(COLORED_TEXT_CONTRAST)
-    val error = error.onSurfaces(COLORED_TEXT_CONTRAST)
+    val primary = primary.onSurfaces(target.colored)
+    val secondary = secondary.onSurfaces(target.colored)
+    val tertiary = tertiary.onSurfaces(target.colored)
+    val error = error.onSurfaces(target.colored)
     val (primaryContainer, onPrimaryContainer) = readablePair(primaryContainer, onPrimaryContainer)
     val (secondaryContainer, onSecondaryContainer) = readablePair(secondaryContainer, onSecondaryContainer)
     val (tertiaryContainer, onTertiaryContainer) = readablePair(tertiaryContainer, onTertiaryContainer)
@@ -51,7 +60,7 @@ internal fun ColorScheme.withReadableText(): ColorScheme {
         onPrimary = onPrimary.onAccent(primary),
         primaryContainer = primaryContainer,
         onPrimaryContainer = onPrimaryContainer,
-        inversePrimary = inversePrimary.readableOn(listOf(inverseSurface), COLORED_TEXT_CONTRAST, !lighterText),
+        inversePrimary = inversePrimary.readableOn(listOf(inverseSurface), CONTAINER_TEXT_CONTRAST, !lighterText),
         secondary = secondary,
         onSecondary = onSecondary.onAccent(secondary),
         secondaryContainer = secondaryContainer,
@@ -60,9 +69,9 @@ internal fun ColorScheme.withReadableText(): ColorScheme {
         onTertiary = onTertiary.onAccent(tertiary),
         tertiaryContainer = tertiaryContainer,
         onTertiaryContainer = onTertiaryContainer,
-        onBackground = onBackground.onSurfaces(MAIN_TEXT_CONTRAST),
-        onSurface = onSurface.onSurfaces(MAIN_TEXT_CONTRAST),
-        onSurfaceVariant = onSurfaceVariant.onSurfaces(SECONDARY_TEXT_CONTRAST),
+        onBackground = onBackground.onSurfaces(target.main),
+        onSurface = onSurface.onSurfaces(target.main),
+        onSurfaceVariant = onSurfaceVariant.onSurfaces(target.secondary),
         inverseSurface = inverseSurface,
         inverseOnSurface = inverseOnSurface,
         error = error,
@@ -103,11 +112,11 @@ internal fun Color.readableOn(backgrounds: List<Color>, minContrast: Float, ligh
  */
 private fun readablePair(container: Color, content: Color): Pair<Color, Color> {
     val lighterText = content.luminance() > container.luminance()
-    val readableContent = content.readableOn(listOf(container), COLORED_TEXT_CONTRAST, lighterText)
-    return container.readableOn(listOf(readableContent), COLORED_TEXT_CONTRAST, !lighterText) to readableContent
+    val readableContent = content.readableOn(listOf(container), CONTAINER_TEXT_CONTRAST, lighterText)
+    return container.readableOn(listOf(readableContent), CONTAINER_TEXT_CONTRAST, !lighterText) to readableContent
 }
 
 private fun Color.tone(): Float = convert(ColorSpaces.CieLab).component1()
 
 /** Luminance pour laquelle le noir et le blanc ressortent autant. */
-private const val MID_LUMINANCE = 0.18f
+internal const val MID_LUMINANCE = 0.18f

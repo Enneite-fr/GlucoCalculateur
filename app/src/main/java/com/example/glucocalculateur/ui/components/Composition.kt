@@ -33,6 +33,7 @@ import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.ui.formatCarbsPer100g
 import com.example.glucocalculateur.ui.formatGrams
 import com.example.glucocalculateur.ui.theme.Dimens
+import com.example.glucocalculateur.ui.theme.carbColor
 
 /**
  * Ligne de composition : libellé, poids, glucides et suppression.
@@ -74,7 +75,7 @@ fun CompositionRow(
         Text(
             text = carbs?.let { formatGrams(it) } ?: "—",
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.primary,
+            color = MaterialTheme.carbColor,
             modifier = Modifier.padding(start = Dimens.spaceS)
         )
         if (onRemove != null) {
@@ -119,7 +120,7 @@ fun CarbTotalBar(totalCarbs: Double, totalWeight: Double, modifier: Modifier = M
                 Text(
                     formatGrams(totalCarbs),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.carbColor
                 )
             }
             Column(horizontalAlignment = Alignment.End) {
