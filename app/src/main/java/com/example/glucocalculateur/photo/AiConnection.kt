@@ -12,7 +12,7 @@ enum class AiProvider(val label: String?, val baseUrl: String, val defaultModel:
     OPENAI("OpenAI", "https://api.openai.com/v1", "gpt-5.4-mini", "https://platform.openai.com/api-keys"),
     MISTRAL("Mistral", "https://api.mistral.ai/v1", "mistral-large-4-0", "https://console.mistral.ai/api-keys"),
 
-    CLAUDE("Claude", "https://api.anthropic.com/v1", "claude-opus-5-6", "https://platform.claude.com/settings/keys"),
+    CLAUDE("Claude", "https://api.anthropic.com/v1", "claude-opus-5-6", "https://platform.claude.com/keys/api-keys"),
 
     /** Adresse saisie par l'utilisateur : IA autohébergée ou autre service compatible. */
     CUSTOM(null, "", "", null)
