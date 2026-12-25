@@ -200,7 +200,7 @@
     <string name="photo_not_in_foods">Absent de vos aliments : choisissez ou créez.</string>
     <string name="photo_new_food">Nouvel aliment, valeur estimée</string>
     <string name="photo_pick">Choisir</string>
-    <string name="photo_change">Changer</string>
+    <string name="photo_change">Remplacer</string>
     <string name="photo_create">Créer</string>
     <string name="photo_weight">Poids : %1$s</string>
     <string name="photo_weight_estimated">Poids estimé : %1$s</string>
@@ -321,7 +321,7 @@
     <string name="ai_step_generic_key">1. Ouvrez la page des clés du service.\n2. Connectez-vous et créez une clé.\n3. Copiez-la : elle ne s\'affiche souvent qu\'une fois.</string>
     <string name="ai_welcome_title">Choisissez votre assistant</string>
     <string name="ai_welcome_text">Il reconnaît les aliments sur vos photos. Vous vérifiez toujours le résultat.</string>
-    <string name="ai_welcome_connect">Connecter mon compte</string>
+    <string name="ai_welcome_connect">Connecter un compte</string>
     <string name="ai_welcome_connect_hint">Recommandé. L\'app vous guide pas à pas vers un service européen, gratuit ou payant.</string>
     <string name="ai_welcome_try">Essayer tout de suite</string>
     <string name="ai_welcome_try_hint">Sans compte, avec OVHcloud (France) : 2 analyses par minute.</string>

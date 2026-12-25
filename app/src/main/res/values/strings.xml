@@ -191,7 +191,7 @@
     <string name="photo_not_in_foods">Not in your foods: choose or create one.</string>
     <string name="photo_new_food">New food, estimated value</string>
     <string name="photo_pick">Choose</string>
-    <string name="photo_change">Change</string>
+    <string name="photo_change">Replace</string>
     <string name="photo_create">Create</string>
     <string name="photo_weight">Weight: %1$s</string>
     <string name="photo_weight_estimated">Estimated weight: %1$s</string>
@@ -312,7 +312,7 @@
     <string name="ai_step_generic_key">1. Open the service\'s keys page.\n2. Sign in and create a key.\n3. Copy it: it is often shown only once.</string>
     <string name="ai_welcome_title">Choose your assistant</string>
     <string name="ai_welcome_text">It recognizes the foods in your photos. You always check the result.</string>
-    <string name="ai_welcome_connect">Connect my account</string>
+    <string name="ai_welcome_connect">Connect an account</string>
     <string name="ai_welcome_connect_hint">Recommended. The app guides you step by step to a European service, free or paid.</string>
     <string name="ai_welcome_try">Try it now</string>
     <string name="ai_welcome_try_hint">No account, with OVHcloud (France): 2 analyses per minute.</string>
