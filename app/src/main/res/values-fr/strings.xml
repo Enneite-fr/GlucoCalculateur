@@ -325,11 +325,12 @@
     <string name="ai_welcome_connect_hint">Recommandé. L\'app vous guide pas à pas vers un service européen, gratuit ou payant.</string>
     <string name="ai_welcome_try">Essayer tout de suite</string>
     <string name="ai_welcome_try_hint">Sans compte, avec OVHcloud (France) : 2 analyses par minute.</string>
+    <string name="ai_welcome_device">Utiliser l\'IA du téléphone</string>
+    <string name="ai_welcome_device_hint">Gemini Nano, de Google, sans compte ni clé. La photo reste sur le téléphone, mais les aliments sont moins bien reconnus.</string>
     <string name="ai_welcome_skip">Continuer sans IA</string>
     <string name="ai_advanced">Réglages avancés</string>
     <string name="ai_picker_title">Quel service utiliser ?</string>
     <string name="ai_group_europe">Services européens et personnels</string>
-    <string name="ai_group_device">Sur ce téléphone</string>
     <string name="ai_group_outside_europe">Hors Europe</string>
     <string name="ai_privacy_policy">Politique de confidentialité</string>
     <string name="ai_more">En savoir plus</string>

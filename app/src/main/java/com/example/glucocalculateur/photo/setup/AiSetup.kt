@@ -4,11 +4,14 @@ import android.os.Parcelable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import com.example.glucocalculateur.photo.AiConnection
 import com.example.glucocalculateur.photo.AiConnectionStore
 import com.example.glucocalculateur.photo.AiProvider
+import com.example.glucocalculateur.photo.GeminiNano
 import kotlinx.parcelize.Parcelize
 
 /** Ce que l'utilisateur vient faire dans l'écran de connexion. */
@@ -22,6 +25,9 @@ private data class Page(val screen: Screen, val provider: AiProvider? = null, va
 /** Parcours de connexion d'une IA : accueil, choix du service, assistant, puis gestion une fois connecté. */
 @Composable
 fun AiSetup(store: AiConnectionStore, goal: SetupGoal, onDone: () -> Unit) {
+    val context = LocalContext.current
+    // Ne démarre pas ML Kit : rien ne part vers Google avant l'avertissement.
+    val nano = remember { GeminiNano.mayBeAvailable(context) }
     var page by rememberSaveable { mutableStateOf(firstPage(store, goal)) }
 
     fun open(provider: AiProvider) {
@@ -45,6 +51,7 @@ fun AiSetup(store: AiConnectionStore, goal: SetupGoal, onDone: () -> Unit) {
         Screen.WELCOME -> WelcomeScreen(
             onTry = AiProvider.inGroup(AiProvider.Group.TRIAL).firstOrNull()?.let { trial -> { open(trial) } },
             onConnect = { page = Page(Screen.PICKER) },
+            onDevice = { page = Page(Screen.NANO) }.takeIf { nano },
             onAdvanced = { page = Page(Screen.ADVANCED) },
             onSkip = onDone,
             onBack = home
@@ -75,7 +82,7 @@ fun AiSetup(store: AiConnectionStore, goal: SetupGoal, onDone: () -> Unit) {
             },
             onDone = onDone
         )
-        Screen.NANO -> NanoScreen(store = store, onBack = { page = Page(Screen.ADVANCED) }, onDone = onDone)
+        Screen.NANO -> NanoScreen(store = store, onBack = { page = Page(Screen.WELCOME) }, onDone = onDone)
         Screen.MANAGE -> ManageScreen(
             store = store,
             choosingModel = goal == SetupGoal.CHOOSE_MODEL,

@@ -18,12 +18,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -31,18 +29,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.photo.AiProvider
-import com.example.glucocalculateur.photo.GeminiNano
 import com.example.glucocalculateur.ui.currentLocale
 import com.example.glucocalculateur.ui.theme.Dimens
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** Accueil. [onTry] est nul quand aucun essai sans clé n'est proposé. */
+/** Accueil. [onTry] est nul quand aucun essai sans clé n'est proposé, [onDevice] quand le téléphone n'a pas d'IA intégrée. */
 @Composable
 internal fun WelcomeScreen(
     onTry: (() -> Unit)?,
     onConnect: () -> Unit,
+    onDevice: (() -> Unit)?,
     onAdvanced: () -> Unit,
     onSkip: () -> Unit,
     onBack: () -> Unit
@@ -57,6 +55,10 @@ internal fun WelcomeScreen(
         if (onTry != null) {
             OutlinedButton(onClick = onTry, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ai_welcome_try)) }
             Hint(stringResource(R.string.ai_welcome_try_hint))
+        }
+        if (onDevice != null) {
+            OutlinedButton(onClick = onDevice, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ai_welcome_device)) }
+            Hint(stringResource(R.string.ai_welcome_device_hint))
         }
         TextButton(onClick = onAdvanced, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ai_advanced)) }
         TextButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ai_welcome_skip)) }
@@ -74,15 +76,9 @@ internal fun ProviderPickerScreen(onPick: (AiProvider) -> Unit, onBack: () -> Un
 
 @Composable
 internal fun AdvancedScreen(onPick: (AiProvider) -> Unit, onBack: () -> Unit, onClose: () -> Unit) {
-    val context = LocalContext.current
-    val nano = remember { GeminiNano.mayBeAvailable(context) }
     SetupScaffold(title = stringResource(R.string.ai_advanced), onBack = onBack, onClose = onClose) {
         Section(stringResource(R.string.ai_group_europe))
         AiProvider.inGroup(AiProvider.Group.ADVANCED).forEach { ProviderCard(it, onPick) }
-        if (nano) {
-            Section(stringResource(R.string.ai_group_device))
-            AiProvider.inGroup(AiProvider.Group.ON_DEVICE).forEach { ProviderCard(it, onPick) }
-        }
         Section(stringResource(R.string.ai_group_outside_europe))
         AiProvider.inGroup(AiProvider.Group.OUTSIDE_EUROPE).forEach { ProviderCard(it, onPick) }
         ReviewDate()

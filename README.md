@@ -38,10 +38,10 @@ L'app ne fournit pas d'IA : vous connectez la vôtre.
 1. Dans un repas, touchez *Analyser une photo* : l'app vous guide pas à pas. Vous pouvez aussi passer par les réglages.
 2. Choisissez un service :
    - **guidés, en Europe** : Mistral AI (France), Berget AI (Suède), Infomaniak ou Lumo de Proton (Suisse) ;
+   - **sur le téléphone**, s'il est compatible : Gemini Nano, après un avertissement à accepter ;
    - **réglages avancés** : Scaleway, OVHcloud, IONOS ou votre propre serveur, comme [Ollama](https://ollama.com/) ;
-   - **hors Europe**, dans les réglages avancés : Google Gemini, OpenAI et Claude ;
-   - **sur le téléphone**, s'il est compatible : Gemini Nano, après un avertissement à accepter.
-3. Collez votre clé : l'app la teste aussitôt.
+   - **hors Europe**, dans les réglages avancés : Google Gemini, OpenAI et Claude.
+3. Collez votre clé : l'app la teste aussitôt. Gemini Nano n'en demande pas.
 
 Mistral AI propose un accès gratuit sans carte bancaire. Les autres services sont payants ou offrent un essai limité, et un abonnement comme ChatGPT Plus ou Claude Pro ne suffit pas.
 
@@ -160,10 +160,10 @@ The app does not include an AI: you connect your own.
 1. In a meal, tap *Analyze a photo*: the app guides you step by step. You can also start from the settings.
 2. Choose a service:
    - **guided, in Europe**: Mistral AI (France), Berget AI (Sweden), Infomaniak or Proton's Lumo (Switzerland);
+   - **on the phone**, if compatible: Gemini Nano, after a warning you must accept;
    - **advanced settings**: Scaleway, OVHcloud, IONOS or your own server, such as [Ollama](https://ollama.com/);
-   - **outside Europe**, in the advanced settings: Google Gemini, OpenAI and Claude;
-   - **on the phone**, if compatible: Gemini Nano, after a warning you must accept.
-3. Paste your key: the app tests it right away.
+   - **outside Europe**, in the advanced settings: Google Gemini, OpenAI and Claude.
+3. Paste your key: the app tests it right away. Gemini Nano does not need one.
 
 Mistral AI has free access without a bank card. The other services charge or offer a limited trial, and a subscription such as ChatGPT Plus or Claude Pro is not enough.
 
