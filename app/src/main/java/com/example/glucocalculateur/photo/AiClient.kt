@@ -114,6 +114,7 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
         (0 until parts.length()).joinToString("") { parts.optJSONObject(it)?.optString("text").orEmpty() }
 
     private fun request(path: String, body: JSONObject?): Any? {
+        val start = System.nanoTime()
         val http = URL("${connection.baseUrl}/$path").openConnection() as HttpURLConnection
         try {
             // Une redirection pourrait envoyer la clé à un autre serveur.
@@ -156,7 +157,9 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
             }
             return json
         } catch (e: IOException) {
-            throw PlateAnalysisException(Reason.NETWORK, cause = e)
+            // Type d'erreur et durée seulement : ils suffisent à distinguer un délai dépassé d'une connexion coupée.
+            val seconds = (System.nanoTime() - start) / 1_000_000_000
+            throw PlateAnalysisException(Reason.NETWORK, "${e.javaClass.simpleName}, $seconds s", e)
         } finally {
             http.disconnect()
         }

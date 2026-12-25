@@ -190,7 +190,7 @@
     <string name="photo_take">Prendre une photo</string>
     <string name="photo_choose">Choisir une photo</string>
     <string name="photo_intro">Photographiez l\'assiette d\'en haut, bien éclairée. L\'IA propose les aliments ; vous vérifiez chaque ligne et pesez si possible.</string>
-    <string name="photo_analyzing">Analyse de la photo…</string>
+    <string name="photo_analyzing">Analyse de la photo… Gardez l\'application à l\'écran.</string>
     <string name="photo_error_unreadable">Cette photo est illisible.</string>
     <string name="photo_retry">Réessayer</string>
     <string name="photo_nothing_found">Aucun aliment reconnu. Essayez une autre photo ou ajoutez les aliments vous-même.</string>
@@ -386,6 +386,7 @@
     <string name="ai_fix_choose_model">Choisir un autre modèle</string>
     <string name="ai_retry_in">Réessayer dans %1$d s</string>
     <string name="ai_error_detail">Réponse du service : %1$s</string>
+    <string name="ai_error_technical">Détail technique : %1$s</string>
     <string name="ai_error_key">Clé non reconnue</string>
     <string name="ai_error_key_info">Elle a peut-être été mal copiée, supprimée ou a expiré.</string>
     <string name="ai_error_payment">Crédit épuisé ou paiement à activer</string>
@@ -399,7 +400,7 @@
     <string name="ai_error_down">Le service est en panne</string>
     <string name="ai_error_down_info">Le problème ne vient pas de vous. Réessayez dans quelques minutes, ou choisissez un autre modèle dans les paramètres.</string>
     <string name="ai_error_offline">Pas de connexion internet</string>
-    <string name="ai_error_offline_info">Vérifiez le Wi-Fi ou les données mobiles.</string>
+    <string name="ai_error_offline_info">Vérifiez le Wi-Fi ou les données mobiles, et gardez l\'application à l\'écran pendant l\'analyse.</string>
     <string name="ai_error_network">Le service ne répond pas</string>
     <string name="ai_error_network_info">La connexion est peut-être lente, ou le modèle trop long à répondre : essayez-en un autre dans les paramètres. Pour un serveur personnel, vérifiez aussi son adresse.</string>
     <string name="ai_error_rejected">Demande refusée par le service</string>

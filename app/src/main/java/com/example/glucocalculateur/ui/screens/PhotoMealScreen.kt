@@ -7,10 +7,10 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Parcelable
 import androidx.activity.compose.BackHandler
-import androidx.annotation.StringRes
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -52,6 +52,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,11 +68,13 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
@@ -92,6 +95,7 @@ import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateKind
 import com.example.glucocalculateur.photo.PlateSource
 import com.example.glucocalculateur.photo.RecognizedFood
+import com.example.glucocalculateur.photo.retryAfterBackground
 import com.example.glucocalculateur.photo.setup.NanoWarning
 import com.example.glucocalculateur.photo.setup.OpenPageButton
 import com.example.glucocalculateur.photo.setup.SetupGoal
@@ -175,6 +179,7 @@ fun PhotoMealScreen(
     var recipeName by rememberSaveable { mutableStateOf("") }
     var confirmClose by rememberSaveable { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     val candidates = remember(foods, recipes, foodMap) {
         recipes.map {
@@ -196,12 +201,15 @@ fun PhotoMealScreen(
         }
     }
 
+    // L'écran éteint mettrait l'application en arrière-plan, et Android couperait sa connexion.
+    if (analyzing) KeepScreenOn()
+
     // Relancée après une rotation si la réponse n'est pas encore arrivée.
     LaunchedEffect(bitmap, analyzing) {
         val image = bitmap ?: return@LaunchedEffect
         if (!analyzing) return@LaunchedEffect
         try {
-            val answer = analyzer.analyze(image, PlateAnswer.prompt(kind, analyzedDescription))
+            val answer = retryAfterBackground(lifecycle) { analyzer.analyze(image, PlateAnswer.prompt(kind, analyzedDescription)) }
             val lines = withContext(Dispatchers.Default) {
                 val matcher = FoodMatcher(candidates, { it.name }, { it.carbsPer100g })
                 PlateAnswer.parse(answer).map { seen ->
@@ -627,6 +635,15 @@ private fun DescriptionField(value: String, onValueChange: (String) -> Unit, ena
         maxLines = 5,
         modifier = Modifier.fillMaxWidth()
     )
+}
+
+@Composable
+private fun KeepScreenOn() {
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
 }
 
 @Composable

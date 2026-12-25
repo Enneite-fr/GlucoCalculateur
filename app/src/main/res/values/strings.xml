@@ -181,7 +181,7 @@
     <string name="photo_take">Take a photo</string>
     <string name="photo_choose">Choose a photo</string>
     <string name="photo_intro">Photograph the plate from above, in good light. The AI suggests the foods; you check every line and weigh if possible.</string>
-    <string name="photo_analyzing">Analyzing the photo…</string>
+    <string name="photo_analyzing">Analyzing the photo… Keep the app on screen.</string>
     <string name="photo_error_unreadable">This photo cannot be read.</string>
     <string name="photo_retry">Try again</string>
     <string name="photo_nothing_found">No food recognized. Try another photo or add the foods yourself.</string>
@@ -377,6 +377,7 @@
     <string name="ai_fix_choose_model">Choose another model</string>
     <string name="ai_retry_in">Try again in %1$d s</string>
     <string name="ai_error_detail">Service response: %1$s</string>
+    <string name="ai_error_technical">Technical detail: %1$s</string>
     <string name="ai_error_key">Key not recognized</string>
     <string name="ai_error_key_info">It may have been copied wrongly, deleted or expired.</string>
     <string name="ai_error_payment">Out of credit or payment to set up</string>
@@ -390,7 +391,7 @@
     <string name="ai_error_down">The service is down</string>
     <string name="ai_error_down_info">The problem is not on your side. Try again in a few minutes, or choose another model in the settings.</string>
     <string name="ai_error_offline">No Internet connection</string>
-    <string name="ai_error_offline_info">Check Wi-Fi or mobile data.</string>
+    <string name="ai_error_offline_info">Check Wi-Fi or mobile data, and keep the app on screen during the analysis.</string>
     <string name="ai_error_network">The service is not responding</string>
     <string name="ai_error_network_info">The connection may be slow, or the model may take too long to answer: try another one in the settings. For a personal server, check its address too.</string>
     <string name="ai_error_rejected">Request refused by the service</string>

@@ -75,7 +75,7 @@ internal suspend fun <T> callService(context: Context, block: () -> T): T = with
         block()
     } catch (e: PlateAnalysisException) {
         val offline = context.getSystemService(ConnectivityManager::class.java)?.activeNetwork == null
-        if (e.reason == Reason.NETWORK && offline) throw PlateAnalysisException(Reason.OFFLINE, cause = e)
+        if (e.reason == Reason.NETWORK && offline) throw PlateAnalysisException(Reason.OFFLINE, e.message, e)
         throw e
     }
 }
