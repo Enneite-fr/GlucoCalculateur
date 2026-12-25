@@ -12,6 +12,8 @@ import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.data.io.RecipeRow
 import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.domain.DateUtils
+import com.example.glucocalculateur.photo.PlateItem
+import com.example.glucocalculateur.photo.PlateSource
 import kotlinx.coroutines.flow.Flow
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
@@ -107,6 +109,40 @@ class GlucoRepository(private val db: AppDatabase) {
     }
 
     suspend fun restoreMeal(meal: MealWithItems) = mealDao.restore(meal)
+
+    /**
+     * Prépare une assiette analysée sur photo : crée les aliments absents, puis, si [recipeName] est fourni,
+     * la recette qui les regroupe. Renvoie les éléments à ajouter au repas.
+     */
+    suspend fun preparePlate(items: List<PlateItem>, recipeName: String?): List<MealItemDraft> = db.withTransaction {
+        val drafts = items.map { item ->
+            when (val source = item.source) {
+                is PlateSource.Food -> MealItemDraft.Food(source.foodId, item.weightGrams)
+                is PlateSource.Recipe -> MealItemDraft.Recipe(source.recipeId, item.weightGrams)
+                is PlateSource.New -> MealItemDraft.Food(createFood(source.name, source.carbsPer100g), item.weightGrams)
+            }
+        }
+        val components = drafts.filterIsInstance<MealItemDraft.Food>()
+        if (recipeName == null || components.isEmpty() || components.size < drafts.size) {
+            drafts
+        } else {
+            val recipeId = saveRecipe(null, recipeName, components.map { RecipeComponentDraft(it.foodId, it.weightGrams) })
+            listOf(MealItemDraft.Recipe(recipeId, components.sumOf { it.weightGrams }))
+        }
+    }
+
+    /** Crée un aliment sans modifier celui qui porterait déjà ce nom avec une autre valeur. */
+    private suspend fun createFood(name: String, carbsPer100g: Double): Long =
+        when (val result = saveFood(null, name, carbsPer100g)) {
+            is SaveFoodResult.Saved -> result.id
+            is SaveFoodResult.NameTaken ->
+                if (result.existing.carbsPer100g == carbsPer100g) {
+                    result.existing.id
+                } else {
+                    val freeName = FoodNames.firstAvailable(FoodNames.clean(name), foodDao.getAll().map { it.name })
+                    foodDao.insert(FoodEntity(name = freeName, carbsPer100g = carbsPer100g))
+                }
+        }
 
     // --- Export ---
 

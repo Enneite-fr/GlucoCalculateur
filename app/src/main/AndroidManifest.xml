@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Uniquement pour envoyer une photo de repas à l'IA que l'utilisateur a connectée -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- http n'est accepté par l'application que pour une IA du réseau local (voir AiAddress) -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,7 +16,8 @@
         android:localeConfig="@xml/locales_config"
         tools:targetApi="33"
         android:supportsRtl="true"
-        android:theme="@style/Theme.GlucoCalculateur">
+        android:theme="@style/Theme.GlucoCalculateur"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -35,6 +40,17 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Reçoit la photo prise par l'appareil photo du téléphone -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.photos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/photo_paths" />
+        </provider>
     </application>
 
 </manifest>

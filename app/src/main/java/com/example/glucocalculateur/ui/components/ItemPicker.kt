@@ -61,10 +61,12 @@ fun ItemPicker(
     recipes: List<RecipeWithComponents>?,
     foodMap: Map<Long, FoodEntity>,
     onAdd: (MealItemDraft) -> Unit,
-    onDone: () -> Unit
+    onDone: () -> Unit,
+    initialQuery: String = "",
+    initialWeight: Double? = null
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    var foodQuery by rememberSaveable { mutableStateOf("") }
+    var foodQuery by rememberSaveable { mutableStateOf(initialQuery) }
     var foodSort by rememberSaveable { mutableStateOf(SortOption.NAME_ASC) }
     var recipeQuery by rememberSaveable { mutableStateOf("") }
     var recipeSort by rememberSaveable { mutableStateOf(SortOption.NAME_ASC) }
@@ -186,6 +188,7 @@ fun ItemPicker(
     foodToWeigh?.let { food ->
         WeightInputDialog(
             title = food.name,
+            initialWeight = initialWeight,
             carbsPer100g = food.carbsPer100g,
             onDismiss = { foodToWeigh = null },
             onConfirm = { weight ->
@@ -197,6 +200,7 @@ fun ItemPicker(
     recipeToWeigh?.let { recipe ->
         WeightInputDialog(
             title = recipe.recipe.name,
+            initialWeight = initialWeight,
             carbsPer100g = recipeCarbs[recipe.recipe.id],
             onDismiss = { recipeToWeigh = null },
             onConfirm = { weight ->

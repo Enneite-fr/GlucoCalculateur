@@ -176,6 +176,7 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
                             viewModel.saveMeal(current.mealId, name, timestamp, items)
                             editor = null
                         },
+                        preparePlate = viewModel::preparePlate,
                         onClose = { editor = null }
                     )
                 } else {

@@ -6,7 +6,7 @@
 
 GlucoCalculateur est une application Android gratuite qui calcule les glucides de vos repas. Elle est pensée pour les personnes diabétiques qui comptent leurs glucides.
 
-Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total de glucides et garde l'historique de vos repas. Tout reste sur votre téléphone, sans compte, sans publicité et sans connexion Internet.
+Vous indiquez ce que vous mangez et en quelle quantité : l'app affiche le total de glucides et garde l'historique de vos repas. Vos données restent sur votre téléphone, sans compte et sans publicité. L'app n'utilise Internet que si vous connectez une IA pour analyser vos photos de repas.
 
 <div>
   <img src="docs/captures/repas.png" width="32%" alt="Les repas de la journée et leur total de glucides">
@@ -29,6 +29,22 @@ Exemple : pour 90 g de crêpes à 22,58 g de glucides pour 100 g, l'app affiche 
 
 **Astuce pour les recettes :** comptez aussi les ingrédients sans glucides, car leur poids compte dans le calcul. Si vous ajoutez de l'eau, créez un aliment « Eau » à 0 g de glucides.
 
+### Repas par photo (facultatif)
+
+Une IA peut proposer les aliments d'une assiette et leur poids à partir d'une photo. Vous vérifiez chaque ligne, puis l'app calcule les glucides avec vos propres aliments. Un aliment absent de votre liste peut être créé, et l'assiette enregistrée comme recette.
+
+L'app ne fournit pas d'IA : vous connectez la vôtre.
+
+1. Dans un repas, touchez *Analyser une photo*, puis *Connecter une IA*.
+2. Choisissez Google Gemini, OpenAI, Mistral, Claude ou une adresse personnelle compatible avec l'API d'OpenAI, comme [Ollama](https://ollama.com/).
+3. Collez votre clé API et choisissez un modèle qui accepte les images.
+
+Gemini propose une offre gratuite limitée. Les autres services peuvent être payants, et un abonnement comme ChatGPT Plus ou Claude Pro ne comprend pas l'accès par clé API. La photo part directement au service choisi, sans son lieu ni sa date. La clé est conservée chiffrée sur le téléphone.
+
+**L'IA se trompe, surtout sur les poids.** Pesez vos aliments chaque fois que possible et n'utilisez pas une estimation non vérifiée pour calculer une dose d'insuline.
+
+### Réglages
+
 Dans les paramètres, vous pouvez choisir le thème clair ou sombre et la langue (français ou anglais).
 
 ### Installation
@@ -49,7 +65,7 @@ Tout se passe dans les paramètres de l'app.
   - **Sauvegarde Android** : si elle est activée sur votre téléphone, Android copie les données de l'app dans votre compte Google. Vous les retrouvez en réinstallant l'app ou en changeant de téléphone.
   - **Sauvegarde dans un dossier** : choisissez un dossier et l'app y dépose un fichier chaque jour ou chaque semaine, seulement si vos données ont changé. Elle garde les 10 dernières sauvegardes. Le bouton *Restaurer* les remet dans l'app sans supprimer vos données actuelles.
 
-**Vers un cloud ou votre serveur** (Nextcloud, WebDAV, SFTP, FTP…) : l'app n'accède pas à Internet, mais une application de synchronisation comme [FolderSync](https://foldersync.io/) peut envoyer le dossier à sa place :
+**Vers un cloud ou votre serveur** (Nextcloud, WebDAV, SFTP, FTP…) : l'app n'envoie pas elle-même ses sauvegardes, mais une application de synchronisation comme [FolderSync](https://foldersync.io/) peut envoyer le dossier à sa place :
 
 1. Dans GlucoCalculateur, choisissez un dossier, par exemple `Documents/GlucoCalculateur`. Android n'accepte ni la racine du stockage ni le dossier Téléchargements.
 2. Dans l'application de synchronisation, ajoutez le compte de votre serveur, puis une synchronisation programmée de ce dossier **du téléphone vers le serveur**.
@@ -113,7 +129,7 @@ Vos données : [politique de confidentialité](PRIVACY.md).
 
 GlucoCalculateur is a free Android app that works out the carbohydrates in your meals. It is designed for people with diabetes who count carbs.
 
-Enter what you eat and how much of it: the app shows the total carbs and keeps a history of your meals. Everything stays on your phone, with no account, no ads and no Internet connection.
+Enter what you eat and how much of it: the app shows the total carbs and keeps a history of your meals. Your data stays on your phone, with no account and no ads. The app uses the Internet only if you connect an AI to analyze your meal photos.
 
 The [screenshots above](#français) show the app in French. You can switch it to English in the settings, but the built-in food names are in French only.
 
@@ -128,6 +144,22 @@ The app has three tabs:
 Example: for 90 g of crêpes at 22.58 g of carbs per 100 g, the app shows 20.32 g of carbs.
 
 **Recipe tip:** include carb-free ingredients too, because their weight counts in the calculation. If you add water, create a "Water" food with 0 g of carbs.
+
+### Meals from a photo (optional)
+
+An AI can suggest the foods on a plate and their weights from a photo. You check every line, then the app works out the carbs from your own foods. A food missing from your list can be created, and the plate saved as a recipe.
+
+The app does not include an AI: you connect your own.
+
+1. In a meal, tap *Analyze a photo*, then *Connect an AI*.
+2. Choose Google Gemini, OpenAI, Mistral, Claude or a personal address compatible with the OpenAI API, such as [Ollama](https://ollama.com/).
+3. Paste your API key and choose a model that accepts images.
+
+Gemini has a limited free tier. The other services may charge you, and a subscription such as ChatGPT Plus or Claude Pro does not include API key access. The photo goes directly to the chosen service, without its location or date. The key is stored encrypted on the phone.
+
+**The AI makes mistakes, especially on weights.** Weigh your food whenever you can, and do not use an unchecked estimate to work out an insulin dose.
+
+### Settings
 
 In the settings, you can choose a light or dark theme and the language (French or English).
 
@@ -149,7 +181,7 @@ Everything is in the app settings.
   - **Android backup**: if it is turned on for your phone, Android copies the app's data to your Google Account. You get it back when you reinstall the app or change phones.
   - **Backup to a folder**: choose a folder and the app saves a file there every day or every week, only if your data has changed. It keeps the last 10 backups. The *Restore* button puts them back in the app without deleting your current data.
 
-**To a cloud or your own server** (Nextcloud, WebDAV, SFTP, FTP…): the app has no Internet access, but a sync app such as [FolderSync](https://foldersync.io/) can send the folder for it:
+**To a cloud or your own server** (Nextcloud, WebDAV, SFTP, FTP…): the app does not send its backups itself, but a sync app such as [FolderSync](https://foldersync.io/) can send the folder for it:
 
 1. In GlucoCalculateur, choose a folder, for example `Documents/GlucoCalculateur`. Android accepts neither the storage root nor the Download folder.
 2. In the sync app, add your server account, then a scheduled sync of this folder **from the phone to the server**.
