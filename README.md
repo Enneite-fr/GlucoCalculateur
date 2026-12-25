@@ -44,6 +44,18 @@ L'app fonctionne à partir d'Android 9.
 
 Tout se passe dans les paramètres de l'app.
 
+#### Sauvegardes automatiques
+
+  - **Sauvegarde Android** : si elle est activée sur votre téléphone, Android copie les données de l'app dans votre compte Google. Vous les retrouvez en réinstallant l'app ou en changeant de téléphone.
+  - **Sauvegarde dans un dossier** : choisissez un dossier et l'app y dépose un fichier chaque jour ou chaque semaine, seulement si vos données ont changé. Elle garde les 10 dernières sauvegardes. Le bouton *Restaurer* les remet dans l'app sans supprimer vos données actuelles.
+
+**Vers un cloud ou votre serveur** (Nextcloud, WebDAV, SFTP, FTP…) : l'app n'accède pas à Internet, mais une application de synchronisation comme [FolderSync](https://foldersync.io/) peut envoyer le dossier à sa place :
+
+1. Dans GlucoCalculateur, choisissez un dossier, par exemple `Documents/GlucoCalculateur`. Android n'accepte ni la racine du stockage ni le dossier Téléchargements.
+2. Dans l'application de synchronisation, ajoutez le compte de votre serveur, puis une synchronisation programmée de ce dossier **du téléphone vers le serveur**.
+
+Les fichiers ne sont pas chiffrés et contiennent l'historique de vos repas : préférez SFTP ou HTTPS à FTP, qui envoie tout en clair.
+
 #### Sauvegarde complète (JSON)
 
 Elle regroupe les aliments, les recettes et les repas dans un seul fichier, pratique pour changer de téléphone. À l'import, les repas déjà présents ne sont pas ajoutés une deuxième fois.
@@ -125,6 +137,18 @@ The app runs on Android 9 and later.
 ### Import and export
 
 Everything is in the app settings.
+
+#### Automatic backups
+
+  - **Android backup**: if it is turned on for your phone, Android copies the app's data to your Google Account. You get it back when you reinstall the app or change phones.
+  - **Backup to a folder**: choose a folder and the app saves a file there every day or every week, only if your data has changed. It keeps the last 10 backups. The *Restore* button puts them back in the app without deleting your current data.
+
+**To a cloud or your own server** (Nextcloud, WebDAV, SFTP, FTP…): the app has no Internet access, but a sync app such as [FolderSync](https://foldersync.io/) can send the folder for it:
+
+1. In GlucoCalculateur, choose a folder, for example `Documents/GlucoCalculateur`. Android accepts neither the storage root nor the Download folder.
+2. In the sync app, add your server account, then a scheduled sync of this folder **from the phone to the server**.
+
+The files are not encrypted and contain your meal history: prefer SFTP or HTTPS to FTP, which sends everything in the clear.
 
 #### Full backup (JSON)
 

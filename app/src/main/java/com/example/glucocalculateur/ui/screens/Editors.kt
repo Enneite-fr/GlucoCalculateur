@@ -53,7 +53,6 @@ import com.example.glucocalculateur.data.RecipeWithComponents
 import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.domain.DateUtils
 import com.example.glucocalculateur.photo.PhotoMeal
-import com.example.glucocalculateur.photo.PlateAnalyzer
 import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.ui.components.AppDatePickerDialog
 import com.example.glucocalculateur.ui.components.AppTimePickerDialog
@@ -88,10 +87,10 @@ fun MealEditorScreen(
     recipeMap: Map<Long, RecipeWithComponents>,
     onSave: (name: String, timestamp: Long, items: List<MealItemDraft>) -> Unit,
     preparePlate: suspend (items: List<PlateItem>, recipeName: String?) -> List<MealItemDraft>,
-    onClose: () -> Unit,
-    photoAnalyzer: PlateAnalyzer? = PhotoMeal.analyzer
+    onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    val photoAnalyzer = remember { PhotoMeal.analyzer(context) }
     val formats = rememberDateFormats()
     val initialDraft = rememberSaveable {
         meal?.let { MealDraft(it.meal.name, it.meal.dateTimestamp, it.items.map(MealItemDraft::from)) }

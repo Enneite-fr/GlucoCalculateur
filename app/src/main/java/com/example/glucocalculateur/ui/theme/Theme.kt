@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 // Palette de repli propre à l'application (vert sauge), utilisée sous Android 12.
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = Color(0xFF2B6A4E),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFB1F1CD),
@@ -51,7 +51,7 @@ private val LightColors = lightColorScheme(
     surfaceContainerHighest = Color(0xFFDFE4DD),
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Color(0xFF95D5B2),
     onPrimary = Color(0xFF003823),
     primaryContainer = Color(0xFF0E5138),
@@ -124,7 +124,7 @@ fun GlucoCalculateurTheme(
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = colorScheme.withReadableText(),
         typography = AppTypography,
         shapes = AppShapes,
         content = content

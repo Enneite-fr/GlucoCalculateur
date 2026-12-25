@@ -1,86 +1,43 @@
 package com.example.glucocalculateur.photo
 
+import android.content.Context
 import android.graphics.Bitmap
-import com.google.mlkit.genai.common.DownloadStatus
-import com.google.mlkit.genai.common.FeatureStatus
-import com.google.mlkit.genai.common.GenAiException
-import com.google.mlkit.genai.prompt.Generation
-import com.google.mlkit.genai.prompt.ImagePart
-import com.google.mlkit.genai.prompt.TextPart
-import com.google.mlkit.genai.prompt.generateContentRequest
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
+import androidx.compose.runtime.Composable
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 
-/** Variante d'essai : analyse par Gemini Nano, le modèle intégré au téléphone. */
+/** Variante d'essai : analyse par l'IA que l'utilisateur a connectée. */
 object PhotoMeal {
-    val analyzer: PlateAnalyzer? = GeminiNanoAnalyzer()
+    private var instance: PlateAnalyzer? = null
+
+    @Synchronized
+    fun analyzer(context: Context): PlateAnalyzer? =
+        instance ?: ConnectedAnalyzer(AiConnectionStore(context.applicationContext)).also { instance = it }
 }
 
-private class GeminiNanoAnalyzer : PlateAnalyzer {
-    private val model by lazy { Generation.getClient() }
+private class ConnectedAnalyzer(private val store: AiConnectionStore) : PlateAnalyzer {
+    override val connectedTo: StateFlow<String?> = store.active
+        .map { it?.displayName }
+        .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, store.active.value?.displayName)
 
-    override suspend fun status(): PlateAnalyzer.Status = translatingErrors {
-        when (model.checkStatus()) {
-            FeatureStatus.AVAILABLE -> PlateAnalyzer.Status.READY
-            FeatureStatus.DOWNLOADABLE, FeatureStatus.DOWNLOADING -> PlateAnalyzer.Status.DOWNLOADABLE
-            else -> PlateAnalyzer.Status.UNAVAILABLE
+    override suspend fun analyze(photo: Bitmap): PlateAnalysis {
+        val connection = store.active.value ?: throw PlateAnalysisException(PlateAnalysisException.Reason.AUTH)
+        return withContext(Dispatchers.IO) {
+            // Réencodée depuis les pixels : ni lieu, ni date, ni modèle de téléphone ne partent avec la photo.
+            val jpeg = ByteArrayOutputStream().also { photo.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
+            val start = System.nanoTime()
+            val text = AiClient(connection).describe(jpeg, PlateAnswer.PROMPT)
+            PlateAnalysis(text, connection.displayName, (System.nanoTime() - start) / 1_000_000)
         }
     }
 
-    override fun download(): Flow<Float?> = flow {
-        translatingErrors {
-            var total = 0L
-            model.download().collect { status ->
-                when (status) {
-                    is DownloadStatus.DownloadStarted -> {
-                        total = status.bytesToDownload
-                        emit(null)
-                    }
-                    is DownloadStatus.DownloadProgress ->
-                        emit(if (total > 0) (status.totalBytesDownloaded.toFloat() / total).coerceIn(0f, 1f) else null)
-                    is DownloadStatus.DownloadFailed -> throw status.e
-                    else -> Unit
-                }
-            }
-        }
-    }
-
-    override suspend fun analyze(photo: Bitmap): PlateAnalysis = translatingErrors {
-        val start = System.nanoTime()
-        val response = model.generateContent(
-            generateContentRequest(ImagePart(photo), TextPart(PlateAnswer.PROMPT)) {
-                temperature = 0.2f
-                seed = 1
-            }
-        )
-        val duration = (System.nanoTime() - start) / 1_000_000
-        PlateAnalysis(
-            text = response.candidates.firstOrNull()?.text.orEmpty(),
-            model = try {
-                model.getBaseModelName()
-            } catch (e: GenAiException) {
-                "Gemini Nano"
-            },
-            durationMillis = duration
-        )
-    }
-
-    private inline fun <T> translatingErrors(block: () -> T): T = try {
-        block()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: GenAiException) {
-        throw PlateAnalysisException(
-            when (e.errorCode) {
-                GenAiException.ErrorCode.BUSY -> PlateAnalysisException.Reason.BUSY
-                GenAiException.ErrorCode.PER_APP_BATTERY_USE_QUOTA_EXCEEDED -> PlateAnalysisException.Reason.QUOTA
-                GenAiException.ErrorCode.NOT_ENOUGH_DISK_SPACE -> PlateAnalysisException.Reason.STORAGE
-                GenAiException.ErrorCode.NEEDS_SYSTEM_UPDATE,
-                GenAiException.ErrorCode.AICORE_INCOMPATIBLE -> PlateAnalysisException.Reason.UPDATE_NEEDED
-                else -> PlateAnalysisException.Reason.OTHER
-            },
-            e
-        )
-    }
+    @Composable
+    override fun ConnectionScreen(onDone: () -> Unit) = AiConnectionScreen(store, onDone)
 }

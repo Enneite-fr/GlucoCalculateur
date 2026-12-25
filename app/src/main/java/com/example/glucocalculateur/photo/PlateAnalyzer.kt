@@ -1,24 +1,27 @@
 package com.example.glucocalculateur.photo
 
 import android.graphics.Bitmap
-import kotlinx.coroutines.flow.Flow
+import androidx.compose.runtime.Composable
+import kotlinx.coroutines.flow.StateFlow
 
 /** Réponse brute de l'IA, avec le nom du modèle et la durée, utiles pour juger l'essai. */
 data class PlateAnalysis(val text: String, val model: String, val durationMillis: Long)
 
-/** Analyse d'une photo de repas par une IA qui s'exécute sur le téléphone. */
+/** Analyse d'une photo de repas par l'IA que l'utilisateur a connectée. */
 interface PlateAnalyzer {
-    enum class Status { UNAVAILABLE, DOWNLOADABLE, READY }
-
-    suspend fun status(): Status
-
-    /** Télécharge le modèle ; émet la part reçue (0 à 1), ou `null` si elle est inconnue. */
-    fun download(): Flow<Float?>
+    /** Nom de l'IA connectée, ou `null` s'il n'y en a pas. */
+    val connectedTo: StateFlow<String?>
 
     /** @throws PlateAnalysisException si l'IA ne répond pas. */
     suspend fun analyze(photo: Bitmap): PlateAnalysis
+
+    /** Écran de connexion, affiché par-dessus l'écran appelant. */
+    @Composable
+    fun ConnectionScreen(onDone: () -> Unit)
 }
 
-class PlateAnalysisException(val reason: Reason, cause: Throwable) : Exception(cause.message, cause) {
-    enum class Reason { BUSY, QUOTA, STORAGE, UPDATE_NEEDED, OTHER }
+/** [message] : explication donnée par le service, si elle existe. */
+class PlateAnalysisException(val reason: Reason, message: String? = null, cause: Throwable? = null) :
+    Exception(message, cause) {
+    enum class Reason { AUTH, MODEL_NOT_FOUND, QUOTA, BUSY, NETWORK, REJECTED, OTHER }
 }

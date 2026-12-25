@@ -182,19 +182,21 @@
 
     <!-- Repas par photo (variante d'essai) -->
     <string name="photo_analyze">Analyser une photo (essai)</string>
+    <string name="photo_connect">Connecter une IA</string>
+    <string name="photo_connect_info">Pour analyser une photo, connectez d\'abord l\'IA de votre choix.</string>
+    <string name="photo_connected_to">La photo est envoyée à %1$s, sans son lieu ni sa date.</string>
+    <string name="photo_change_ai">Changer d\'IA</string>
+    <string name="photo_error_auth">La clé est refusée par ce service.</string>
+    <string name="photo_error_model">Ce modèle est introuvable. Choisissez-en un autre.</string>
+    <string name="photo_error_network">Le service ne répond pas. Vérifiez la connexion et l\'adresse.</string>
+    <string name="photo_error_rejected">Le service a refusé la demande. Vérifiez que le modèle accepte les images.</string>
     <string name="photo_title">Repas par photo</string>
     <string name="photo_take">Prendre une photo</string>
     <string name="photo_choose">Choisir une photo</string>
-    <string name="photo_intro">Photographiez l\'assiette d\'en haut, bien éclairée. L\'IA propose les aliments ; vous vérifiez chaque ligne et pesez si possible. La photo est analysée sur ce téléphone.</string>
-    <string name="photo_unavailable">Gemini Nano n\'est pas disponible sur ce téléphone. Après une mise à jour ou une réinitialisation, il peut falloir attendre quelques heures.</string>
-    <string name="photo_download_info">Le modèle d\'IA doit d\'abord être téléchargé. Préférez le Wi-Fi, car il peut être volumineux.</string>
-    <string name="photo_download">Télécharger le modèle</string>
-    <string name="photo_downloading">Téléchargement du modèle…</string>
+    <string name="photo_intro">Photographiez l\'assiette d\'en haut, bien éclairée. L\'IA propose les aliments ; vous vérifiez chaque ligne et pesez si possible.</string>
     <string name="photo_analyzing">Analyse de la photo…</string>
-    <string name="photo_error_busy">L\'IA est occupée. Réessayez dans un instant.</string>
-    <string name="photo_error_quota">La limite d\'utilisation de l\'IA est atteinte. Réessayez plus tard.</string>
-    <string name="photo_error_storage">Il n\'y a pas assez de place sur le téléphone pour le modèle d\'IA.</string>
-    <string name="photo_error_update">Une mise à jour du système ou d\'Android AICore est nécessaire.</string>
+    <string name="photo_error_busy">L\'IA est indisponible. Réessayez dans un instant.</string>
+    <string name="photo_error_quota">La limite d\'utilisation de cette IA est atteinte, ou le compte n\'a plus de crédit.</string>
     <string name="photo_error_other">L\'analyse a échoué.</string>
     <string name="photo_error_unreadable">Cette photo est illisible.</string>
     <string name="photo_retry">Réessayer</string>
@@ -221,4 +223,26 @@
     <string name="photo_share_log">Partager le journal d\'essai</string>
     <string name="photo_log_empty">Le journal est vide : ajoutez d\'abord une assiette à un repas.</string>
     <string name="photo_no_camera">Aucune application d\'appareil photo n\'est disponible.</string>
+    <string name="android_backup_section">Sauvegarde Android</string>
+    <string name="android_backup_text">Si la sauvegarde est activée sur votre téléphone, Android copie vos aliments, recettes, repas et réglages dans votre compte Google, environ chaque nuit en Wi-Fi. Vous les retrouvez en réinstallant l\'application ou en changeant de téléphone.</string>
+    <string name="android_backup_hint">Pour l\'activer, cherchez « Sauvegarde » dans les paramètres du téléphone. Elle est chiffrée de bout en bout si votre téléphone a un verrouillage d\'écran.</string>
+    <string name="folder_backup_section">Sauvegarde automatique dans un dossier</string>
+    <string name="folder_backup_switch">Sauvegarder dans un dossier de votre choix</string>
+    <string name="folder_backup_hint">Les %1$d dernières sauvegardes sont gardées. Les fichiers ne sont pas chiffrés. Si vous perdez votre téléphone, vous perdez aussi ce dossier, sauf si une application de synchronisation le copie ailleurs (cloud, Nextcloud, SFTP…).</string>
+    <string name="backup_folder_label">Dossier de sauvegarde</string>
+    <string name="change_folder">Changer</string>
+    <string name="backup_daily">Chaque jour</string>
+    <string name="backup_weekly">Chaque semaine</string>
+    <string name="backup_now">Sauvegarder</string>
+    <string name="restore_btn">Restaurer</string>
+    <string name="backup_last_success">Sauvegarde à jour le %1$s à %2$s</string>
+    <string name="backup_never">Aucune sauvegarde pour l\'instant</string>
+    <string name="backup_date_time">%1$s à %2$s</string>
+    <string name="backup_done">Sauvegarde à jour</string>
+    <string name="backup_error_folder">Le dossier de sauvegarde n\'est plus accessible. Choisissez-le à nouveau.</string>
+    <string name="backup_error_write">La dernière sauvegarde a échoué. Vérifiez l\'espace libre ou choisissez un autre dossier.</string>
+    <string name="auto_backup_failing">La sauvegarde automatique ne fonctionne plus.</string>
+    <string name="restore_title">Restaurer une sauvegarde</string>
+    <string name="restore_explanation">La sauvegarde complète vos données actuelles et ne supprime rien. Les aliments et recettes du même nom reprennent leurs valeurs sauvegardées.</string>
+    <string name="restore_empty">Aucune sauvegarde trouvée dans ce dossier.</string>
 </resources>

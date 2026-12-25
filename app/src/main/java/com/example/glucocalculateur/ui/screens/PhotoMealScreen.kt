@@ -66,6 +66,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.FoodNames
@@ -149,7 +150,10 @@ fun PhotoMealScreen(
 
     var photo by rememberSaveable { mutableStateOf<Uri?>(null) }
     var result by rememberSaveable { mutableStateOf<PlateResult?>(null) }
+    val connectedTo by analyzer.connectedTo.collectAsStateWithLifecycle()
+    var connecting by rememberSaveable { mutableStateOf(false) }
     var errorRes by rememberSaveable { mutableStateOf<Int?>(null) }
+    var errorDetail by rememberSaveable { mutableStateOf<String?>(null) }
     var attempt by rememberSaveable { mutableIntStateOf(0) }
     var pickingIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     var creatingIndex by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -185,6 +189,7 @@ fun PhotoMealScreen(
         val image = bitmap ?: return@LaunchedEffect
         if (result != null) return@LaunchedEffect
         errorRes = null
+        errorDetail = null
         try {
             val analysis = analyzer.analyze(image)
             val lines = withContext(Dispatchers.Default) {
@@ -196,7 +201,8 @@ fun PhotoMealScreen(
             }
             result = PlateResult(lines, analysis.text, analysis.model, analysis.durationMillis)
         } catch (e: PlateAnalysisException) {
-            errorRes = errorMessage(e.reason)
+            errorRes = photoErrorMessage(e.reason)
+            errorDetail = e.message
         }
     }
 
@@ -210,6 +216,7 @@ fun PhotoMealScreen(
     fun startWith(uri: Uri) {
         result = null
         errorRes = null
+        errorDetail = null
         asRecipe = false
         recipeName = ""
         photo = uri
@@ -302,10 +309,17 @@ fun PhotoMealScreen(
             verticalArrangement = Arrangement.spacedBy(Dimens.spaceM)
         ) {
             item {
+                if (photo == null) {
+                    Text(
+                        stringResource(R.string.photo_intro),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(bottom = Dimens.spaceM)
+                    )
+                }
                 CaptureSection(
-                    analyzer = analyzer,
-                    hasPhoto = photo != null,
+                    connectedTo = connectedTo,
                     analyzing = photo != null && current == null && errorRes == null,
+                    onConnect = { connecting = true },
                     onPhoto = ::startWith
                 )
             }
@@ -323,11 +337,12 @@ fun PhotoMealScreen(
                 }
             }
             if (photo != null && current == null && errorRes == null) {
-                item { Progress(stringResource(R.string.photo_analyzing), null) }
+                item { Progress(stringResource(R.string.photo_analyzing)) }
             }
             errorRes?.let { message ->
                 item {
                     Text(stringResource(message), color = MaterialTheme.colorScheme.error)
+                    errorDetail?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     if (bitmap != null) {
                         TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.photo_retry)) }
                     }
@@ -459,6 +474,7 @@ fun PhotoMealScreen(
             )
         }
     }
+    if (connecting) analyzer.ConnectionScreen(onDone = { connecting = false })
     if (confirmClose) {
         DiscardChangesDialog(onDiscard = { confirmClose = false; leave() }, onKeepEditing = { confirmClose = false })
     }
@@ -467,37 +483,11 @@ fun PhotoMealScreen(
 private const val NEW_LINE = -1
 private const val MAX_PHOTO_SIDE = 1024
 
-private sealed interface ModelState {
-    data object Checking : ModelState
-    data object Ready : ModelState
-    data object Downloadable : ModelState
-    data object Unavailable : ModelState
-    data class Downloading(val progress: Float?) : ModelState
-    data class Failed(val messageRes: Int) : ModelState
-}
-
-/** État du modèle d'IA, puis prise ou choix de la photo. */
+/** IA connectée, puis prise ou choix de la photo. */
 @Composable
-private fun CaptureSection(analyzer: PlateAnalyzer, hasPhoto: Boolean, analyzing: Boolean, onPhoto: (Uri) -> Unit) {
+private fun CaptureSection(connectedTo: String?, analyzing: Boolean, onConnect: () -> Unit, onPhoto: (Uri) -> Unit) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var state by remember { mutableStateOf<ModelState>(ModelState.Checking) }
-    var check by remember { mutableIntStateOf(0) }
     var noCamera by remember { mutableStateOf(false) }
-
-    LaunchedEffect(check) {
-        state = ModelState.Checking
-        state = try {
-            when (analyzer.status()) {
-                PlateAnalyzer.Status.READY -> ModelState.Ready
-                PlateAnalyzer.Status.DOWNLOADABLE -> ModelState.Downloadable
-                PlateAnalyzer.Status.UNAVAILABLE -> ModelState.Unavailable
-            }
-        } catch (e: PlateAnalysisException) {
-            ModelState.Failed(errorMessage(e.reason))
-        }
-    }
-
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
         if (taken) onPhoto(photoUri(context))
     }
@@ -506,76 +496,55 @@ private fun CaptureSection(analyzer: PlateAnalyzer, hasPhoto: Boolean, analyzing
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
-        if (!hasPhoto) Text(stringResource(R.string.photo_intro), style = MaterialTheme.typography.bodyMedium)
-        when (val model = state) {
-            ModelState.Checking -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            ModelState.Ready -> {
-                Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
-                    OutlinedButton(
-                        enabled = !analyzing,
-                        onClick = {
-                            noCamera = try {
-                                camera.launch(photoUri(context))
-                                false
-                            } catch (e: ActivityNotFoundException) {
-                                true
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
-                        Spacer(Modifier.width(Dimens.spaceS))
-                        Text(stringResource(R.string.photo_take))
+        if (connectedTo == null) {
+            Text(stringResource(R.string.photo_connect_info), style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = onConnect) { Text(stringResource(R.string.photo_connect)) }
+            return@Column
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
+            OutlinedButton(
+                enabled = !analyzing,
+                onClick = {
+                    noCamera = try {
+                        camera.launch(photoUri(context))
+                        false
+                    } catch (e: ActivityNotFoundException) {
+                        true
                     }
-                    OutlinedButton(
-                        enabled = !analyzing,
-                        onClick = {
-                            gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
-                        Spacer(Modifier.width(Dimens.spaceS))
-                        Text(stringResource(R.string.photo_choose))
-                    }
-                }
-                if (noCamera) Text(stringResource(R.string.photo_no_camera), color = MaterialTheme.colorScheme.error)
+                },
+                modifier = Modifier.weight(1f)
+            ) {
+                Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
+                Spacer(Modifier.width(Dimens.spaceS))
+                Text(stringResource(R.string.photo_take))
             }
-            ModelState.Downloadable -> {
-                Text(stringResource(R.string.photo_download_info))
-                Button(
-                    onClick = {
-                        state = ModelState.Downloading(null)
-                        scope.launch {
-                            try {
-                                analyzer.download().collect { state = ModelState.Downloading(it) }
-                                check++
-                            } catch (e: PlateAnalysisException) {
-                                state = ModelState.Failed(errorMessage(e.reason))
-                            }
-                        }
-                    }
-                ) { Text(stringResource(R.string.photo_download)) }
-            }
-            is ModelState.Downloading -> Progress(stringResource(R.string.photo_downloading), model.progress)
-            ModelState.Unavailable -> Text(stringResource(R.string.photo_unavailable), color = MaterialTheme.colorScheme.error)
-            is ModelState.Failed -> {
-                Text(stringResource(model.messageRes), color = MaterialTheme.colorScheme.error)
-                TextButton(onClick = { check++ }) { Text(stringResource(R.string.photo_retry)) }
+            OutlinedButton(
+                enabled = !analyzing,
+                onClick = {
+                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                modifier = Modifier.weight(1f)
+            ) {
+                Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+                Spacer(Modifier.width(Dimens.spaceS))
+                Text(stringResource(R.string.photo_choose))
             }
         }
+        if (noCamera) Text(stringResource(R.string.photo_no_camera), color = MaterialTheme.colorScheme.error)
+        Text(
+            stringResource(R.string.photo_connected_to, connectedTo),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        TextButton(onClick = onConnect, enabled = !analyzing) { Text(stringResource(R.string.photo_change_ai)) }
     }
 }
 
 @Composable
-private fun Progress(label: String, progress: Float?) {
+private fun Progress(label: String) {
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.spaceXs)) {
         Text(label, style = MaterialTheme.typography.bodyMedium)
-        if (progress == null) {
-            LinearProgressIndicator(Modifier.fillMaxWidth())
-        } else {
-            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-        }
+        LinearProgressIndicator(Modifier.fillMaxWidth())
     }
 }
 
@@ -744,11 +713,13 @@ private fun RawAnswer(result: PlateResult) {
     }
 }
 
-private fun errorMessage(reason: PlateAnalysisException.Reason): Int = when (reason) {
-    PlateAnalysisException.Reason.BUSY -> R.string.photo_error_busy
+internal fun photoErrorMessage(reason: PlateAnalysisException.Reason): Int = when (reason) {
+    PlateAnalysisException.Reason.AUTH -> R.string.photo_error_auth
+    PlateAnalysisException.Reason.MODEL_NOT_FOUND -> R.string.photo_error_model
     PlateAnalysisException.Reason.QUOTA -> R.string.photo_error_quota
-    PlateAnalysisException.Reason.STORAGE -> R.string.photo_error_storage
-    PlateAnalysisException.Reason.UPDATE_NEEDED -> R.string.photo_error_update
+    PlateAnalysisException.Reason.BUSY -> R.string.photo_error_busy
+    PlateAnalysisException.Reason.NETWORK -> R.string.photo_error_network
+    PlateAnalysisException.Reason.REJECTED -> R.string.photo_error_rejected
     PlateAnalysisException.Reason.OTHER -> R.string.photo_error_other
 }
 

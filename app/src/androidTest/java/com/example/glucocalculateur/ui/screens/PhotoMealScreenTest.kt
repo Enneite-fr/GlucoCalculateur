@@ -7,6 +7,7 @@ import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -30,8 +31,7 @@ import com.example.glucocalculateur.photo.PlateAnalyzer
 import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateSource
 import com.example.glucocalculateur.ui.theme.GlucoCalculateurTheme
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -47,8 +47,10 @@ class PhotoMealScreenTest {
     private val rice = FoodEntity(id = 1, name = "Riz blanc, cuit, sans sel ajouté", carbsPer100g = 33.2)
 
     private val analyzer = object : PlateAnalyzer {
-        override suspend fun status() = PlateAnalyzer.Status.READY
-        override fun download(): Flow<Float?> = emptyFlow()
+        override val connectedTo = MutableStateFlow("IA simulée")
+
+        @Composable
+        override fun ConnectionScreen(onDone: () -> Unit) = Unit
         override suspend fun analyze(photo: Bitmap) =
             PlateAnalysis("riz blanc ; cuit ; 150 ; 28\nsteak haché ; cuit ; 100 ; 1", "simulé", 1200)
     }
@@ -101,7 +103,8 @@ class PhotoMealScreenTest {
         }
 
         rule.onNodeWithText(string(R.string.photo_choose)).performClick()
-        rule.waitUntil(10_000) { rule.onAllNodesWithText(string(R.string.photo_check_notice)).fetchSemanticsNodes().isNotEmpty() }
+        // Le total, toujours visible, apparaît avec le résultat de l'analyse.
+        rule.waitUntil(10_000) { rule.onAllNodesWithText(string(R.string.total_carbs_label)).fetchSemanticsNodes().isNotEmpty() }
 
         // Le steak est absent des aliments : l'ajout reste bloqué tant qu'il n'est pas traité.
         scrollTo(string(R.string.photo_add_to_meal))

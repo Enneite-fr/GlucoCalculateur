@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 6
-        versionName = "1.2.2"
+        versionCode = 7
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -84,8 +84,8 @@ android {
                 "proguard-rules.pro"
             )
         }
-        // Essai des repas par photo (Gemini Nano). Seule cette variante contient ML Kit, qui ajoute l'accès
-        // à Internet : elle s'installe à côté de l'application et n'est pas destinée au Play Store.
+        // Essai des repas par photo, avec l'IA choisie par l'utilisateur. Seule cette variante accède à Internet :
+        // elle s'installe à côté de l'application et n'est pas destinée au Play Store.
         create("essai") {
             initWith(getByName("debug"))
             isDebuggable = false
@@ -132,13 +132,13 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.appcompat)
     
+    // Sauvegarde automatique planifiée
+    implementation(libs.androidx.work.runtime)
+
     // Room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
-
-    // Analyse de photo, uniquement dans la variante d'essai
-    "essaiImplementation"(libs.mlkit.genai.prompt)
 
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
