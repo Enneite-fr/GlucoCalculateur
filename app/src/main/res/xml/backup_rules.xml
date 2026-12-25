@@ -1,13 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
--->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sauvegarde Android jusqu'à la version 11 : tout est inclus, sauf ce qui est exclu ici. -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- Dossier de sauvegarde choisi : l'autorisation d'accès ne suit pas sur un autre téléphone. -->
+    <exclude domain="sharedpref" path="auto_backup.xml" />
 </full-backup-content>

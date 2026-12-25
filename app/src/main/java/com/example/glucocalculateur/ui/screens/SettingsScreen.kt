@@ -171,6 +171,10 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                 Hint(stringResource(R.string.number_format_note))
             }
 
+            AndroidBackupCard()
+
+            FolderBackupSection(viewModel)
+
             SettingsCard(title = stringResource(R.string.food_csv_section)) {
                 ImportExportRow(
                     onExport = { exportFoods.launch(exportFileName("foods", "csv")) },
@@ -264,7 +268,7 @@ private fun LinkButton(label: String, url: String) {
 }
 
 @Composable
-private fun SettingsCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun SettingsCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -282,6 +286,6 @@ private fun SettingsCard(title: String, content: @Composable ColumnScope.() -> U
 }
 
 @Composable
-private fun Hint(text: String) {
+internal fun Hint(text: String) {
     Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

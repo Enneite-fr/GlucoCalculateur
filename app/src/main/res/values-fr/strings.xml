@@ -179,4 +179,26 @@
     <string name="duplicate_recipe_title">Dupliquer la recette</string>
     <string name="recipe_variant_name">%1$s – variante</string>
     <string name="recipe_name_taken">Une autre recette porte déjà ce nom</string>
+    <string name="android_backup_section">Sauvegarde Android</string>
+    <string name="android_backup_text">Si la sauvegarde est activée sur votre téléphone, Android copie vos aliments, recettes, repas et réglages dans votre compte Google, environ chaque nuit en Wi-Fi. Vous les retrouvez en réinstallant l\'application ou en changeant de téléphone.</string>
+    <string name="android_backup_hint">Pour l\'activer, cherchez « Sauvegarde » dans les paramètres du téléphone. Elle est chiffrée de bout en bout si votre téléphone a un verrouillage d\'écran.</string>
+    <string name="folder_backup_section">Sauvegarde automatique dans un dossier</string>
+    <string name="folder_backup_switch">Sauvegarder dans un dossier de votre choix</string>
+    <string name="folder_backup_hint">Les %1$d dernières sauvegardes sont gardées. Les fichiers ne sont pas chiffrés. Si vous perdez votre téléphone, vous perdez aussi ce dossier, sauf si une application de synchronisation le copie ailleurs (cloud, Nextcloud, SFTP…).</string>
+    <string name="backup_folder_label">Dossier de sauvegarde</string>
+    <string name="change_folder">Changer</string>
+    <string name="backup_daily">Chaque jour</string>
+    <string name="backup_weekly">Chaque semaine</string>
+    <string name="backup_now">Sauvegarder</string>
+    <string name="restore_btn">Restaurer</string>
+    <string name="backup_last_success">Sauvegarde à jour le %1$s à %2$s</string>
+    <string name="backup_never">Aucune sauvegarde pour l\'instant</string>
+    <string name="backup_date_time">%1$s à %2$s</string>
+    <string name="backup_done">Sauvegarde à jour</string>
+    <string name="backup_error_folder">Le dossier de sauvegarde n\'est plus accessible. Choisissez-le à nouveau.</string>
+    <string name="backup_error_write">La dernière sauvegarde a échoué. Vérifiez l\'espace libre ou choisissez un autre dossier.</string>
+    <string name="auto_backup_failing">La sauvegarde automatique ne fonctionne plus.</string>
+    <string name="restore_title">Restaurer une sauvegarde</string>
+    <string name="restore_explanation">La sauvegarde complète vos données actuelles et ne supprime rien. Les aliments et recettes du même nom reprennent leurs valeurs sauvegardées.</string>
+    <string name="restore_empty">Aucune sauvegarde trouvée dans ce dossier.</string>
 </resources>

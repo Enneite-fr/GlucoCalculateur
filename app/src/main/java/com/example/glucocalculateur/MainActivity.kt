@@ -138,7 +138,8 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
         events = viewModel.events,
         snackbarHostState = snackbarHostState,
         onUndoMealDeletion = viewModel::restoreMeal,
-        onShowImportReport = { importReport = it }
+        onShowImportReport = { importReport = it },
+        onOpenSettings = { settingsOpen = true }
     )
 
     // Retour : depuis un autre onglet, revient aux repas (les éditeurs et les paramètres gèrent le leur).

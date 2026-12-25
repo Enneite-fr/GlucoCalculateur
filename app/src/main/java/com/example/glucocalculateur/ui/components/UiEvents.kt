@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.MealWithItems
+import com.example.glucocalculateur.data.backup.BackupError
 import com.example.glucocalculateur.data.io.ImportIssue
 import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.ui.FileOperation
@@ -29,18 +30,20 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Affiche les événements du ViewModel en Snackbar : bilans d'import/export, erreurs,
- * suppression de repas avec « Annuler ».
+ * sauvegardes automatiques, suppression de repas avec « Annuler ».
  */
 @Composable
 fun UiEventsEffect(
     events: Flow<UiEvent>,
     snackbarHostState: SnackbarHostState,
     onUndoMealDeletion: (MealWithItems) -> Unit,
-    onShowImportReport: (ImportReport) -> Unit
+    onShowImportReport: (ImportReport) -> Unit,
+    onOpenSettings: () -> Unit
 ) {
     val context = LocalContext.current
     val undo by rememberUpdatedState(onUndoMealDeletion)
     val showReport by rememberUpdatedState(onShowImportReport)
+    val openSettings by rememberUpdatedState(onOpenSettings)
 
     LaunchedEffect(events) {
         events.collect { event ->
@@ -75,6 +78,26 @@ fun UiEventsEffect(
                     withDismissAction = true,
                     duration = SnackbarDuration.Long
                 )
+                is UiEvent.BackupFinished -> snackbarHostState.showSnackbar(
+                    message = res.getString(
+                        when (event.error) {
+                            null -> R.string.backup_done
+                            BackupError.FOLDER_UNAVAILABLE -> R.string.backup_error_folder
+                            BackupError.WRITE_FAILED -> R.string.backup_error_write
+                        }
+                    ),
+                    withDismissAction = event.error != null,
+                    duration = if (event.error != null) SnackbarDuration.Long else SnackbarDuration.Short
+                )
+                is UiEvent.AutoBackupFailing -> {
+                    val result = snackbarHostState.showSnackbar(
+                        message = res.getString(R.string.auto_backup_failing),
+                        actionLabel = res.getString(R.string.tab_settings),
+                        withDismissAction = true,
+                        duration = SnackbarDuration.Long
+                    )
+                    if (result == SnackbarResult.ActionPerformed) openSettings()
+                }
                 is UiEvent.MealDeleted -> {
                     val result = snackbarHostState.showSnackbar(
                         message = res.getString(R.string.meal_deleted),
