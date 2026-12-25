@@ -35,15 +35,17 @@ Une IA peut proposer les aliments d'un repas ou d'une recette et leur poids à p
 
 L'app ne fournit pas d'IA : vous connectez la vôtre.
 
-1. Dans les réglages, touchez *Connecter une IA*.
+1. Dans un repas, touchez *Analyser une photo* : l'app vous guide pas à pas. Vous pouvez aussi passer par les réglages.
 2. Choisissez un service :
-   - Google Gemini, OpenAI ou Claude ;
-   - un service européen : Mistral, Lumo (Proton), Infomaniak (l'hébergeur d'Euria), Scaleway ou OVHcloud ;
-   - Gemini Nano, sur les téléphones compatibles : il fonctionne sur l'appareil, sans clé, mais reconnaît moins bien les aliments ;
-   - une adresse personnelle compatible avec l'API d'OpenAI, comme [Ollama](https://ollama.com/).
-3. Sauf pour Gemini Nano, collez votre clé API et choisissez un modèle qui accepte les images.
+   - **guidés, en Europe** : Mistral AI (France), Berget AI (Suède) ou Infomaniak (Suisse) ;
+   - **réglages avancés** : Scaleway, OVHcloud, IONOS ou votre propre serveur, comme [Ollama](https://ollama.com/) ;
+   - **hors Europe**, dans les réglages avancés : Google Gemini, OpenAI et Claude ;
+   - **sur le téléphone**, s'il est compatible : Gemini Nano, après un avertissement à accepter.
+3. Collez votre clé : l'app la teste aussitôt.
 
-Gemini propose une offre gratuite limitée. Les autres services peuvent être payants, et un abonnement comme ChatGPT Plus ou Claude Pro ne comprend pas l'accès par clé API. La photo et la description partent directement au service choisi, sans le lieu ni la date de la photo. Avec Gemini Nano, elles restent sur le téléphone. La clé est conservée chiffrée sur le téléphone.
+Mistral AI propose un accès gratuit sans carte bancaire. Les autres services sont payants ou offrent un essai limité, et un abonnement comme ChatGPT Plus ou Claude Pro ne suffit pas.
+
+L'app demande votre accord avant le premier envoi à chaque service. La photo et la description lui parviennent directement, sans le lieu ni la date de la photo. La clé est chiffrée sur le téléphone et exclue de toutes les sauvegardes. Avec Gemini Nano, la photo reste sur le téléphone, mais Google reçoit des mesures techniques d'utilisation.
 
 **L'IA se trompe, surtout sur les poids.** Pesez vos aliments chaque fois que possible et n'utilisez pas une estimation non vérifiée pour calculer une dose d'insuline.
 
@@ -155,15 +157,17 @@ An AI can suggest the foods in a meal or recipe and their weights from a photo. 
 
 The app does not include an AI: you connect your own.
 
-1. In the settings, tap *Connect an AI*.
+1. In a meal, tap *Analyze a photo*: the app guides you step by step. You can also start from the settings.
 2. Choose a service:
-   - Google Gemini, OpenAI or Claude;
-   - a European service: Mistral, Lumo (Proton), Infomaniak (the company behind Euria), Scaleway or OVHcloud;
-   - Gemini Nano, on compatible phones: it runs on the device, without a key, but recognizes foods less well;
-   - a personal address compatible with the OpenAI API, such as [Ollama](https://ollama.com/).
-3. Except for Gemini Nano, paste your API key and choose a model that accepts images.
+   - **guided, in Europe**: Mistral AI (France), Berget AI (Sweden) or Infomaniak (Switzerland);
+   - **advanced settings**: Scaleway, OVHcloud, IONOS or your own server, such as [Ollama](https://ollama.com/);
+   - **outside Europe**, in the advanced settings: Google Gemini, OpenAI and Claude;
+   - **on the phone**, if compatible: Gemini Nano, after a warning you must accept.
+3. Paste your key: the app tests it right away.
 
-Gemini has a limited free tier. The other services may charge you, and a subscription such as ChatGPT Plus or Claude Pro does not include API key access. The photo and description go directly to the chosen service, without the photo's location or date. With Gemini Nano, they stay on the phone. The key is stored encrypted on the phone.
+Mistral AI has free access without a bank card. The other services charge or offer a limited trial, and a subscription such as ChatGPT Plus or Claude Pro is not enough.
+
+The app asks for your consent before the first upload to each service. The photo and description go to it directly, without the photo's location or date. The key is encrypted on the phone and excluded from every backup. With Gemini Nano, the photo stays on the phone, but Google receives technical usage measurements.
 
 **The AI makes mistakes, especially on weights.** Weigh your food whenever you can, and do not use an unchecked estimate to work out an insulin dose.
 

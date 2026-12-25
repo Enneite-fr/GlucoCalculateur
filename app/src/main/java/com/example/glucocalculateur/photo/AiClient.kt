@@ -9,6 +9,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Base64
+import kotlin.math.ceil
 
 /**
  * Appels au service choisi : API Messages pour Claude, « chat completions » pour les autres.
@@ -23,6 +24,14 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
         val answer = if (isClaude) askClaude(photo, prompt) else askChatCompletions(photo, prompt)
         // Certains modèles ouverts écrivent leur réflexion avant la réponse.
         return answer.substringAfterLast("</think>").takeIf { it.isNotBlank() } ?: throw PlateAnalysisException(Reason.OTHER)
+    }
+
+    /** Vérifie la clé et le modèle par une courte question, sans aucune donnée de l'utilisateur. */
+    fun test() {
+        val message = JSONObject().put("role", "user").put("content", "Réponds seulement : OK")
+        val body = JSONObject().put("model", connection.model).put("messages", JSONArray().put(message))
+        if (isClaude) body.put("max_tokens", 1_000)
+        request(if (isClaude) "messages" else "chat/completions", body)
     }
 
     private fun askClaude(photo: String, prompt: String): String {
@@ -62,20 +71,29 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
 
     /** Modèles proposés par le service, par ordre alphabétique, sans ceux qu'il signale incapables de lire une image. */
     fun listModels(): List<String> {
-        val data = (request(if (isClaude) "models?limit=1000" else "models", null) as? JSONObject)?.optJSONArray("data") ?: return emptyList()
-        val models = (0 until data.length()).mapNotNull(data::optJSONObject)
-        return models.filter(::mayReadImages).ifEmpty { models }
-            .mapNotNull { it.optString("id").removePrefix("models/").takeIf(String::isNotEmpty) }
-            .distinct()
-            .sorted()
+        val models = fetchModels()
+        return idsOf(models.filter { readsImages(it) != false }.ifEmpty { models })
     }
 
-    /** Chaque service décrit les capacités à sa façon, ou pas du tout : dans le doute, le modèle est proposé. */
-    private fun mayReadImages(model: JSONObject): Boolean = when (val capabilities = model.opt("capabilities")) {
+    /** Premier modèle que le service déclare capable de lire une image, ou `null` s'il n'en signale aucun. */
+    fun suggestModel(): String? = idsOf(fetchModels().filter { readsImages(it) == true }).firstOrNull()
+
+    private fun fetchModels(): List<JSONObject> {
+        val response = request(if (isClaude) "models?limit=1000" else "models", null) as? JSONObject
+        val data = response?.optJSONArray("data") ?: return emptyList()
+        return (0 until data.length()).mapNotNull(data::optJSONObject)
+    }
+
+    private fun idsOf(models: List<JSONObject>): List<String> = models
+        .mapNotNull { it.optString("id").removePrefix("models/").takeIf(String::isNotEmpty) }
+        .distinct()
+        .sorted()
+
+    /** Chaque service décrit les capacités à sa façon ; `null` s'il ne dit rien. */
+    private fun readsImages(model: JSONObject): Boolean? = when (val capabilities = model.opt("capabilities")) {
         is JSONArray -> (0 until capabilities.length()).any { capabilities.optString(it) == "vision" }
-        is JSONObject -> capabilities.optJSONObject("image_input")?.optBoolean("supported", true)
-            ?: capabilities.optBoolean("vision", true)
-        else -> true
+        is JSONObject -> (capabilities.optJSONObject("image_input")?.opt("supported") ?: capabilities.opt("vision")) as? Boolean
+        else -> null
     }
 
     private fun textOf(message: JSONObject): String = when (val content = message.opt("content")) {
@@ -118,9 +136,15 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
             }
             if (status !in 200..299) {
                 val detail = errorDetail(json)
-                // Gemini répond 400, et non 401, quand la clé est mauvaise.
-                val badKey = status == 400 && detail?.contains("API key", ignoreCase = true) == true
-                throw PlateAnalysisException(if (badKey) Reason.AUTH else reasonFor(status), detail)
+                val reason = when {
+                    // Gemini répond 400, et non 401, quand la clé est mauvaise.
+                    status == 400 && detail?.contains("API key", ignoreCase = true) == true -> Reason.INVALID_KEY
+                    // OpenAI répond 429, et non 402, quand le compte n'a plus de crédit.
+                    status == 429 && errorCode(json) == "insufficient_quota" -> Reason.PAYMENT
+                    else -> reasonFor(status)
+                }
+                val wait = if (reason == Reason.RATE_LIMIT) retryAfterSeconds(http.getHeaderField("Retry-After")) else null
+                throw PlateAnalysisException(reason, detail, retryAfterSeconds = wait)
             }
             return json
         } catch (e: IOException) {
@@ -131,13 +155,23 @@ class AiClient(private val connection: AiConnection, private val readTimeoutMill
     }
 
     private fun reasonFor(status: Int): Reason = when (status) {
-        401, 403 -> Reason.AUTH
+        401 -> Reason.INVALID_KEY
+        402 -> Reason.PAYMENT
+        403 -> Reason.FORBIDDEN
         404 -> Reason.MODEL_NOT_FOUND
-        402, 429 -> Reason.QUOTA
-        in 500..599 -> Reason.BUSY
+        429 -> Reason.RATE_LIMIT
+        in 500..599 -> Reason.SERVICE_DOWN
         in 400..499 -> Reason.REJECTED
         else -> Reason.OTHER
     }
+
+    /** Attente demandée par le service ; une minute s'il ne la précise pas, car les limites sont comptées par minute. */
+    private fun retryAfterSeconds(header: String?): Int =
+        header?.trim()?.toDoubleOrNull()?.let { ceil(it).toInt() }?.coerceIn(1, 3_600) ?: 60
+
+    private fun errorOf(json: Any?): Any? = (if (json is JSONArray) json.optJSONObject(0) else json as? JSONObject)?.opt("error")
+
+    private fun errorCode(json: Any?): String? = (errorOf(json) as? JSONObject)?.optString("code")
 
     /** Explication du service, quel que soit son format ; la clé en est retirée si elle y figure. */
     private fun errorDetail(json: Any?): String? {

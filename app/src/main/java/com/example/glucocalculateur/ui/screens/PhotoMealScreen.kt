@@ -66,6 +66,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -79,6 +80,9 @@ import com.example.glucocalculateur.data.MealItemDraft
 import com.example.glucocalculateur.data.RecipeWithComponents
 import com.example.glucocalculateur.data.io.CsvCodec
 import com.example.glucocalculateur.domain.CarbCalculator
+import com.example.glucocalculateur.photo.AiErrorCard
+import com.example.glucocalculateur.photo.AiFailure
+import com.example.glucocalculateur.photo.AiFix
 import com.example.glucocalculateur.photo.ConnectedAi
 import com.example.glucocalculateur.photo.FoodMatcher
 import com.example.glucocalculateur.photo.PlateAnalysisException
@@ -88,6 +92,9 @@ import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateKind
 import com.example.glucocalculateur.photo.PlateSource
 import com.example.glucocalculateur.photo.RecognizedFood
+import com.example.glucocalculateur.photo.setup.NanoWarning
+import com.example.glucocalculateur.photo.setup.OpenPageButton
+import com.example.glucocalculateur.photo.setup.SetupGoal
 import com.example.glucocalculateur.ui.Formatter
 import com.example.glucocalculateur.ui.components.CarbTotalBar
 import com.example.glucocalculateur.ui.components.DecimalField
@@ -147,14 +154,17 @@ fun PhotoMealScreen(
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
 
     var photo by rememberSaveable { mutableStateOf<Uri?>(null) }
     var result by rememberSaveable { mutableStateOf<PlateResult?>(null) }
     val connectedTo by analyzer.connectedTo.collectAsStateWithLifecycle()
-    var connecting by rememberSaveable { mutableStateOf(false) }
-    var errorRes by rememberSaveable { mutableStateOf<Int?>(null) }
-    var errorDetail by rememberSaveable { mutableStateOf<String?>(null) }
+    // Le choix de l'IA s'ouvre au premier usage ; ensuite, seulement sur demande.
+    var setupGoal by rememberSaveable { mutableStateOf(SetupGoal.CONNECT.takeIf { analyzer.connectedTo.value == null }) }
+    var askingConsent by rememberSaveable { mutableStateOf(false) }
+    var failure by rememberSaveable { mutableStateOf<AiFailure?>(null) }
+    var unreadable by rememberSaveable { mutableStateOf(false) }
     var description by rememberSaveable { mutableStateOf("") }
     var analyzedDescription by rememberSaveable { mutableStateOf("") }
     var analyzing by rememberSaveable { mutableStateOf(false) }
@@ -177,10 +187,10 @@ fun PhotoMealScreen(
             try {
                 withContext(Dispatchers.IO) { decodePhoto(context, uri) }
             } catch (e: IOException) {
-                errorRes = R.string.photo_error_unreadable
+                unreadable = true
                 null
             } catch (e: SecurityException) {
-                errorRes = R.string.photo_error_unreadable
+                unreadable = true
                 null
             }
         }
@@ -201,8 +211,7 @@ fun PhotoMealScreen(
             }
             result = PlateResult(lines)
         } catch (e: PlateAnalysisException) {
-            errorRes = photoErrorMessage(e.reason)
-            errorDetail = e.message
+            failure = AiFailure(e)
         }
         analyzing = false
     }
@@ -216,8 +225,8 @@ fun PhotoMealScreen(
 
     fun startWith(uri: Uri) {
         result = null
-        errorRes = null
-        errorDetail = null
+        failure = null
+        unreadable = false
         asRecipe = false
         recipeName = ""
         analyzing = false
@@ -226,10 +235,24 @@ fun PhotoMealScreen(
 
     fun analyze() {
         result = null
-        errorRes = null
-        errorDetail = null
+        failure = null
         analyzedDescription = description
         analyzing = true
+    }
+
+    /** Le premier envoi à un service demande l'accord de l'utilisateur. */
+    fun requestAnalysis() {
+        if (connectedTo?.hasConsent == true) analyze() else askingConsent = true
+    }
+
+    fun fix(fix: AiFix) {
+        when (fix) {
+            AiFix.RETRY -> requestAnalysis()
+            AiFix.PASTE_KEY -> setupGoal = SetupGoal.PASTE_KEY
+            AiFix.CHOOSE_MODEL -> setupGoal = SetupGoal.CHOOSE_MODEL
+            AiFix.SEE_HELP -> setupGoal = SetupGoal.HELP
+            AiFix.OPEN_ACCOUNT -> connectedTo?.provider?.accountUrl?.let { runCatching { uriHandler.openUri(it) } }
+        }
     }
 
     fun update(index: Int, change: (PlateLine) -> PlateLine) {
@@ -312,7 +335,7 @@ fun PhotoMealScreen(
                 CaptureSection(
                     connectedTo = connectedTo,
                     analyzing = analyzing,
-                    onConnect = { connecting = true },
+                    onConnect = { setupGoal = SetupGoal.CONNECT },
                     onPhoto = ::startWith
                 )
             }
@@ -338,9 +361,9 @@ fun PhotoMealScreen(
                         hint = if (recipeKind) R.string.photo_recipe_description_hint else R.string.photo_description_hint
                     )
                     // Relancer remplace les lignes : proposé seulement si la description a changé.
-                    if (!analyzing && errorRes == null && (current == null || description != analyzedDescription)) {
+                    if (!analyzing && failure == null && (current == null || description != analyzedDescription)) {
                         Button(
-                            onClick = ::analyze,
+                            onClick = ::requestAnalysis,
                             enabled = connectedTo != null,
                             modifier = Modifier.fillMaxWidth().padding(top = Dimens.spaceS)
                         ) {
@@ -352,14 +375,11 @@ fun PhotoMealScreen(
             if (analyzing) {
                 item { Progress(stringResource(R.string.photo_analyzing)) }
             }
-            errorRes?.let { message ->
-                item {
-                    Text(stringResource(message), color = MaterialTheme.colorScheme.error)
-                    errorDetail?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                    if (bitmap != null) {
-                        TextButton(onClick = ::analyze) { Text(stringResource(R.string.photo_retry)) }
-                    }
-                }
+            if (unreadable) {
+                item { Text(stringResource(R.string.photo_error_unreadable), color = MaterialTheme.colorScheme.error) }
+            }
+            failure?.let { current ->
+                item { connectedTo?.let { AiErrorCard(current, it.provider, onFix = ::fix) } }
             }
             if (current != null) {
                 item {
@@ -473,7 +493,37 @@ fun PhotoMealScreen(
             )
         }
     }
-    if (connecting) analyzer.ConnectionScreen(onDone = { connecting = false })
+    val ai = connectedTo
+    if (askingConsent && ai != null) {
+        if (ai.onDevice) {
+            NanoWarning(
+                onAccept = {
+                    askingConsent = false
+                    analyzer.giveConsent()
+                    analyze()
+                },
+                onDismiss = { askingConsent = false }
+            )
+        } else {
+            ConsentDialog(
+                ai = ai,
+                onAccept = {
+                    askingConsent = false
+                    analyzer.giveConsent()
+                    analyze()
+                },
+                onDismiss = { askingConsent = false }
+            )
+        }
+    }
+    setupGoal?.let { goal ->
+        analyzer.ConnectionScreen(goal) { connected ->
+            setupGoal = null
+            failure = null
+            // « Continuer sans IA » : cet écran n'a plus d'utilité.
+            if (!connected && photo == null) leave()
+        }
+    }
     if (confirmClose) {
         DiscardChangesDialog(onDiscard = { confirmClose = false; leave() }, onKeepEditing = { confirmClose = false })
     }
@@ -533,7 +583,7 @@ private fun CaptureSection(connectedTo: ConnectedAi?, analyzing: Boolean, onConn
         Text(
             stringResource(
                 if (connectedTo.onDevice) R.string.photo_connected_on_device else R.string.photo_connected_to,
-                connectedTo.name
+                nameWithCountry(connectedTo)
             ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -541,6 +591,27 @@ private fun CaptureSection(connectedTo: ConnectedAi?, analyzing: Boolean, onConn
         TextButton(onClick = onConnect, enabled = !analyzing) { Text(stringResource(R.string.photo_change_ai)) }
     }
 }
+
+/** Accord demandé avant le premier envoi à chaque service. */
+@Composable
+private fun ConsentDialog(ai: ConnectedAi, onAccept: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.ai_consent_title, ai.name)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
+                Text(stringResource(R.string.ai_consent_text, nameWithCountry(ai)))
+                ai.provider.privacyUrl?.let { OpenPageButton(it, stringResource(R.string.ai_privacy_policy)) }
+            }
+        },
+        confirmButton = { Button(onClick = onAccept) { Text(stringResource(R.string.ai_consent_accept)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } }
+    )
+}
+
+@Composable
+private fun nameWithCountry(ai: ConnectedAi): String =
+    ai.provider.country?.let { "${ai.name} (${stringResource(it)})" } ?: ai.name
 
 /** Précisions facultatives, envoyées à l'IA avec la photo. */
 @Composable
@@ -713,18 +784,6 @@ private fun RecipeOption(
             )
         }
     }
-}
-
-internal fun photoErrorMessage(reason: PlateAnalysisException.Reason): Int = when (reason) {
-    PlateAnalysisException.Reason.AUTH -> R.string.photo_error_auth
-    PlateAnalysisException.Reason.MODEL_NOT_FOUND -> R.string.photo_error_model
-    PlateAnalysisException.Reason.QUOTA -> R.string.photo_error_quota
-    PlateAnalysisException.Reason.BUSY -> R.string.photo_error_busy
-    PlateAnalysisException.Reason.NETWORK -> R.string.photo_error_network
-    PlateAnalysisException.Reason.REJECTED -> R.string.photo_error_rejected
-    PlateAnalysisException.Reason.STORAGE -> R.string.photo_error_storage
-    PlateAnalysisException.Reason.UPDATE_NEEDED -> R.string.photo_error_update
-    PlateAnalysisException.Reason.OTHER -> R.string.photo_error_other
 }
 
 private fun photoFile(context: Context) = File(context.cacheDir, "photos/repas.jpg")

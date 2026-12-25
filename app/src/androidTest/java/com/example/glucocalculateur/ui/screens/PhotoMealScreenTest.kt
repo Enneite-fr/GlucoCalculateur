@@ -28,12 +28,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.MealItemDraft
+import com.example.glucocalculateur.photo.AiProvider
 import com.example.glucocalculateur.photo.ConnectedAi
 import com.example.glucocalculateur.photo.PlateAnalyzer
 import com.example.glucocalculateur.photo.PlateAnswer
 import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateKind
 import com.example.glucocalculateur.photo.PlateSource
+import com.example.glucocalculateur.photo.setup.SetupGoal
 import com.example.glucocalculateur.ui.theme.GlucoCalculateurTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
@@ -51,11 +53,14 @@ class PhotoMealScreenTest {
     private val rice = FoodEntity(id = 1, name = "Riz blanc, cuit, sans sel ajouté", carbsPer100g = 33.2)
 
     private val analyzer = object : PlateAnalyzer {
-        override val connectedTo = MutableStateFlow(ConnectedAi("IA simulée", onDevice = false))
+        override val connectedTo = MutableStateFlow(ConnectedAi(AiProvider.MISTRAL, "IA simulée", hasConsent = false))
         val prompts = mutableListOf<String>()
 
         @Composable
-        override fun ConnectionScreen(onDone: () -> Unit) = Unit
+        override fun ConnectionScreen(goal: SetupGoal, onDone: (connected: Boolean) -> Unit) = Unit
+        override fun giveConsent() {
+            connectedTo.value = connectedTo.value.copy(hasConsent = true)
+        }
         override suspend fun analyze(photo: Bitmap, prompt: String): String {
             prompts += prompt
             return "riz blanc ; cuit ; 150 ; 28\nsteak haché ; cuit ; 100 ; 1"
@@ -118,6 +123,12 @@ class PhotoMealScreenTest {
         rule.onNode(hasSetTextAction()).performTextInput(description)
         scrollTo(string(R.string.photo_start))
         rule.onNodeWithText(string(R.string.photo_start)).performClick()
+        // Sans accord, rien n'est envoyé ; la demande revient au prochain essai.
+        rule.onNodeWithText(string(R.string.cancel)).performClick()
+        rule.waitForIdle()
+        assertEquals(emptyList<String>(), analyzer.prompts)
+        rule.onNodeWithText(string(R.string.photo_start)).performClick()
+        rule.onNodeWithText(string(R.string.ai_consent_accept)).performClick()
         // Le total, toujours visible, apparaît avec le résultat de l'analyse.
         rule.waitUntil(10_000) { rule.onAllNodesWithText(string(R.string.total_carbs_label)).fetchSemanticsNodes().isNotEmpty() }
         assertEquals(listOf(PlateAnswer.prompt(kind, description)), analyzer.prompts)

@@ -51,6 +51,12 @@ android {
         versionCode = 9
         versionName = "1.5.0"
 
+        // Services en attente de confirmation et emplacements des captures : voir gradle.properties.
+        listOf("OVH_SANS_CLE" to "ovhSansCle", "LUMO" to "lumo", "EMPLACEMENTS_CAPTURES" to "emplacementsCaptures")
+            .forEach { (field, property) ->
+                buildConfigField("boolean", field, providers.gradleProperty(property).getOrElse("false").toBoolean().toString())
+            }
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -91,6 +97,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     sourceSets {
         // Schémas Room exportés, utilisés par les tests de migration

@@ -21,7 +21,13 @@ class AiClientTest {
     fun tearDown() = server.close()
 
     /** Répond une fois avec [status] et [body], puis renvoie un client connecté à ce faux serveur. */
-    private fun client(status: Int, body: String, provider: AiProvider = AiProvider.CUSTOM, key: String = "cle-secrete"): AiClient {
+    private fun client(
+        status: Int,
+        body: String,
+        provider: AiProvider = AiProvider.CUSTOM,
+        key: String = "cle-secrete",
+        headers: String = ""
+    ): AiClient {
         thread(isDaemon = true) {
             server.accept().use { socket ->
                 val input = socket.getInputStream()
@@ -32,7 +38,7 @@ class AiClientTest {
                 requestBody = String(input.readNBytes(length))
                 val bytes = body.toByteArray()
                 socket.getOutputStream().apply {
-                    write("HTTP/1.1 $status X\r\nLocation: http://127.0.0.1:1/\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\n\r\n".toByteArray())
+                    write("HTTP/1.1 $status X\r\nLocation: http://127.0.0.1:1/\r\n${headers}Content-Length: ${bytes.size}\r\nConnection: close\r\n\r\n".toByteArray())
                     write(bytes)
                     flush()
                 }
@@ -103,7 +109,7 @@ class AiClientTest {
         val overloaded = failure {
             client(529, """{"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}""", AiProvider.CLAUDE).listModels()
         }
-        assertEquals(Reason.BUSY, overloaded.reason)
+        assertEquals(Reason.SERVICE_DOWN, overloaded.reason)
         assertEquals("Overloaded", overloaded.message)
     }
 
@@ -142,17 +148,54 @@ class AiClientTest {
     @Test
     fun explainsErrorsWithoutShowingKey() {
         val error = failure { client(401, """{"error":{"message":"Bad key cle-secrete"}}""").listModels() }
-        assertEquals(Reason.AUTH, error.reason)
+        assertEquals(Reason.INVALID_KEY, error.reason)
         assertEquals("Bad key •••", error.message)
     }
 
     @Test
     fun readsGeminiErrorList() {
         val error = failure { client(429, """[{"error":{"message":"Quota"}}]""").describe(byteArrayOf(1), "") }
-        assertEquals(Reason.QUOTA, error.reason)
+        assertEquals(Reason.RATE_LIMIT, error.reason)
         assertEquals("Quota", error.message)
         val badKey = failure { client(400, """[{"error":{"message":"API key not valid."}}]""").listModels() }
-        assertEquals(Reason.AUTH, badKey.reason)
+        assertEquals(Reason.INVALID_KEY, badKey.reason)
+    }
+
+    @Test
+    fun eachStatusHasItsOwnReason() {
+        mapOf(
+            401 to Reason.INVALID_KEY, 402 to Reason.PAYMENT, 403 to Reason.FORBIDDEN, 404 to Reason.MODEL_NOT_FOUND,
+            429 to Reason.RATE_LIMIT, 500 to Reason.SERVICE_DOWN, 503 to Reason.SERVICE_DOWN, 422 to Reason.REJECTED
+        ).forEach { (status, reason) -> assertEquals("$status", reason, failure { client(status, "").test() }.reason) }
+        val noCredit = failure { client(429, """{"error":{"message":"Quota","code":"insufficient_quota"}}""").test() }
+        assertEquals(Reason.PAYMENT, noCredit.reason)
+    }
+
+    @Test
+    fun waitsAsLongAsTheServiceAsks() {
+        assertEquals(12, failure { client(429, "", headers = "Retry-After: 12\r\n").test() }.retryAfterSeconds)
+        assertEquals(60, failure { client(429, "").test() }.retryAfterSeconds)
+        assertEquals(null, failure { client(503, "", headers = "Retry-After: 12\r\n").test() }.retryAfterSeconds)
+    }
+
+    @Test
+    fun keyTestSendsNoPhoto() {
+        client(200, """{"choices":[{"message":{"content":"OK"}}]}""").test()
+        assertTrue(requestHead.startsWith("POST /v1/chat/completions "))
+        assertFalse(requestBody.contains("image"))
+    }
+
+    @Test
+    fun trialWithoutKeySendsNoAuthorization() {
+        client(200, """{"choices":[{"message":{"content":"riz"}}]}""", AiProvider.OVHCLOUD_FREE, key = "").describe(byteArrayOf(1), "")
+        assertFalse(requestHead.contains("Authorization", ignoreCase = true))
+    }
+
+    @Test
+    fun suggestsOnlyAModelDeclaredAbleToReadImages() {
+        val suggested = client(200, """{"data":[{"id":"a"},{"id":"b","capabilities":{"vision":true}}]}""").suggestModel()
+        assertEquals("b", suggested)
+        assertEquals(null, client(200, """{"data":[{"id":"a"}]}""").suggestModel())
     }
 
     @Test

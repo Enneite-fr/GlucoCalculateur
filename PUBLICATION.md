@@ -64,17 +64,8 @@ Encoder la clé (PowerShell) puis coller le contenu du presse-papiers dans le se
 3. Remplir les déclarations demandées par la console :
    - **Règles de confidentialité** : URL de [PRIVACY.md](PRIVACY.md) sur GitHub
      (`https://github.com/Enneite-fr/GlucoCalculateur/blob/master/PRIVACY.md`) ;
-   - **Sécurité des données** : à partir de la version 1.4.0, déclarer *Photos* comme donnée collectée, facultative,
-     pour le fonctionnement de l'application. Google appelle
-     [« collecte »](https://support.google.com/googleplay/android-developer/answer/10787469) tout envoi hors de
-     l'appareil, même si l'éditeur ne reçoit rien. L'envoi est déclenché par l'utilisateur vers l'IA qu'il a
-     connectée, cas que Google exclut du « partage ». Les autres données restent sur l'appareil.
-     À partir de la version 1.5.0, suivre aussi la
-     [page de ML Kit](https://developers.google.com/ml-kit/android-data-disclosure) pour les informations techniques
-     envoyées à Google par Gemini Nano ;
-   - **Contenu généré par IA** : vérifier dans la console si l'analyse de photo relève de la
-     [règle de Google](https://support.google.com/googleplay/android-developer/answer/13985936), qui demande alors
-     un moyen de signalement dans l'application ;
+   - **Sécurité des données** : voir le brouillon en [1.5](#15-brouillon--sécurité-des-données-et-ia) ;
+   - **Contenu généré par IA** : voir aussi [1.5](#15-brouillon--sécurité-des-données-et-ia) ;
    - **Classification du contenu**, **public cible** (adultes), **accès à l'application** (aucun identifiant requis),
      **publicités** (aucune) ;
    - **Applications de santé** : cocher uniquement *Nutrition et gestion du poids* (Health & fitness) ;
@@ -87,6 +78,34 @@ Encoder la clé (PowerShell) puis coller le contenu du presse-papiers dans le se
    inviter à consulter un professionnel de santé.
 5. **Comptes personnels récents** : Google impose un **test fermé avec au moins 12 testeurs pendant 14 jours**
    avant de pouvoir publier en production. Commencer par la piste *Test fermé* (ou *Test interne* pour vous seul).
+
+### 1.5 Brouillon : sécurité des données et IA
+
+Réponses proposées pour la version 1.5.0, d'après le code. Google appelle
+[« collecte »](https://support.google.com/googleplay/android-developer/answer/10787469) tout envoi hors de l'appareil,
+même si l'éditeur ne reçoit rien. À relire dans la console avant validation.
+
+| Question | Réponse | Pourquoi |
+| --- | --- | --- |
+| Données collectées : photos | Oui, facultatif | Photo envoyée à l'IA connectée par l'utilisateur |
+| Données collectées : autre contenu de l'utilisateur | Oui, facultatif | Description envoyée avec la photo |
+| Données collectées : performances, diagnostics et identifiants | Oui, facultatif | Mesures de ML Kit, seulement si Gemini Nano est activé ; suivre la [page de Google](https://developers.google.com/ml-kit/android-data-disclosure) |
+| Finalité | Fonctionnement de l'application ; analyse pour ML Kit | |
+| Données partagées | Non | L'envoi à l'IA est déclenché par l'utilisateur, après accord ; cas exclu par Google |
+| Chiffrement en transit | À VÉRIFIER | HTTPS partout, sauf vers un serveur personnel du réseau local en HTTP |
+| Suppression des données | Aucune donnée chez l'éditeur | L'utilisateur s'adresse au service choisi |
+
+Règles à respecter :
+
+- **Contenu généré par IA** : Google demande un
+  [signalement dans l'application](https://support.google.com/googleplay/android-developer/answer/13985936), mais exclut
+  les applications où l'IA [améliore une fonction existante](https://support.google.com/googleplay/android-developer/answer/14094294).
+  L'application n'a pas de conversation et semble donc hors du champ : À VÉRIFIER dans la console.
+- **Public cible** : adultes. Google réserve
+  [Gemini](https://ai.google.dev/gemini-api/terms) et [ML Kit GenAI](https://developers.google.com/ml-kit/genai-terms)
+  aux plus de 18 ans, et interdit l'usage clinique ou les conseils médicaux.
+- **Options `ovhSansCle` et `lumo`** (`gradle.properties`) : les laisser désactivées sans confirmation écrite
+  d'OVHcloud et de Proton. Ajouter alors le service à `PRIVACY.md`.
 
 ---
 

@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.photo.PhotoMeal
+import com.example.glucocalculateur.photo.setup.SetupGoal
 import com.example.glucocalculateur.ui.AppLanguage
 import com.example.glucocalculateur.ui.GlucoCalculateurViewModel
 import com.example.glucocalculateur.ui.ThemeMode
@@ -189,7 +190,7 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium
                 )
                 OutlinedButton(onClick = { connectingAi = true }) {
-                    Text(stringResource(if (connectedAi == null) R.string.photo_connect else R.string.photo_change_ai))
+                    Text(stringResource(if (connectedAi == null) R.string.photo_connect else R.string.ai_manage))
                 }
                 Hint(stringResource(R.string.ai_section_hint))
             }
@@ -236,7 +237,7 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
         }
     }
 
-    if (connectingAi) photoAnalyzer.ConnectionScreen(onDone = { connectingAi = false })
+    if (connectingAi) photoAnalyzer.ConnectionScreen(SetupGoal.CONNECT) { connectingAi = false }
 }
 
 /** Avertissement médical et politique de confidentialité, exigés dans l'application par Google Play. */
