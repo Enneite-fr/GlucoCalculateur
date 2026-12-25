@@ -6,7 +6,7 @@
 
 Cette politique concerne l'application Android GlucoCalculateur (`fr.enneite.glucocalculateur`), éditée par Enneite.
 
-**En bref :** l'application fonctionne sur votre appareil. Son éditeur ne reçoit, ne consulte et ne vend aucune de vos données.
+**En bref :** l'application fonctionne sur votre appareil. Son éditeur ne reçoit, ne consulte et ne vend aucune de vos données. Une photo de repas n'est envoyée à un service d'IA que si vous en connectez un et choisissez une photo à analyser.
 
 ## Données enregistrées par l'application
 
@@ -15,7 +15,8 @@ L'application enregistre sur votre appareil ce que vous y saisissez :
 - les aliments et leurs glucides pour 100 g ;
 - les recettes, leurs ingrédients et leurs poids ;
 - les repas, avec leur nom, leur date, leur heure et leur composition ;
-- vos réglages (thème et langue).
+- vos réglages (thème et langue) ;
+- si vous connectez une IA : le service choisi, son adresse, le modèle et votre clé API.
 
 L'historique de vos repas peut donner des indications sur votre santé. Il sert uniquement à calculer et à afficher vos glucides dans l'application.
 
@@ -23,7 +24,18 @@ L'application ne demande ni nom, ni adresse e-mail, ni compte.
 
 ## Collecte et partage
 
-L'application n'envoie aucune donnée à son éditeur ni à des tiers. Elle ne contient ni publicité, ni outil de mesure d'audience, ni suivi. Elle ne demande pas l'autorisation d'accéder à Internet, à votre position, à vos contacts ou à vos photos.
+L'application n'envoie aucune donnée à son éditeur. Elle ne contient ni publicité, ni outil de mesure d'audience, ni suivi. Elle n'envoie rien à des tiers, sauf si vous utilisez l'analyse de photo décrite ci-dessous, seule fonction qui utilise l'accès à Internet. Elle ne demande pas l'autorisation d'accéder à votre position, à vos contacts ou à l'ensemble de vos photos.
+
+## Analyse de photo par une IA (facultative)
+
+Cette fonction est inactive tant que vous n'avez pas connecté une IA de votre choix : Google Gemini, OpenAI, Mistral, Claude (Anthropic) ou une adresse que vous saisissez.
+
+- **Ce qui est envoyé** : la photo que vous prenez ou choisissez, réduite et sans son lieu ni sa date, une consigne fixe et votre clé API. Vos aliments, vos recettes et l'historique de vos repas ne sont pas envoyés.
+- **À qui** : directement au service que vous avez connecté, sans passer par l'éditeur de l'application. Ce service traite la photo selon ses propres conditions, éventuellement hors de l'Union européenne. Certaines offres gratuites utilisent les données reçues pour améliorer leurs produits : consultez ses conditions avant de l'utiliser.
+- **Sur votre appareil** : la photo prise depuis l'application est supprimée quand vous quittez l'écran d'analyse. La clé API est chiffrée et exclue des sauvegardes.
+- **Pour arrêter** : touchez « Oublier cette clé » dans l'écran de connexion. Vous pouvez aussi révoquer la clé auprès du service.
+
+Évitez de photographier des personnes, une ordonnance ou tout autre document personnel. Une adresse en `http://`, non chiffrée, n'est acceptée que sur votre réseau local.
 
 ## Sauvegarde Android
 
@@ -70,7 +82,7 @@ Pour toute question sur vos données, écrivez à l'adresse e-mail indiquée sur
 
 This policy covers the GlucoCalculateur Android app (`fr.enneite.glucocalculateur`), published by Enneite.
 
-**In short:** the app works on your device. Its publisher does not receive, view or sell any of your data.
+**In short:** the app works on your device. Its publisher does not receive, view or sell any of your data. A meal photo is sent to an AI service only if you connect one and choose a photo to analyze.
 
 ## Data stored by the app
 
@@ -79,7 +91,8 @@ The app stores what you enter on your device:
 - foods and their carbs per 100 g;
 - recipes, their ingredients and their weights;
 - meals, with their name, date, time and contents;
-- your settings (theme and language).
+- your settings (theme and language);
+- if you connect an AI: the chosen service, its address, the model and your API key.
 
 Your meal history may reveal information about your health. It is used only to calculate and display your carbs in the app.
 
@@ -87,7 +100,18 @@ The app does not ask for a name, an email address or an account.
 
 ## Collection and sharing
 
-The app sends no data to its publisher or to third parties. It contains no ads, analytics or tracking. It does not request permission to access the Internet, your location, your contacts or your photos.
+The app sends no data to its publisher. It contains no ads, analytics or tracking. It sends nothing to third parties unless you use the photo analysis described below, the only feature that uses Internet access. It does not request permission to access your location, your contacts or your whole photo library.
+
+## Photo analysis by an AI (optional)
+
+This feature is inactive until you connect an AI of your choice: Google Gemini, OpenAI, Mistral, Claude (Anthropic) or an address you enter.
+
+- **What is sent**: the photo you take or choose, reduced in size and without its location or date, a fixed instruction and your API key. Your foods, recipes and meal history are not sent.
+- **To whom**: directly to the service you connected, without going through the app's publisher. That service processes the photo under its own terms, possibly outside the European Union. Some free tiers use the data they receive to improve their products: read the service's terms before using it.
+- **On your device**: a photo taken from the app is deleted when you leave the analysis screen. The API key is encrypted and excluded from backups.
+- **To stop**: tap "Forget this key" on the connection screen. You can also revoke the key with the service.
+
+Avoid photographing people, prescriptions or other personal documents. An unencrypted `http://` address is accepted only on your local network.
 
 ## Android backup
 

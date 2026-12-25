@@ -179,6 +179,46 @@
     <string name="duplicate_recipe_title">Dupliquer la recette</string>
     <string name="recipe_variant_name">%1$s – variante</string>
     <string name="recipe_name_taken">Une autre recette porte déjà ce nom</string>
+
+    <!-- Repas par photo -->
+    <string name="photo_analyze">Analyser une photo</string>
+    <string name="photo_connect">Connecter une IA</string>
+    <string name="photo_connect_info">Pour analyser une photo, connectez d\'abord l\'IA de votre choix.</string>
+    <string name="photo_connected_to">La photo est envoyée à %1$s, sans son lieu ni sa date.</string>
+    <string name="photo_change_ai">Changer d\'IA</string>
+    <string name="photo_error_auth">La clé est refusée par ce service.</string>
+    <string name="photo_error_model">Ce modèle est introuvable. Choisissez-en un autre.</string>
+    <string name="photo_error_network">Le service ne répond pas. Vérifiez la connexion et l\'adresse.</string>
+    <string name="photo_error_rejected">Le service a refusé la demande. Vérifiez que le modèle accepte les images.</string>
+    <string name="photo_title">Repas par photo</string>
+    <string name="photo_take">Prendre une photo</string>
+    <string name="photo_choose">Choisir une photo</string>
+    <string name="photo_intro">Photographiez l\'assiette d\'en haut, bien éclairée. L\'IA propose les aliments ; vous vérifiez chaque ligne et pesez si possible.</string>
+    <string name="photo_analyzing">Analyse de la photo…</string>
+    <string name="photo_error_busy">L\'IA est indisponible. Réessayez dans un instant.</string>
+    <string name="photo_error_quota">La limite d\'utilisation de cette IA est atteinte, ou le compte n\'a plus de crédit.</string>
+    <string name="photo_error_other">L\'analyse a échoué.</string>
+    <string name="photo_error_unreadable">Cette photo est illisible.</string>
+    <string name="photo_retry">Réessayer</string>
+    <string name="photo_nothing_found">Aucun aliment reconnu. Essayez une autre photo ou ajoutez les aliments vous-même.</string>
+    <string name="photo_check_notice">Les aliments et les poids viennent de l\'IA et peuvent être faux. Vérifiez chaque ligne. Les ingrédients cachés, comme une sauce ou du sucre, ne sont pas détectés.</string>
+    <string name="photo_recognized_as">Vu par l\'IA : %1$s</string>
+    <string name="photo_ambiguous">Plusieurs aliments possibles, avec des glucides différents : vérifiez.</string>
+    <string name="photo_not_in_foods">Absent de vos aliments : choisissez ou créez.</string>
+    <string name="photo_new_food">Nouvel aliment, valeur estimée</string>
+    <string name="photo_pick">Choisir</string>
+    <string name="photo_change">Changer</string>
+    <string name="photo_create">Créer</string>
+    <string name="photo_weight">Poids : %1$s</string>
+    <string name="photo_weight_estimated">Poids estimé : %1$s</string>
+    <string name="photo_weight_missing">Indiquer le poids</string>
+    <string name="photo_add_missing">Ajouter un aliment oublié</string>
+    <string name="photo_save_recipe">Enregistrer aussi comme recette</string>
+    <string name="photo_save_recipe_unavailable">Impossible si l\'assiette contient déjà une recette.</string>
+    <string name="photo_add_to_meal">Ajouter au repas</string>
+    <string name="photo_unresolved">Complétez ou supprimez les lignes sans aliment ou sans poids.</string>
+    <string name="photo_estimated_name">%1$s (estimé)</string>
+    <string name="photo_no_camera">Aucune application d\'appareil photo n\'est disponible.</string>
     <string name="android_backup_section">Sauvegarde Android</string>
     <string name="android_backup_text">Si la sauvegarde est activée sur votre téléphone, Android copie vos aliments, recettes, repas et réglages dans votre compte Google, environ chaque nuit en Wi-Fi. Vous les retrouvez en réinstallant l\'application ou en changeant de téléphone.</string>
     <string name="android_backup_hint">Pour l\'activer, cherchez « Sauvegarde » dans les paramètres du téléphone. Elle est chiffrée de bout en bout si votre téléphone a un verrouillage d\'écran.</string>
@@ -201,4 +241,24 @@
     <string name="restore_title">Restaurer une sauvegarde</string>
     <string name="restore_explanation">La sauvegarde complète vos données actuelles et ne supprime rien. Les aliments et recettes du même nom reprennent leurs valeurs sauvegardées.</string>
     <string name="restore_empty">Aucune sauvegarde trouvée dans ce dossier.</string>
+
+    <!-- Connexion d'une IA -->
+    <string name="ai_title">Connecter une IA</string>
+    <string name="ai_service">Service</string>
+    <string name="ai_custom">Adresse personnelle (Ollama, autre…)</string>
+    <string name="ai_address">Adresse de l\'API</string>
+    <string name="ai_address_hint">Exemple : http://192.168.1.20:11434/v1</string>
+    <string name="ai_address_invalid">Adresse invalide. Elle commence par http:// ou https://.</string>
+    <string name="ai_address_insecure">Sur Internet, l\'adresse doit commencer par https://. http:// est réservé au réseau local.</string>
+    <string name="ai_key">Clé API</string>
+    <string name="ai_key_optional">Clé API (facultative)</string>
+    <string name="ai_key_hint">Conservée chiffrée sur ce téléphone, hors des sauvegardes.</string>
+    <string name="ai_get_key">Créer une clé</string>
+    <string name="ai_model">Modèle</string>
+    <string name="ai_model_hint">Il doit accepter les images.</string>
+    <string name="ai_model_list">Choisir dans la liste</string>
+    <string name="ai_model_search">Rechercher un modèle</string>
+    <string name="ai_no_model">Aucun modèle trouvé.</string>
+    <string name="ai_notice">Vos photos sont envoyées directement au service choisi, selon ses conditions et ses tarifs. Un abonnement comme ChatGPT Plus ou Claude Pro ne comprend pas l\'accès par clé API.</string>
+    <string name="ai_disconnect">Oublier cette clé</string>
 </resources>
