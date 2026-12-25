@@ -116,7 +116,9 @@ fun AiErrorCard(failure: AiFailure, provider: AiProvider, onFix: (AiFix) -> Unit
             )
             Text(stringResource(explanationOf(failure.reason)), style = MaterialTheme.typography.bodyMedium)
             failure.detail?.let {
-                Text(stringResource(R.string.ai_error_detail, it), style = MaterialTheme.typography.bodySmall)
+                val technical = failure.reason == Reason.NETWORK || failure.reason == Reason.OFFLINE
+                val label = if (technical) R.string.ai_error_technical else R.string.ai_error_detail
+                Text(stringResource(label, it), style = MaterialTheme.typography.bodySmall)
             }
             Button(onClick = { onFix(fix) }, enabled = wait == 0L) {
                 Text(if (wait > 0) stringResource(R.string.ai_retry_in, wait) else stringResource(fix.label))

@@ -1,6 +1,7 @@
 package com.example.glucocalculateur.photo
 
 import com.example.glucocalculateur.photo.PlateAnalysisException.Reason
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -26,7 +27,8 @@ class AiClientTest {
         body: String,
         provider: AiProvider = AiProvider.CUSTOM,
         key: String = "cle-secrete",
-        headers: String = ""
+        headers: String = "",
+        model: String = "modele"
     ): AiClient {
         thread(isDaemon = true) {
             server.accept().use { socket ->
@@ -44,7 +46,7 @@ class AiClientTest {
                 }
             }
         }
-        return AiClient(AiConnection(provider, "http://127.0.0.1:${server.localPort}/v1", key, "modele"), readTimeoutMillis = 5_000)
+        return AiClient(AiConnection(provider, "http://127.0.0.1:${server.localPort}/v1", key, model), readTimeoutMillis = 5_000)
     }
 
     private fun failure(block: () -> Unit): PlateAnalysisException {
@@ -77,6 +79,38 @@ class AiClientTest {
             .describe(byteArrayOf(1, 2, 3), "Consigne")
         assertEquals("ab", answer)
         assertEquals("data:image/jpeg;base64,AQID", sentImage())
+    }
+
+    /** Au niveau par défaut, Gemini 4 Hydrogen dépasse le délai de réponse. */
+    @Test
+    fun onlyRecentGeminiModelsReasonLess() {
+        fun effortSent(provider: AiProvider, model: String): String {
+            client(200, """{"choices":[{"message":{"content":"a"}}]}""", provider, model = model).describe(byteArrayOf(1), "")
+            return JSONObject(requestBody).optString("reasoning_effort")
+        }
+        assertEquals("low", effortSent(AiProvider.GEMINI, "gemini-4-hydrogen"))
+        assertEquals("low", effortSent(AiProvider.GEMINI, "gemini-helium"))
+        assertEquals("", effortSent(AiProvider.GEMINI, "gemini-3.5-flash"))
+        assertEquals("", effortSent(AiProvider.CUSTOM, "gemini-4-hydrogen"))
+    }
+
+    @Test
+    fun retriesOnlyWhenServiceIsOverloaded() = runBlocking {
+        var calls = 0
+        suspend fun reasonAfterRetries(reason: Reason): Reason? {
+            calls = 0
+            return try {
+                retryWhenOverloaded(listOf(0, 0)) { calls++; throw PlateAnalysisException(reason) }
+            } catch (e: PlateAnalysisException) {
+                e.reason
+            }
+        }
+        assertEquals(Reason.SERVICE_DOWN, reasonAfterRetries(Reason.SERVICE_DOWN))
+        assertEquals(3, calls)
+        assertEquals(Reason.INVALID_KEY, reasonAfterRetries(Reason.INVALID_KEY))
+        assertEquals(1, calls)
+        calls = 0
+        assertEquals("riz", retryWhenOverloaded(listOf(0, 0)) { if (++calls < 2) throw PlateAnalysisException(Reason.SERVICE_DOWN) else "riz" })
     }
 
     @Test
