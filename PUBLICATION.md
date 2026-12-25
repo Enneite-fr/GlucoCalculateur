@@ -92,7 +92,7 @@ même si l'éditeur ne reçoit rien. À relire dans la console avant validation.
 | Données collectées : performances, diagnostics et identifiants | Oui, facultatif | Mesures de ML Kit, seulement si Gemini Nano est activé ; suivre la [page de Google](https://developers.google.com/ml-kit/android-data-disclosure) |
 | Finalité | Fonctionnement de l'application ; analyse pour ML Kit | |
 | Données partagées | Non | L'envoi à l'IA est déclenché par l'utilisateur, après accord ; cas exclu par Google |
-| Chiffrement en transit | À VÉRIFIER | HTTPS partout, sauf vers un serveur personnel du réseau local en HTTP |
+| Chiffrement en transit | Oui | HTTPS vers tous les services proposés, et HTTP refusé vers Internet. Seule exception : un serveur personnel du réseau local, choisi par l'utilisateur après un avertissement. Google [admet le « oui »](https://support.google.com/googleplay/android-developer/answer/10787469) quand l'utilisateur choisit d'envoyer ses données vers un service qui a ses propres pratiques de chiffrement |
 | Suppression des données | Aucune donnée chez l'éditeur | L'utilisateur s'adresse au service choisi |
 
 Règles à respecter :
@@ -103,7 +103,8 @@ Règles à respecter :
   L'application n'a pas de conversation et semble donc hors du champ : À VÉRIFIER dans la console.
 - **Public cible** : adultes. Google réserve
   [Gemini](https://ai.google.dev/gemini-api/terms) et [ML Kit GenAI](https://developers.google.com/ml-kit/genai-terms)
-  aux plus de 18 ans, et interdit l'usage clinique ou les conseils médicaux.
+  aux plus de 18 ans, et interdit l'usage clinique ou les conseils médicaux. Choix retenu : garder les deux. L'IA
+  propose seulement des aliments et des poids, que l'utilisateur vérifie ; elle ne donne aucun conseil de traitement.
 - **Option `ovhSansCle`** (`gradle.properties`) : la laisser désactivée sans confirmation écrite d'OVHcloud.
   Ajouter alors ce mode d'accès à `PRIVACY.md`.
 - **Lumo** : Proton [déconseille](https://proton.me/support/lumo-api-get-started) de mettre une clé dans une application.
