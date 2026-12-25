@@ -24,4 +24,4 @@ pour voir leur emplacement, compiler avec `-PemplacementsCaptures=true`.
 | Scaleway | Créez puis copiez votre clé | La création de la clé et sa partie secrète masquée | `ia_scaleway_cle` |
 | OVHcloud | Créez puis copiez votre clé | Le menu AI Endpoints et la création de la clé | `ia_ovh_cle` |
 | IONOS | Créez puis copiez votre clé | Le bouton « Generate an authentication token » | `ia_ionos_cle` |
-| Lumo, si activé | Créez puis copiez votre clé | La page « API » et la gestion des clés | `ia_lumo_cle` |
+| Lumo | Créez puis copiez votre clé | La page « API » et la gestion des clés | `ia_lumo_cle` |

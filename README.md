@@ -37,7 +37,7 @@ L'app ne fournit pas d'IA : vous connectez la vôtre.
 
 1. Dans un repas, touchez *Analyser une photo* : l'app vous guide pas à pas. Vous pouvez aussi passer par les réglages.
 2. Choisissez un service :
-   - **guidés, en Europe** : Mistral AI (France), Berget AI (Suède) ou Infomaniak (Suisse) ;
+   - **guidés, en Europe** : Mistral AI (France), Berget AI (Suède), Infomaniak ou Lumo de Proton (Suisse) ;
    - **réglages avancés** : Scaleway, OVHcloud, IONOS ou votre propre serveur, comme [Ollama](https://ollama.com/) ;
    - **hors Europe**, dans les réglages avancés : Google Gemini, OpenAI et Claude ;
    - **sur le téléphone**, s'il est compatible : Gemini Nano, après un avertissement à accepter.
@@ -159,7 +159,7 @@ The app does not include an AI: you connect your own.
 
 1. In a meal, tap *Analyze a photo*: the app guides you step by step. You can also start from the settings.
 2. Choose a service:
-   - **guided, in Europe**: Mistral AI (France), Berget AI (Sweden) or Infomaniak (Switzerland);
+   - **guided, in Europe**: Mistral AI (France), Berget AI (Sweden), Infomaniak or Proton's Lumo (Switzerland);
    - **advanced settings**: Scaleway, OVHcloud, IONOS or your own server, such as [Ollama](https://ollama.com/);
    - **outside Europe**, in the advanced settings: Google Gemini, OpenAI and Claude;
    - **on the phone**, if compatible: Gemini Nano, after a warning you must accept.

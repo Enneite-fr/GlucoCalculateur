@@ -28,7 +28,7 @@ L'application n'envoie aucune donnée à son éditeur. Elle ne contient ni publi
 
 ## Analyse de photo par une IA (facultative)
 
-Cette fonction est inactive tant que vous n'avez pas connecté une IA de votre choix : Google Gemini, OpenAI, Mistral AI, Berget AI, Infomaniak, Scaleway, OVHcloud, IONOS, Claude (Anthropic), une adresse que vous saisissez ou Gemini Nano, intégré à certains téléphones.
+Cette fonction est inactive tant que vous n'avez pas connecté une IA de votre choix : Google Gemini, OpenAI, Mistral AI, Berget AI, Infomaniak, Lumo (Proton), Scaleway, OVHcloud, IONOS, Claude (Anthropic), une adresse que vous saisissez ou Gemini Nano, intégré à certains téléphones.
 
 - **Votre accord** : l'application le demande avant le premier envoi à chaque service. Sans accord, aucune photo ni description n'est envoyée.
 - **Test de la clé** : quand vous collez ou testez une clé, l'application l'envoie au service choisi avec une courte question fixe, sans photo ni donnée personnelle.
@@ -107,7 +107,7 @@ The app sends no data to its publisher. It contains no ads, analytics or trackin
 
 ## Photo analysis by an AI (optional)
 
-This feature is inactive until you connect an AI of your choice: Google Gemini, OpenAI, Mistral AI, Berget AI, Infomaniak, Scaleway, OVHcloud, IONOS, Claude (Anthropic), an address you enter or Gemini Nano, built into some phones.
+This feature is inactive until you connect an AI of your choice: Google Gemini, OpenAI, Mistral AI, Berget AI, Infomaniak, Lumo (Proton), Scaleway, OVHcloud, IONOS, Claude (Anthropic), an address you enter or Gemini Nano, built into some phones.
 
 - **Your consent**: the app asks for it before the first upload to each service. Without consent, no photo or description is sent.
 - **Key test**: when you paste or test a key, the app sends it to the chosen service with a short fixed question, without any photo or personal data.

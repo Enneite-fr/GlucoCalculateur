@@ -280,7 +280,7 @@
     <string name="ai_cost_mistral">Limited free access, no bank card. A phone number is required.</string>
     <string name="ai_cost_berget">€5 free, then a paid plan</string>
     <string name="ai_cost_infomaniak">One-month trial, then paid. A bank card is required from the start.</string>
-    <string name="ai_cost_lumo">Eligible Proton plan, then pay as you go</string>
+    <string name="ai_cost_lumo">Lumo Ultra, Lumo Business or Proton Visionary plan, then pay as you go</string>
     <string name="ai_cost_scaleway">First million tokens free, then pay as you go</string>
     <string name="ai_cost_gemini">Google requires a paid account for this use in Europe.</string>
     <string name="ai_cost_subscription_excluded">Pay as you go. A subscription such as ChatGPT Plus or Claude Pro is not enough.</string>

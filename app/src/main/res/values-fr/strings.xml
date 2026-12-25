@@ -289,7 +289,7 @@
     <string name="ai_cost_mistral">Accès gratuit limité, sans carte bancaire. Un numéro de téléphone est demandé.</string>
     <string name="ai_cost_berget">5 € offerts, puis forfait payant</string>
     <string name="ai_cost_infomaniak">Un mois d\'essai, puis payant. Carte bancaire demandée dès le début.</string>
-    <string name="ai_cost_lumo">Forfait Proton compatible, puis payant à l\'usage</string>
+    <string name="ai_cost_lumo">Forfait Lumo Ultra, Lumo Business ou Proton Visionary, puis payant à l\'usage</string>
     <string name="ai_cost_scaleway">Premier million de tokens gratuit, puis payant à l\'usage</string>
     <string name="ai_cost_gemini">Google demande un compte payant pour cet usage en Europe.</string>
     <string name="ai_cost_subscription_excluded">Payant à l\'usage. Un abonnement comme ChatGPT Plus ou Claude Pro ne suffit pas.</string>

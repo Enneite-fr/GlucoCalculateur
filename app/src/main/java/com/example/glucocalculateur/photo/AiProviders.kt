@@ -76,7 +76,7 @@ enum class AiProvider(
     ),
     LUMO(
         "Lumo (Proton)", R.string.ai_country_switzerland_eu, Group.GUIDED, Level.MEDIUM,
-        "https://lumo-api.proton.me/v1", "",
+        "https://lumo-api.proton.me/v1", "lumo-lite",
         R.string.ai_cost_lumo, R.string.ai_privacy_lumo,
         "https://proton.me/lumo/privacy-policy", "https://lumo.proton.me/",
         listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_lumo_key, "https://lumo.proton.me/"))
@@ -136,7 +136,7 @@ enum class AiProvider(
         EASY(R.string.ai_level_easy), MEDIUM(R.string.ai_level_medium), ADVANCED(R.string.ai_level_advanced)
     }
 
-    /** Faux pour un service en attente de confirmation (options `ovhSansCle` et `lumo` de `gradle.properties`). */
+    /** Faux pour un service retiré à la compilation (options `ovhSansCle` et `lumo` de `gradle.properties`). */
     val enabled: Boolean
         get() = when (this) {
             OVHCLOUD_FREE -> BuildConfig.OVH_SANS_CLE

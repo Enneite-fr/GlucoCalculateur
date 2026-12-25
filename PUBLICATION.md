@@ -104,8 +104,10 @@ Règles à respecter :
 - **Public cible** : adultes. Google réserve
   [Gemini](https://ai.google.dev/gemini-api/terms) et [ML Kit GenAI](https://developers.google.com/ml-kit/genai-terms)
   aux plus de 18 ans, et interdit l'usage clinique ou les conseils médicaux.
-- **Options `ovhSansCle` et `lumo`** (`gradle.properties`) : les laisser désactivées sans confirmation écrite
-  d'OVHcloud et de Proton. Ajouter alors le service à `PRIVACY.md`.
+- **Option `ovhSansCle`** (`gradle.properties`) : la laisser désactivée sans confirmation écrite d'OVHcloud.
+  Ajouter alors ce mode d'accès à `PRIVACY.md`.
+- **Lumo** : Proton [déconseille](https://proton.me/support/lumo-api-get-started) de mettre une clé dans une application.
+  Ici, chaque utilisateur saisit la sienne et aucune n'est livrée dans l'APK. `lumo=false` retire le service.
 
 ---
 

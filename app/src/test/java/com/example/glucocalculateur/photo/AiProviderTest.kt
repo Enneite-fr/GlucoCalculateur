@@ -2,7 +2,6 @@ package com.example.glucocalculateur.photo
 
 import com.example.glucocalculateur.photo.PlateAnalysisException.Reason
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -16,11 +15,11 @@ class AiProviderTest {
         assertEquals(listOf(AiProvider.INFOMANIAK), AiProvider.entries.filter { it.needsProductId })
     }
 
-    /** Ces services attendent une confirmation : ils ne doivent pas être activés par mégarde. */
+    /** OVHcloud sans clé attend une confirmation : il ne doit pas être activé par mégarde. */
     @Test
-    fun unconfirmedServicesAreHidden() {
+    fun onlyConfirmedServicesAreOffered() {
         assertEquals(emptyList<AiProvider>(), AiProvider.inGroup(AiProvider.Group.TRIAL))
-        assertFalse(AiProvider.LUMO in AiProvider.inGroup(AiProvider.Group.GUIDED))
+        assertTrue(AiProvider.LUMO in AiProvider.inGroup(AiProvider.Group.GUIDED))
     }
 
     @Test
