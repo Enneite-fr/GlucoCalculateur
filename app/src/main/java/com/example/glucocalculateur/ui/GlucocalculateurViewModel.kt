@@ -133,6 +133,20 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
         CsvCodec.writeRecipes(rows, header, decimalSeparator()) to recipes.size
     }
 
+    fun exportMealsCsv(uri: Uri) = export(uri) {
+        val meals = repository.exportBackup().meals
+        val header = listOf(
+            string(R.string.csv_header_date),
+            string(R.string.csv_header_time),
+            string(R.string.csv_header_meal),
+            string(R.string.csv_header_item),
+            string(R.string.csv_header_weight),
+            string(R.string.csv_header_carbs),
+            string(R.string.csv_header_item_carbs)
+        )
+        CsvCodec.writeMeals(meals, header, decimalSeparator()) to meals.size
+    }
+
     fun exportBackup(uri: Uri) = export(uri) {
         val backup = repository.exportBackup()
         JsonBackupCodec.encode(backup) to (backup.foods.size + backup.recipes.size + backup.meals.size)

@@ -73,6 +73,16 @@ Pâte à pain;Eau;325
   - Importez les aliments avant les recettes : une recette dont un ingrédient est inconnu est ignorée.
   - Un aliment ou une recette qui porte déjà le même nom est mis à jour.
 
+#### Repas (CSV, export seulement)
+
+L'historique des repas s'exporte pour être consulté dans un tableur, avec une ligne par élément de repas. Pour réimporter des repas, utilisez la sauvegarde complète.
+
+```csv
+Date;Heure;Repas;Élément;Poids (g);Glucides pour 100 g;Glucides (g)
+2026-11-11;12:30;Déjeuner;Pâte à pain;150;43,33;65
+2026-11-11;12:30;Déjeuner;Pomme;120;12;14,4
+```
+
 ### À savoir
 
 GlucoCalculateur est une aide au calcul, pas un dispositif médical : elle ne donne ni diagnostic ni conseil médical. Vérifiez les valeurs des aliments que vous utilisez et suivez les recommandations de votre équipe soignante.
@@ -144,6 +154,16 @@ Bread dough;Water;325
   - The header line is optional.
   - Import foods before recipes: a recipe with an unknown ingredient is skipped.
   - A food or recipe that already has the same name is updated.
+
+#### Meals (CSV, export only)
+
+You can export your meal history to view it in a spreadsheet, with one line per meal item. To import meals back, use the full backup.
+
+```csv
+Date;Time;Meal;Item;Weight (g);Carbs per 100 g;Carbs (g)
+2026-11-11;12:30;Lunch;Bread dough;150;43.33;65
+2026-11-11;12:30;Lunch;Apple;120;12;14.4
+```
 
 ### Good to know
 
