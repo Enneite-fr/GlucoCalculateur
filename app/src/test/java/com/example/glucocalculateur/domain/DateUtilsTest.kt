@@ -43,6 +43,13 @@ class DateUtilsTest {
     }
 
     @Test
+    fun toMinuteDropsSeconds() {
+        assertEquals(1_794_439_800_000L, DateUtils.toMinute(1_794_439_812_345L))
+        assertEquals(1_794_439_800_000L, DateUtils.toMinute(1_794_439_800_000L))
+        assertEquals(-60_000L, DateUtils.toMinute(-1L))
+    }
+
+    @Test
     fun withTimeAcrossDaylightSavingChange() {
         // 29 mars 2026 : passage à l'heure d'été à Paris (02:00 -> 03:00).
         val day = LocalDate.of(2026, 3, 29)
