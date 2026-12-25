@@ -2,7 +2,6 @@ package com.example.glucocalculateur.ui.theme
 
 import android.content.Context
 import android.os.Build
-import androidx.annotation.ColorRes
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -25,8 +24,12 @@ internal fun needsTonalColorScheme(
 ): Boolean = sdk >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && manufacturer.equals("samsung", ignoreCase = true)
 
 @RequiresApi(Build.VERSION_CODES.S)
-internal fun tonalLightColorScheme(context: Context): ColorScheme {
-    fun color(@ColorRes id: Int) = Color(context.getColor(id))
+internal fun tonalLightColorScheme(context: Context): ColorScheme =
+    tonalLightColorScheme { Color(context.getColor(it)) }
+
+/** [color] donne la couleur d'une ressource de palette (system_accent1_600, etc.). */
+@RequiresApi(Build.VERSION_CODES.S)
+internal fun tonalLightColorScheme(color: (Int) -> Color): ColorScheme {
     val neutral = color(android.R.color.system_neutral2_600)
 
     return lightColorScheme(
@@ -66,8 +69,12 @@ internal fun tonalLightColorScheme(context: Context): ColorScheme {
 }
 
 @RequiresApi(Build.VERSION_CODES.S)
-internal fun tonalDarkColorScheme(context: Context): ColorScheme {
-    fun color(@ColorRes id: Int) = Color(context.getColor(id))
+internal fun tonalDarkColorScheme(context: Context): ColorScheme =
+    tonalDarkColorScheme { Color(context.getColor(it)) }
+
+/** [color] donne la couleur d'une ressource de palette (system_accent1_600, etc.). */
+@RequiresApi(Build.VERSION_CODES.S)
+internal fun tonalDarkColorScheme(color: (Int) -> Color): ColorScheme {
     val neutral = color(android.R.color.system_neutral2_600)
 
     return darkColorScheme(

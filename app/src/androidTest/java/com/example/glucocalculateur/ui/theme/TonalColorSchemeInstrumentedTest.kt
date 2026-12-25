@@ -1,8 +1,9 @@
 package com.example.glucocalculateur.ui.theme
 
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
@@ -30,32 +31,46 @@ class TonalColorSchemeInstrumentedTest {
 
     @Test
     fun textStaysReadable() {
-        assertReadable("clair", tonalLightColorScheme(context))
-        assertReadable("sombre", tonalDarkColorScheme(context))
+        assertReadable("Samsung clair", tonalLightColorScheme(context).withReadableText())
+        assertReadable("Samsung sombre", tonalDarkColorScheme(context).withReadableText())
+        assertReadable("système clair", dynamicLightColorScheme(context).withReadableText())
+        assertReadable("système sombre", dynamicDarkColorScheme(context).withReadableText())
     }
 
     private fun assertReadable(theme: String, scheme: ColorScheme) = with(scheme) {
+        val surfaces = listOf(
+            background, surface, surfaceContainerLowest, surfaceContainerLow,
+            surfaceContainer, surfaceContainerHigh, surfaceContainerHighest,
+        )
         listOf(
-            "primary" to (onPrimary to primary),
-            "primaryContainer" to (onPrimaryContainer to primaryContainer),
-            "secondary" to (onSecondary to secondary),
-            "secondaryContainer" to (onSecondaryContainer to secondaryContainer),
-            "tertiary" to (onTertiary to tertiary),
-            "tertiaryContainer" to (onTertiaryContainer to tertiaryContainer),
-            "background" to (onBackground to background),
-            "surface" to (onSurface to surface),
-            "surfaceVariant" to (onSurfaceVariant to surfaceVariant),
-            "surfaceContainerLowest" to (onSurface to surfaceContainerLowest),
-            "surfaceContainerHighest" to (onSurface to surfaceContainerHighest),
-            "inverseSurface" to (inverseOnSurface to inverseSurface),
-        ).forEach { (name, colors) ->
-            val ratio = contrast(colors.first, colors.second)
-            assertTrue("$name ($theme) : contraste de $ratio", ratio >= 4.5f)
+            Triple("onSurface", onSurface, 11f),
+            Triple("onBackground", onBackground, 11f),
+            Triple("onSurfaceVariant", onSurfaceVariant, 9f),
+            Triple("primary", primary, 7f),
+            Triple("secondary", secondary, 7f),
+            Triple("tertiary", tertiary, 7f),
+            Triple("error", error, 7f),
+            Triple("outline", outline, 4.5f),
+        ).forEach { (name, text, min) ->
+            surfaces.forEach { assertContrast("$name ($theme)", text, it, min) }
         }
+        assertContrast("onSurfaceVariant sur surfaceVariant ($theme)", onSurfaceVariant, surfaceVariant, 4.5f)
+        listOf(
+            Triple("onPrimary", onPrimary, primary),
+            Triple("onSecondary", onSecondary, secondary),
+            Triple("onTertiary", onTertiary, tertiary),
+            Triple("onError", onError, error),
+            Triple("onPrimaryContainer", onPrimaryContainer, primaryContainer),
+            Triple("onSecondaryContainer", onSecondaryContainer, secondaryContainer),
+            Triple("onTertiaryContainer", onTertiaryContainer, tertiaryContainer),
+            Triple("onErrorContainer", onErrorContainer, errorContainer),
+            Triple("inverseOnSurface", inverseOnSurface, inverseSurface),
+            Triple("inversePrimary", inversePrimary, inverseSurface),
+        ).forEach { (name, text, container) -> assertContrast("$name ($theme)", text, container, 7f) }
     }
 
-    private fun contrast(a: Color, b: Color): Float {
-        val (dark, light) = listOf(a.luminance(), b.luminance()).sorted()
-        return (light + 0.05f) / (dark + 0.05f)
+    private fun assertContrast(name: String, text: Color, background: Color, min: Float) {
+        val ratio = contrast(text, background)
+        assertTrue("$name : contraste de $ratio au lieu de $min", ratio >= min)
     }
 }
