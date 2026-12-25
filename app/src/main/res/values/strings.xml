@@ -170,4 +170,46 @@
     <string name="duplicate_recipe_title">Duplicate Recipe</string>
     <string name="recipe_variant_name">%1$s – variant</string>
     <string name="recipe_name_taken">Another recipe already has this name</string>
+
+    <!-- Repas par photo (variante d'essai) -->
+    <string name="photo_analyze">Analyze a photo (trial)</string>
+    <string name="photo_title">Meal from a photo</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_choose">Choose a photo</string>
+    <string name="photo_intro">Photograph the plate from above, in good light. The AI suggests the foods; you check every line and weigh if possible. The photo is analyzed on this phone.</string>
+    <string name="photo_unavailable">Gemini Nano is not available on this phone. After an update or a reset, it can take a few hours.</string>
+    <string name="photo_download_info">The AI model must be downloaded first. Prefer Wi-Fi, as it can be large.</string>
+    <string name="photo_download">Download the model</string>
+    <string name="photo_downloading">Downloading the model…</string>
+    <string name="photo_analyzing">Analyzing the photo…</string>
+    <string name="photo_error_busy">The AI is busy. Try again in a moment.</string>
+    <string name="photo_error_quota">The AI usage limit has been reached. Try again later.</string>
+    <string name="photo_error_storage">There is not enough space on the phone for the AI model.</string>
+    <string name="photo_error_update">A system or Android AICore update is required.</string>
+    <string name="photo_error_other">The analysis failed.</string>
+    <string name="photo_error_unreadable">This photo cannot be read.</string>
+    <string name="photo_retry">Try again</string>
+    <string name="photo_nothing_found">No food recognized. Try another photo or add the foods yourself.</string>
+    <string name="photo_check_notice">Foods and weights come from the AI and may be wrong. Check every line. Hidden ingredients, such as sauce or sugar, are not detected.</string>
+    <string name="photo_recognized_as">Seen by the AI: %1$s</string>
+    <string name="photo_ambiguous">Several foods possible, with different carbs: please check.</string>
+    <string name="photo_not_in_foods">Not in your foods: choose or create one.</string>
+    <string name="photo_new_food">New food, estimated value</string>
+    <string name="photo_pick">Choose</string>
+    <string name="photo_change">Change</string>
+    <string name="photo_create">Create</string>
+    <string name="photo_weight">Weight: %1$s</string>
+    <string name="photo_weight_estimated">Estimated weight: %1$s</string>
+    <string name="photo_weight_missing">Enter the weight</string>
+    <string name="photo_add_missing">Add a missing food</string>
+    <string name="photo_save_recipe">Also save as a recipe</string>
+    <string name="photo_save_recipe_unavailable">Not possible if the plate already contains a recipe.</string>
+    <string name="photo_add_to_meal">Add to meal</string>
+    <string name="photo_unresolved">Complete or remove the lines without a food or a weight.</string>
+    <string name="photo_estimated_name">%1$s (estimated)</string>
+    <string name="photo_raw_answer">AI answer</string>
+    <string name="photo_raw_details">%1$s, %2$s s</string>
+    <string name="photo_share_log">Share the trial log</string>
+    <string name="photo_log_empty">The log is empty: add a plate to a meal first.</string>
+    <string name="photo_no_camera">No camera app is available.</string>
 </resources>

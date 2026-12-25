@@ -179,4 +179,46 @@
     <string name="duplicate_recipe_title">Dupliquer la recette</string>
     <string name="recipe_variant_name">%1$s – variante</string>
     <string name="recipe_name_taken">Une autre recette porte déjà ce nom</string>
+
+    <!-- Repas par photo (variante d'essai) -->
+    <string name="photo_analyze">Analyser une photo (essai)</string>
+    <string name="photo_title">Repas par photo</string>
+    <string name="photo_take">Prendre une photo</string>
+    <string name="photo_choose">Choisir une photo</string>
+    <string name="photo_intro">Photographiez l\'assiette d\'en haut, bien éclairée. L\'IA propose les aliments ; vous vérifiez chaque ligne et pesez si possible. La photo est analysée sur ce téléphone.</string>
+    <string name="photo_unavailable">Gemini Nano n\'est pas disponible sur ce téléphone. Après une mise à jour ou une réinitialisation, il peut falloir attendre quelques heures.</string>
+    <string name="photo_download_info">Le modèle d\'IA doit d\'abord être téléchargé. Préférez le Wi-Fi, car il peut être volumineux.</string>
+    <string name="photo_download">Télécharger le modèle</string>
+    <string name="photo_downloading">Téléchargement du modèle…</string>
+    <string name="photo_analyzing">Analyse de la photo…</string>
+    <string name="photo_error_busy">L\'IA est occupée. Réessayez dans un instant.</string>
+    <string name="photo_error_quota">La limite d\'utilisation de l\'IA est atteinte. Réessayez plus tard.</string>
+    <string name="photo_error_storage">Il n\'y a pas assez de place sur le téléphone pour le modèle d\'IA.</string>
+    <string name="photo_error_update">Une mise à jour du système ou d\'Android AICore est nécessaire.</string>
+    <string name="photo_error_other">L\'analyse a échoué.</string>
+    <string name="photo_error_unreadable">Cette photo est illisible.</string>
+    <string name="photo_retry">Réessayer</string>
+    <string name="photo_nothing_found">Aucun aliment reconnu. Essayez une autre photo ou ajoutez les aliments vous-même.</string>
+    <string name="photo_check_notice">Les aliments et les poids viennent de l\'IA et peuvent être faux. Vérifiez chaque ligne. Les ingrédients cachés, comme une sauce ou du sucre, ne sont pas détectés.</string>
+    <string name="photo_recognized_as">Vu par l\'IA : %1$s</string>
+    <string name="photo_ambiguous">Plusieurs aliments possibles, avec des glucides différents : vérifiez.</string>
+    <string name="photo_not_in_foods">Absent de vos aliments : choisissez ou créez.</string>
+    <string name="photo_new_food">Nouvel aliment, valeur estimée</string>
+    <string name="photo_pick">Choisir</string>
+    <string name="photo_change">Changer</string>
+    <string name="photo_create">Créer</string>
+    <string name="photo_weight">Poids : %1$s</string>
+    <string name="photo_weight_estimated">Poids estimé : %1$s</string>
+    <string name="photo_weight_missing">Indiquer le poids</string>
+    <string name="photo_add_missing">Ajouter un aliment oublié</string>
+    <string name="photo_save_recipe">Enregistrer aussi comme recette</string>
+    <string name="photo_save_recipe_unavailable">Impossible si l\'assiette contient déjà une recette.</string>
+    <string name="photo_add_to_meal">Ajouter au repas</string>
+    <string name="photo_unresolved">Complétez ou supprimez les lignes sans aliment ou sans poids.</string>
+    <string name="photo_estimated_name">%1$s (estimé)</string>
+    <string name="photo_raw_answer">Réponse de l\'IA</string>
+    <string name="photo_raw_details">%1$s, %2$s s</string>
+    <string name="photo_share_log">Partager le journal d\'essai</string>
+    <string name="photo_log_empty">Le journal est vide : ajoutez d\'abord une assiette à un repas.</string>
+    <string name="photo_no_camera">Aucune application d\'appareil photo n\'est disponible.</string>
 </resources>

@@ -11,6 +11,8 @@ import com.example.glucocalculateur.data.io.BackupRecipe
 import com.example.glucocalculateur.data.io.FoodRow
 import com.example.glucocalculateur.data.io.ImportIssue
 import com.example.glucocalculateur.data.io.RecipeRow
+import com.example.glucocalculateur.photo.PlateItem
+import com.example.glucocalculateur.photo.PlateSource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -158,5 +160,32 @@ class GlucoRepositoryTest {
         val item = repository.meals.first().single().items.single()
         assertEquals("Absent", item.snapshotName)
         assertEquals(20.0, item.snapshotCarbsPer100g!!, 0.0)
+    }
+
+    @Test
+    fun preparePlateCreatesFoodsAndRecipe() = runBlocking {
+        val rice = addFood("Riz", 28.0)
+        val items = listOf(
+            PlateItem(PlateSource.Food(rice), 150.0),
+            PlateItem(PlateSource.New("Poulet (estimé)", 1.0), 50.0)
+        )
+        val drafts = repository.preparePlate(items, "Riz au poulet")
+
+        val recipe = repository.recipes.first().single()
+        assertEquals("Riz au poulet", recipe.recipe.name)
+        assertEquals(2, recipe.components.size)
+        assertEquals(listOf(MealItemDraft.Recipe(recipe.recipe.id, 200.0)), drafts)
+        assertEquals(2, repository.foods.first().size)
+    }
+
+    @Test
+    fun preparePlateNeverChangesExistingFood() = runBlocking {
+        addFood("Sauce", 5.0)
+        repository.preparePlate(
+            listOf(PlateItem(PlateSource.New("Sauce", 12.0), 30.0), PlateItem(PlateSource.New("Sauce", 5.0), 30.0)),
+            recipeName = null
+        )
+        assertEquals(mapOf("Sauce" to 5.0, "Sauce 2" to 12.0), repository.foods.first().associate { it.name to it.carbsPer100g })
+        assertTrue(repository.recipes.first().isEmpty())
     }
 }

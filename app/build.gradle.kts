@@ -84,6 +84,15 @@ android {
                 "proguard-rules.pro"
             )
         }
+        // Essai des repas par photo (Gemini Nano). Seule cette variante contient ML Kit, qui ajoute l'accès
+        // à Internet : elle s'installe à côté de l'application et n'est pas destinée au Play Store.
+        create("essai") {
+            initWith(getByName("debug"))
+            isDebuggable = false
+            applicationIdSuffix = ".essaiphoto"
+            versionNameSuffix = "-essai-photo"
+            matchingFallbacks += "release"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
@@ -95,6 +104,9 @@ android {
     sourceSets {
         // Schémas Room exportés, utilisés par les tests de migration
         getByName("androidTest").assets.srcDir("$projectDir/schemas")
+        // Hors de la variante d'essai, l'analyse de photo est absente
+        getByName("debug").java.srcDir("src/sansPhoto/java")
+        getByName("release").java.srcDir("src/sansPhoto/java")
     }
 }
 
@@ -124,6 +136,9 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
+
+    // Analyse de photo, uniquement dans la variante d'essai
+    "essaiImplementation"(libs.mlkit.genai.prompt)
 
     testImplementation(libs.junit)
     testImplementation(libs.org.json)

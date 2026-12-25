@@ -19,6 +19,7 @@ import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.data.io.JsonBackupCodec
 import com.example.glucocalculateur.data.io.RecipeRow
 import com.example.glucocalculateur.data.io.TextDecoding
+import com.example.glucocalculateur.photo.PlateItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -101,6 +102,9 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
     fun saveMeal(id: Long?, name: String, timestamp: Long, items: List<MealItemDraft>) {
         viewModelScope.launch { repository.saveMeal(id, name, timestamp, items) }
     }
+
+    suspend fun preparePlate(items: List<PlateItem>, recipeName: String?): List<MealItemDraft> =
+        repository.preparePlate(items, recipeName)
 
     fun deleteMeal(mealId: Long) {
         viewModelScope.launch {
