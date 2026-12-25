@@ -31,6 +31,9 @@ object DateUtils {
     fun at(date: LocalDate, time: LocalTime, zone: ZoneId = ZoneId.systemDefault()): Long =
         ZonedDateTime.of(date, time, zone).toInstant().toEpochMilli()
 
+    /** Début de la minute de [timestamp] : les repas sont datés à la minute, sans secondes. */
+    fun toMinute(timestamp: Long): Long = timestamp - Math.floorMod(timestamp, 60_000L)
+
     /** Même heure locale, autre jour. */
     fun withDate(timestamp: Long, date: LocalDate, zone: ZoneId = ZoneId.systemDefault()): Long =
         at(date, localTime(timestamp, zone), zone)

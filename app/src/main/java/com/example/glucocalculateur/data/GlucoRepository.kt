@@ -11,9 +11,11 @@ import com.example.glucocalculateur.data.io.ImportIssue
 import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.data.io.RecipeRow
 import com.example.glucocalculateur.domain.CarbCalculator
+import com.example.glucocalculateur.domain.DateUtils
 import com.example.glucocalculateur.photo.PlateItem
 import com.example.glucocalculateur.photo.PlateSource
 import kotlinx.coroutines.flow.Flow
+import kotlin.math.abs
 
 sealed interface SaveFoodResult {
     data class Saved(val id: Long) : SaveFoodResult
@@ -96,7 +98,7 @@ class GlucoRepository(private val db: AppDatabase) {
     // --- Repas ---
 
     suspend fun saveMeal(id: Long?, name: String, timestamp: Long, items: List<MealItemDraft>): Long =
-        mealDao.upsertMealWithItems(id, FoodNames.clean(name), timestamp, items)
+        mealDao.upsertMealWithItems(id, FoodNames.clean(name), DateUtils.toMinute(timestamp), items)
 
     /** Supprime le repas et renvoie son contenu, pour pouvoir annuler. */
     suspend fun deleteMeal(mealId: Long): MealWithItems? = db.withTransaction {
@@ -162,7 +164,8 @@ class GlucoRepository(private val db: AppDatabase) {
             meals = mealDao.getAllWithItems().map { meal ->
                 BackupMeal(
                     name = meal.meal.name,
-                    timestamp = meal.meal.dateTimestamp,
+                    // Les repas créés par une version antérieure peuvent encore avoir des secondes en base.
+                    timestamp = DateUtils.toMinute(meal.meal.dateTimestamp),
                     items = meal.items.map { item ->
                         BackupMealItem(
                             foodName = item.foodId?.let { foodMap[it]?.name },
@@ -187,6 +190,8 @@ class GlucoRepository(private val db: AppDatabase) {
         }
         upsertRecipes(recipes)
     }
+
+    suspend fun importMeals(meals: List<BackupMeal>): ImportReport = db.withTransaction { insertMeals(meals) }
 
     suspend fun importBackup(backup: Backup): ImportReport = db.withTransaction {
         upsertFoods(backup.foods) + upsertRecipes(backup.recipes) + insertMeals(backup.meals)
@@ -257,28 +262,36 @@ class GlucoRepository(private val db: AppDatabase) {
         return ImportReport(added = added, updated = updated, unchanged = unchanged, issues = issues)
     }
 
-    /** Ajoute les repas absents (même nom, même horodatage = déjà présent). */
+    /**
+     * Ajoute les repas absents (même nom, même minute = déjà présent). La comparaison ne porte que sur les
+     * repas enregistrés avant l'import : deux repas du fichier à la même minute sont tous deux conservés.
+     */
     private suspend fun insertMeals(meals: List<BackupMeal>): ImportReport {
         if (meals.isEmpty()) return ImportReport()
         val foodsByKey = foodDao.getAll().associateBy { FoodNames.key(it.name) }
+        val foodsById = foodsByKey.values.associateBy { it.id }
         val recipesByKey = recipeDao.getAllWithComponents().associateBy { FoodNames.key(it.recipe.name) }
         val existing = mealDao.getAllWithItems()
-            .map { FoodNames.key(it.meal.name) to it.meal.dateTimestamp }
-            .toMutableSet()
+            .map { FoodNames.key(it.meal.name) to DateUtils.toMinute(it.meal.dateTimestamp) }
+            .toSet()
         var added = 0
         var alreadyPresent = 0
         val issues = mutableListOf<ImportIssue>()
         meals.forEach { meal ->
-            val identity = FoodNames.key(meal.name) to meal.timestamp
-            if (identity in existing) {
+            val timestamp = DateUtils.toMinute(meal.timestamp)
+            if ((FoodNames.key(meal.name) to timestamp) in existing) {
                 alreadyPresent++
                 return@forEach
             }
             val items = meal.items.mapNotNull { item ->
                 val food = item.foodName?.let { foodsByKey[FoodNames.key(it)] }
                 val recipe = item.recipeName?.let { recipesByKey[FoodNames.key(it)] }
+                // Aliment et recette de même nom : les glucides du fichier désignent le bon.
+                val preferRecipe = food != null && recipe != null && item.carbsPer100g != null &&
+                    abs(CarbCalculator.recipeCarbsPer100g(recipe.components, foodsById) - item.carbsPer100g) <
+                    abs(food.carbsPer100g - item.carbsPer100g)
                 when {
-                    food != null -> MealItemDraft.Food(food.id, item.weightGrams)
+                    food != null && !preferRecipe -> MealItemDraft.Food(food.id, item.weightGrams)
                     recipe != null -> MealItemDraft.Recipe(recipe.recipe.id, item.weightGrams)
                     item.carbsPer100g != null -> MealItemDraft.Snapshot(
                         name = item.label ?: item.foodName ?: item.recipeName.orEmpty(),
@@ -295,8 +308,7 @@ class GlucoRepository(private val db: AppDatabase) {
             if (items.size < meal.items.size) {
                 issues += ImportIssue(ImportIssue.Type.PARTIAL_MEAL, subject = meal.name)
             }
-            mealDao.upsertMealWithItems(null, FoodNames.clean(meal.name), meal.timestamp, items)
-            existing += identity
+            mealDao.upsertMealWithItems(null, FoodNames.clean(meal.name), timestamp, items)
             added++
         }
         return ImportReport(added = added, alreadyPresent = alreadyPresent, issues = issues)

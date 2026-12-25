@@ -20,6 +20,7 @@ import com.example.glucocalculateur.data.backup.AvailableBackup
 import com.example.glucocalculateur.data.backup.BackupError
 import com.example.glucocalculateur.data.backup.BackupFrequency
 import com.example.glucocalculateur.data.io.CsvCodec
+import com.example.glucocalculateur.data.io.FileDates
 import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.data.io.JsonBackupCodec
 import com.example.glucocalculateur.data.io.RecipeRow
@@ -173,6 +174,11 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
     fun importRecipesCsv(uri: Uri) = import(uri) { text ->
         val parsed = CsvCodec.parseRecipes(text)
         repository.importRecipes(parsed.rows).let { it.copy(issues = parsed.issues + it.issues) }
+    }
+
+    fun importMealsCsv(uri: Uri) = import(uri) { text ->
+        val parsed = CsvCodec.parseMeals(text, FileDates.isMonthFirst(Locale.getDefault()))
+        repository.importMeals(parsed.rows).let { it.copy(issues = parsed.issues + it.issues) }
     }
 
     fun importBackup(uri: Uri) = import(uri) { text ->

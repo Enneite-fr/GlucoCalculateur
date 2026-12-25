@@ -3,13 +3,14 @@ package com.example.glucocalculateur.data.io
 import com.example.glucocalculateur.data.FoodNames
 import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.domain.DateUtils
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
  * CSV des aliments (« nom ; glucides pour 100 g ») et des recettes (« recette ; ingrédient ; poids »).
- * Les repas sont seulement écrits, pour être consultés dans un tableur (une ligne par élément).
+ * Repas : une ligne par élément, voir [writeMeals] et [parseMeals].
  * Fonctions pures : texte → lignes, lignes → texte.
  *
  * Lecture : séparateur `;` (ou tabulation), champs entre guillemets, virgule décimale,
@@ -42,6 +43,70 @@ object CsvCodec {
             weight <= 0.0 -> LineResult.Issue(ImportIssue(ImportIssue.Type.INVALID_NUMBER, lineNumber, raw))
             else -> LineResult.Row(RecipeRow(recipeName, foodName, weight))
         }
+    }
+
+    /**
+     * Lit le format écrit par [writeMeals]. Les lignes de même date, heure et nom forment un repas.
+     * La colonne des glucides pour 100 g peut être vide ou absente ; celle des glucides, calculée, est ignorée.
+     *
+     * Les dates réécrites par un tableur (`11/11/2026`) sont acceptées. L'ordre jour/mois est déduit de
+     * l'ensemble du fichier et, s'il reste ambigu, de [monthFirst].
+     *
+     * Un repas dont une ligne est invalide est écarté en entier : l'importer incomplet fausserait son total
+     * de glucides, et il serait ensuite considéré comme déjà présent.
+     */
+    fun parseMeals(
+        text: String,
+        monthFirst: Boolean,
+        zone: ZoneId = ZoneId.systemDefault()
+    ): Parsed<BackupMeal> {
+        val dates = FileDates(FileDates.detectMonthFirst(text) ?: monthFirst)
+        val invalidMeals = mutableSetOf<Pair<LocalDateTime, String>>()
+        val parsed = parse(text, columns = 5) { fields, lineNumber, raw ->
+            val date = dates.parseDate(fields[0])
+            val time = FileDates.parseTime(fields[1])
+            val mealName = FoodNames.clean(fields[2])
+            val itemName = FoodNames.clean(fields[3])
+            val weight = FileNumbers.parse(fields[4])
+            val carbsText = fields.getOrNull(5).orEmpty()
+            val carbs = FileNumbers.parse(carbsText)
+            if (date == null && weight == null) return@parse LineResult.BadNumber
+            val issueType = when {
+                date == null || time == null || mealName.isEmpty() || itemName.isEmpty() ->
+                    ImportIssue.Type.MALFORMED_LINE
+                weight == null || weight <= 0.0 -> ImportIssue.Type.INVALID_NUMBER
+                carbsText.isNotEmpty() && (carbs == null || carbs < 0.0 || carbs > MAX_CARBS_PER_100G) ->
+                    ImportIssue.Type.INVALID_NUMBER
+                else -> null
+            }
+            if (issueType != null || date == null || time == null || weight == null) {
+                if (date != null && time != null) invalidMeals += LocalDateTime.of(date, time) to FoodNames.key(mealName)
+                return@parse LineResult.Issue(
+                    ImportIssue(issueType ?: ImportIssue.Type.MALFORMED_LINE, lineNumber, raw)
+                )
+            }
+            LineResult.Row(MealRow(LocalDateTime.of(date, time), mealName, itemName, weight, carbs))
+        }
+        val meals = parsed.rows
+            .groupBy { it.dateTime to FoodNames.key(it.mealName) }
+            .filterKeys { it !in invalidMeals }
+            .map { (key, rows) ->
+                BackupMeal(
+                    name = rows.first().mealName,
+                    timestamp = DateUtils.at(key.first.toLocalDate(), key.first.toLocalTime(), zone),
+                    // Le fichier ne dit pas si l'élément est un aliment ou une recette : les deux sont proposés.
+                    items = rows.map {
+                        BackupMealItem(
+                            foodName = it.itemName,
+                            recipeName = it.itemName,
+                            label = it.itemName,
+                            carbsPer100g = it.carbsPer100g,
+                            weightGrams = it.weightGrams
+                        )
+                    }
+                )
+            }
+        return Parsed(meals, parsed.issues)
     }
 
     fun writeFoods(foods: List<FoodRow>, header: List<String>, decimalSeparator: Char): String =
@@ -84,6 +149,14 @@ object CsvCodec {
 
     private const val SEPARATOR = ';'
     private const val LINE_END = "\r\n"
+
+    private data class MealRow(
+        val dateTime: LocalDateTime,
+        val mealName: String,
+        val itemName: String,
+        val weightGrams: Double,
+        val carbsPer100g: Double?
+    )
 
     private sealed interface LineResult<out T> {
         data class Row<T>(val row: T) : LineResult<T>

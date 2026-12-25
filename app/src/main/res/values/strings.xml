@@ -69,13 +69,13 @@
     <string name="technologies_list">Kotlin, Jetpack Compose, Material 3, Room, Coroutines &amp; Flow</string>
     <string name="food_csv_section">Food Management (CSV)</string>
     <string name="recipe_csv_section">Recipe Management (CSV)</string>
-    <string name="meal_csv_section">Meal Export (CSV)</string>
+    <string name="meal_csv_section">Meal Management (CSV)</string>
     <string name="backup_json_section">Full Backup (JSON)</string>
     <string name="export_btn">Export</string>
     <string name="import_btn">Import</string>
     <string name="food_csv_format_hint">Format: Name ; Carbs (per 100g)</string>
     <string name="recipe_csv_format_hint">Format: Recipe Name ; Ingredient ; Weight (g)</string>
-    <string name="meal_csv_format_hint">One line per meal item, with its carbs. To import meals back, use the full backup.</string>
+    <string name="meal_csv_format_hint">Format: Date ; Time ; Meal ; Item ; Weight (g) ; Carbs (per 100g)</string>
     <string name="export_json_subtitle">Full backup of foods, recipes and meals</string>
     <string name="csv_header_food">Food</string>
     <string name="csv_header_carbs">Carbs per 100 g</string>
