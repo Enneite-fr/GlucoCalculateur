@@ -54,6 +54,7 @@ import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.domain.DateUtils
 import com.example.glucocalculateur.photo.PhotoMeal
 import com.example.glucocalculateur.photo.PlateItem
+import com.example.glucocalculateur.photo.PlateKind
 import com.example.glucocalculateur.ui.components.AppDatePickerDialog
 import com.example.glucocalculateur.ui.components.AppTimePickerDialog
 import com.example.glucocalculateur.ui.components.CarbTotalBar
@@ -87,6 +88,7 @@ fun MealEditorScreen(
     recipeMap: Map<Long, RecipeWithComponents>,
     onSave: (name: String, timestamp: Long, items: List<MealItemDraft>) -> Unit,
     preparePlate: suspend (items: List<PlateItem>, recipeName: String?) -> List<MealItemDraft>,
+    saveFood: suspend (id: Long?, name: String, carbsPer100g: Double) -> FoodEntity,
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
@@ -156,13 +158,7 @@ fun MealEditorScreen(
                 }
             }
         }
-        item {
-            OutlinedButton(onClick = { showPhoto = true }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
-                Spacer(Modifier.width(Dimens.spaceS))
-                Text(stringResource(R.string.photo_analyze))
-            }
-        }
+        item { PhotoButton(onClick = { showPhoto = true }) }
         compositionSection(
             title = R.string.composition_section,
             lines = lines,
@@ -180,6 +176,7 @@ fun MealEditorScreen(
             foods = foods,
             recipes = recipes,
             foodMap = foodMap,
+            saveFood = saveFood,
             onAdd = { draft = draft.copy(items = draft.items + it) },
             onDone = { showPicker = false }
         )
@@ -187,11 +184,13 @@ fun MealEditorScreen(
     if (showPhoto) {
         PhotoMealScreen(
             analyzer = photoAnalyzer,
+            kind = PlateKind.MEAL,
             foods = foods,
             recipes = recipes,
             foodMap = foodMap,
             recipeMap = recipeMap,
             preparePlate = preparePlate,
+            saveFood = saveFood,
             onAdd = { items ->
                 draft = draft.copy(items = draft.items + items)
                 showPhoto = false
@@ -245,9 +244,12 @@ fun RecipeEditorScreen(
     foods: List<FoodEntity>,
     foodMap: Map<Long, FoodEntity>,
     onSave: (name: String, components: List<RecipeComponentDraft>) -> Unit,
+    preparePlate: suspend (items: List<PlateItem>, recipeName: String?) -> List<MealItemDraft>,
+    saveFood: suspend (id: Long?, name: String, carbsPer100g: Double) -> FoodEntity,
     onClose: () -> Unit
 ) {
     val context = LocalContext.current
+    val photoAnalyzer = remember { PhotoMeal.analyzer(context) }
     val initialDraft = rememberSaveable {
         val sourceName = recipe?.recipe?.name.orEmpty()
         RecipeDraft(
@@ -262,6 +264,7 @@ fun RecipeEditorScreen(
     }
     var draft by rememberSaveable { mutableStateOf(initialDraft) }
     var showPicker by rememberSaveable { mutableStateOf(false) }
+    var showPhoto by rememberSaveable { mutableStateOf(false) }
     var editingIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     var nameTouched by rememberSaveable { mutableStateOf(recipe != null) }
 
@@ -305,6 +308,7 @@ fun RecipeEditorScreen(
                 error = nameError.takeIf { nameTouched }
             )
         }
+        item { PhotoButton(onClick = { showPhoto = true }) }
         compositionSection(
             title = R.string.ingredients_title,
             lines = lines,
@@ -324,12 +328,31 @@ fun RecipeEditorScreen(
             foods = foods,
             recipes = null,
             foodMap = foodMap,
+            saveFood = saveFood,
             onAdd = { item ->
                 if (item is MealItemDraft.Food) {
                     draft = draft.copy(components = draft.components + RecipeComponentDraft(item.foodId, item.weightGrams))
                 }
             },
             onDone = { showPicker = false }
+        )
+    }
+    if (showPhoto) {
+        PhotoMealScreen(
+            analyzer = photoAnalyzer,
+            kind = PlateKind.RECIPE,
+            foods = foods,
+            recipes = emptyList(),
+            foodMap = foodMap,
+            recipeMap = emptyMap(),
+            preparePlate = preparePlate,
+            saveFood = saveFood,
+            onAdd = { items ->
+                val added = items.filterIsInstance<MealItemDraft.Food>().map { RecipeComponentDraft(it.foodId, it.weightGrams) }
+                draft = draft.copy(components = draft.components + added)
+                showPhoto = false
+            },
+            onClose = { showPhoto = false }
         )
     }
     editingIndex?.takeIf { it in draft.components.indices }?.let { index ->
@@ -343,6 +366,15 @@ fun RecipeEditorScreen(
                 editingIndex = null
             }
         )
+    }
+}
+
+@Composable
+private fun PhotoButton(onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
+        Spacer(Modifier.width(Dimens.spaceS))
+        Text(stringResource(R.string.photo_analyze))
     }
 }
 

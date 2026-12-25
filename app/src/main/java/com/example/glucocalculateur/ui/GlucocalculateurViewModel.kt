@@ -9,6 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.AppDatabase
 import com.example.glucocalculateur.data.FoodEntity
+import com.example.glucocalculateur.data.FoodNames
+import com.example.glucocalculateur.data.SaveFoodResult
 import com.example.glucocalculateur.data.GlucoRepository
 import com.example.glucocalculateur.data.MealItemDraft
 import com.example.glucocalculateur.data.MealWithItems
@@ -92,6 +94,13 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
     fun saveFood(id: Long?, name: String, carbsPer100g: Double) {
         viewModelScope.launch { repository.saveFood(id, name, carbsPer100g) }
     }
+
+    /** Comme [saveFood], pour utiliser aussitôt l'aliment ; si le nom est déjà pris, renvoie l'aliment qui le porte. */
+    suspend fun saveFoodNow(id: Long?, name: String, carbsPer100g: Double): FoodEntity =
+        when (val result = repository.saveFood(id, name, carbsPer100g)) {
+            is SaveFoodResult.Saved -> FoodEntity(result.id, FoodNames.clean(name), carbsPer100g)
+            is SaveFoodResult.NameTaken -> result.existing
+        }
 
     fun deleteFood(foodId: Long) {
         viewModelScope.launch { repository.deleteFood(foodId) }

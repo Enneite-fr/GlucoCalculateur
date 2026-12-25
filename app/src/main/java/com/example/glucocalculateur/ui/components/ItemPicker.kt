@@ -43,12 +43,14 @@ import com.example.glucocalculateur.data.MealItemDraft
 import com.example.glucocalculateur.data.RecipeWithComponents
 import com.example.glucocalculateur.domain.CarbCalculator
 import com.example.glucocalculateur.ui.formatCarbsPer100g
+import com.example.glucocalculateur.ui.screens.FoodDialog
 import com.example.glucocalculateur.ui.theme.Dimens
 import kotlinx.coroutines.launch
 
 /**
  * Sélecteur plein écran d'aliments (et, si [recipes] est fourni, de recettes).
  * Il reste ouvert après chaque ajout : on compose un repas sans le rouvrir.
+ * Un aliment absent se crée à la fin des résultats, avec [saveFood], puis se pèse comme les autres.
  *
  * À placer par-dessus l'écran appelant, et non dans un `Dialog` : depuis Android 15, une telle fenêtre
  * dépasse le bas de l'écran et masque le message d'ajout.
@@ -60,6 +62,7 @@ fun ItemPicker(
     foods: List<FoodEntity>,
     recipes: List<RecipeWithComponents>?,
     foodMap: Map<Long, FoodEntity>,
+    saveFood: suspend (id: Long?, name: String, carbsPer100g: Double) -> FoodEntity,
     onAdd: (MealItemDraft) -> Unit,
     onDone: () -> Unit,
     initialQuery: String = "",
@@ -71,6 +74,7 @@ fun ItemPicker(
     var recipeQuery by rememberSaveable { mutableStateOf("") }
     var recipeSort by rememberSaveable { mutableStateOf(SortOption.NAME_ASC) }
     var addedCount by rememberSaveable { mutableIntStateOf(0) }
+    var creatingFood by rememberSaveable { mutableStateOf(false) }
     var foodToWeigh by remember { mutableStateOf<FoodEntity?>(null) }
     var recipeToWeigh by remember { mutableStateOf<RecipeWithComponents?>(null) }
 
@@ -141,6 +145,7 @@ fun ItemPicker(
                 bottom = Dimens.spaceXl
             )
             val addLabel = stringResource(R.string.add)
+            val createLabel = stringResource(R.string.create_food)
             if (tab == 0 || recipes == null) {
                 SearchableList(
                     items = foods,
@@ -152,7 +157,15 @@ fun ItemPicker(
                     sort = foodSort,
                     onSortChange = { foodSort = it },
                     contentPadding = listPadding,
-                    emptyContent = { EmptyState(stringResource(R.string.no_foods)) }
+                    emptyContent = {
+                        EmptyState(
+                            stringResource(R.string.no_foods),
+                            actionLabel = createLabel,
+                            onAction = { creatingFood = true }
+                        )
+                    },
+                    createLabel = createLabel,
+                    onCreate = { creatingFood = true }
                 ) { food ->
                     EntityListItem(
                         title = food.name,
@@ -185,6 +198,18 @@ fun ItemPicker(
         }
     }
 
+    if (creatingFood) {
+        FoodDialog(
+            food = null,
+            foods = foods,
+            initialName = foodQuery.trim(),
+            onSave = { id, name, carbs ->
+                creatingFood = false
+                scope.launch { foodToWeigh = saveFood(id, name, carbs) }
+            },
+            onDismiss = { creatingFood = false }
+        )
+    }
     foodToWeigh?.let { food ->
         WeightInputDialog(
             title = food.name,

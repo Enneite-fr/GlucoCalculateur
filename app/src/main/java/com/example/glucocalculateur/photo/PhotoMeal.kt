@@ -2,13 +2,17 @@ package com.example.glucocalculateur.photo
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
 import androidx.compose.runtime.Composable
+import com.example.glucocalculateur.photo.PlateAnalysisException.Reason
+import com.example.glucocalculateur.photo.setup.AiSetup
+import com.example.glucocalculateur.photo.setup.SetupGoal
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -18,24 +22,46 @@ object PhotoMeal {
     private var instance: PlateAnalyzer? = null
 
     @Synchronized
-    fun analyzer(context: Context): PlateAnalyzer =
-        instance ?: ConnectedAnalyzer(AiConnectionStore(context.applicationContext)).also { instance = it }
+    fun analyzer(context: Context): PlateAnalyzer = instance ?: context.applicationContext
+        .let { ConnectedAnalyzer(it, AiConnectionStore(it)) }
+        .also { instance = it }
 }
 
-private class ConnectedAnalyzer(private val store: AiConnectionStore) : PlateAnalyzer {
-    override val connectedTo: StateFlow<String?> = store.active
-        .map { it?.displayName }
-        .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, store.active.value?.displayName)
+internal class ConnectedAnalyzer(private val context: Context, private val store: AiConnectionStore) : PlateAnalyzer {
+    override val connectedTo: StateFlow<ConnectedAi?> = combine(store.active, store.consents) { active, _ -> describe(active) }
+        .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Default), SharingStarted.Eagerly, describe(store.active.value))
 
-    override suspend fun analyze(photo: Bitmap): String {
-        val connection = store.active.value ?: throw PlateAnalysisException(PlateAnalysisException.Reason.AUTH)
-        return withContext(Dispatchers.IO) {
+    override fun giveConsent() {
+        store.active.value?.let(store::giveConsent)
+    }
+
+    override suspend fun analyze(photo: Bitmap, prompt: String): String {
+        val connection = store.active.value ?: throw PlateAnalysisException(Reason.INVALID_KEY)
+        // Dernier contrôle avant tout envoi, quel que soit l'écran appelant.
+        if (!store.hasConsent(connection)) throw PlateAnalysisException(Reason.NO_CONSENT)
+        if (connection.provider == AiProvider.GEMINI_NANO) return GeminiNano.analyze(context, photo, prompt)
+        return callService(context) {
             // Réencodée depuis les pixels : ni lieu, ni date, ni modèle de téléphone ne partent avec la photo.
             val jpeg = ByteArrayOutputStream().also { photo.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
-            AiClient(connection).describe(jpeg, PlateAnswer.PROMPT)
+            AiClient(connection).describe(jpeg, prompt)
         }
     }
 
+    private fun describe(connection: AiConnection?): ConnectedAi? =
+        connection?.let { ConnectedAi(it.provider, it.displayName, store.hasConsent(it)) }
+
     @Composable
-    override fun ConnectionScreen(onDone: () -> Unit) = AiConnectionScreen(store, onDone)
+    override fun ConnectionScreen(goal: SetupGoal, onDone: (connected: Boolean) -> Unit) =
+        AiSetup(store, goal, onDone = { onDone(store.active.value != null) })
+}
+
+/** Exécute un appel réseau hors du fil principal, en distinguant un téléphone hors ligne d'un service muet. */
+internal suspend fun <T> callService(context: Context, block: () -> T): T = withContext(Dispatchers.IO) {
+    try {
+        block()
+    } catch (e: PlateAnalysisException) {
+        val offline = context.getSystemService(ConnectivityManager::class.java)?.activeNetwork == null
+        if (e.reason == Reason.NETWORK && offline) throw PlateAnalysisException(Reason.OFFLINE, cause = e)
+        throw e
+    }
 }

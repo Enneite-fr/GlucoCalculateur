@@ -48,8 +48,14 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 8
-        versionName = "1.4.0"
+        versionCode = 9
+        versionName = "1.5.0"
+
+        // Services en attente de confirmation et emplacements des captures : voir gradle.properties.
+        listOf("OVH_SANS_CLE" to "ovhSansCle", "LUMO" to "lumo", "EMPLACEMENTS_CAPTURES" to "emplacementsCaptures")
+            .forEach { (field, property) ->
+                buildConfigField("boolean", field, providers.gradleProperty(property).getOrElse("false").toBoolean().toString())
+            }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -91,6 +97,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     sourceSets {
         // Schémas Room exportés, utilisés par les tests de migration
@@ -122,6 +129,9 @@ dependencies {
     
     // Sauvegarde automatique planifiée
     implementation(libs.androidx.work.runtime)
+
+    // Gemini Nano, sur les téléphones compatibles
+    implementation(libs.mlkit.genai.prompt)
 
     // Room
     implementation(libs.androidx.room.runtime)

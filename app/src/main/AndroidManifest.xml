@@ -5,6 +5,9 @@
     <!-- Uniquement pour envoyer une photo de repas à l'IA que l'utilisateur a connectée -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Pour distinguer un téléphone hors ligne d'un service en panne -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- http n'est accepté par l'application que pour une IA du réseau local (voir AiAddress) -->
     <application
         android:allowBackup="true"
@@ -51,6 +54,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/photo_paths" />
         </provider>
+
+        <!-- ML Kit envoie des mesures à Google : il ne démarre qu'après l'accord de l'utilisateur (voir GeminiNano) -->
+        <provider
+            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+            android:authorities="${applicationId}.mlkitinitprovider"
+            tools:node="remove" />
     </application>
 
 </manifest>

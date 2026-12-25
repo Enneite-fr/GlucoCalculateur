@@ -3,23 +3,9 @@ package com.example.glucocalculateur.photo
 import java.net.URI
 import java.net.URISyntaxException
 
-/** Services proposés. Tous acceptent le format « chat completions » d'OpenAI, sauf Claude (voir [AiClient]). */
-enum class AiProvider(val label: String?, val baseUrl: String, val defaultModel: String, val keyUrl: String?) {
-    GEMINI(
-        "Google Gemini", "https://generativelanguage.googleapis.com/v1beta/openai",
-        "gemini-3.1-flash-lite", "https://aistudio.google.com/apikey"
-    ),
-    OPENAI("OpenAI", "https://api.openai.com/v1", "gpt-5.4-mini", "https://platform.openai.com/api-keys"),
-    MISTRAL("Mistral", "https://api.mistral.ai/v1", "mistral-large-4-0", "https://console.mistral.ai/api-keys"),
-
-    CLAUDE("Claude", "https://api.anthropic.com/v1", "claude-opus-5-6", "https://platform.claude.com/keys/api-keys"),
-
-    /** Adresse saisie par l'utilisateur : IA autohébergée ou autre service compatible. */
-    CUSTOM(null, "", "", null)
-}
-
 data class AiConnection(val provider: AiProvider, val baseUrl: String, val apiKey: String, val model: String) {
-    val displayName: String get() = "${provider.label ?: URI(baseUrl).host} ($model)"
+    /** Nom du service ou, pour une adresse personnelle, du serveur. */
+    val displayName: String get() = provider.label ?: URI(baseUrl).host
 
     /** La clé ne doit pas apparaître dans un message d'erreur ou un journal. */
     override fun toString() = "AiConnection($provider, $model)"

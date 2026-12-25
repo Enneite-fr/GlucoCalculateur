@@ -15,27 +15,59 @@ data class RecognizedFood(
     val carbsPer100g: Double?
 ) : Parcelable
 
+/** Ce que la photo doit servir à composer. */
+enum class PlateKind { MEAL, RECIPE }
+
 /** Consigne donnée à l'IA et lecture de sa réponse, une ligne par aliment. */
 object PlateAnswer {
-    const val PROMPT = """## Tâche
-Liste les aliments visibles sur cette photo de repas.
+    const val MAX_DESCRIPTION_LENGTH = 500
 
-## Format
-Une ligne par aliment, sans aucun autre texte :
-nom ; état ; poids ; glucides
-
-## Règles
-- nom : nom courant et précis de l'aliment, en français.
-- état : cru, cuit ou sec.
-- poids : poids estimé de la portion visible, en grammes.
-- glucides : glucides estimés pour 100 g de cet aliment, en grammes.
-- Sépare les aliments distincts d'une même assiette.
-- Ne cite que ce qui est visible.
-- Si la photo ne montre aucun aliment, réponds : AUCUN
-
-## Exemple de format
-boulgour ; cuit ; 120 ; 20
-radis rouge ; cru ; 40 ; 2"""
+    /** Consigne pour [kind], complétée par la [description] de l'utilisateur si elle existe. */
+    fun prompt(kind: PlateKind, description: String): String {
+        val hints = description.trim().take(MAX_DESCRIPTION_LENGTH)
+        val task = when (kind) {
+            PlateKind.MEAL -> "Liste les aliments visibles sur cette photo de repas."
+            PlateKind.RECIPE -> "Liste les ingrédients de la recette montrée sur cette photo : ingrédients posés ou plat préparé."
+        }
+        val rules = buildList {
+            add("nom : nom courant et précis de l'aliment, en français.")
+            add("état : cru, cuit ou sec.")
+            when (kind) {
+                PlateKind.MEAL -> {
+                    add("poids : poids estimé de la portion visible, en grammes.")
+                    add("glucides : glucides estimés pour 100 g de cet aliment, en grammes.")
+                    add("Sépare les aliments distincts d'une même assiette.")
+                    if (hints.isEmpty()) add("Ne cite que ce qui est visible.")
+                }
+                PlateKind.RECIPE -> {
+                    add("poids : poids estimé de l'ingrédient dans toute la recette, en grammes.")
+                    add("glucides : glucides estimés pour 100 g de cet ingrédient, en grammes.")
+                    add("Pour un plat préparé, cite ses ingrédients et non le plat.")
+                }
+            }
+            if (hints.isNotEmpty()) {
+                add("La description vient de la personne qui a pris la photo : elle l'emporte sur ton estimation.")
+                add("Reprends les poids qu'elle indique et ajoute les aliments qu'elle cite, même cachés.")
+                add("Sinon, ne cite que ce qui est visible.")
+            }
+            add("Si la photo ne montre aucun aliment, réponds : AUCUN")
+        }
+        return """
+            |## Tâche
+            |$task
+            |
+            |## Format
+            |Une ligne par aliment, sans aucun autre texte :
+            |nom ; état ; poids ; glucides
+            |
+            |## Règles
+            |${rules.joinToString("\n") { "- $it" }}
+            |
+            |## Exemple de format
+            |boulgour ; cuit ; 120 ; 20
+            |radis rouge ; cru ; 40 ; 2
+        """.trimMargin() + if (hints.isEmpty()) "" else "\n\n## Description\n$hints"
+    }
 
     private const val MAX_WEIGHT_GRAMS = 10_000.0
     private const val MAX_CARBS_PER_100G = 100.0

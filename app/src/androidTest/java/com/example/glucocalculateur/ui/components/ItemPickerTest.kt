@@ -4,6 +4,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.node.RootForTest
 import androidx.compose.ui.platform.ViewRootForTest
@@ -20,7 +21,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
+import com.example.glucocalculateur.data.MealItemDraft
 import com.example.glucocalculateur.ui.theme.GlucoCalculateurTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -44,6 +47,7 @@ class ItemPickerTest {
                         foods = listOf(food),
                         recipes = null,
                         foodMap = mapOf(food.id to food),
+                        saveFood = { _, _, _ -> error("inattendu") },
                         onAdd = {},
                         onDone = {}
                     )
@@ -63,6 +67,38 @@ class ItemPickerTest {
             decor.height - bars.bottom
         }
         assertTrue("Bas du message : $bottom px, limite visible : $limit px", bottom <= limit)
+    }
+
+    /** Recherche sans résultat : l'aliment se crée puis se pèse sans quitter le sélecteur. */
+    @Test
+    fun missingFoodIsCreatedThenWeighed() {
+        val foods = mutableStateListOf(FoodEntity(id = 1, name = "Riz", carbsPer100g = 28.0))
+        val added = mutableListOf<MealItemDraft>()
+        rule.setContent {
+            GlucoCalculateurTheme(darkTheme = false) {
+                ItemPicker(
+                    title = "Ajouter",
+                    foods = foods,
+                    recipes = null,
+                    foodMap = foods.associateBy { it.id },
+                    saveFood = { _, name, carbs -> FoodEntity(2, name, carbs).also(foods::add) },
+                    onAdd = { added += it },
+                    onDone = {}
+                )
+            }
+        }
+
+        rule.onNode(hasSetTextAction()).performTextInput("Quinoa")
+        rule.onNodeWithText(string(R.string.create_food)).performClick()
+        rule.onNode(hasText(string(R.string.carbs_label)) and hasSetTextAction()).performTextInput("21")
+        rule.onNode(hasText(string(R.string.add)) and hasClickAction()).performClick()
+        rule.onNode(hasText(string(R.string.weight_label)) and hasSetTextAction()).performTextInput("100")
+        rule.onNode(hasText(string(R.string.validate_btn)) and hasClickAction()).performClick()
+
+        rule.runOnIdle {
+            assertEquals(FoodEntity(2, "Quinoa", 21.0), foods.last())
+            assertEquals(listOf<MealItemDraft>(MealItemDraft.Food(2, 100.0)), added)
+        }
     }
 
     private fun string(id: Int) = rule.activity.getString(id)
