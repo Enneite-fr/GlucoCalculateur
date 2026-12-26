@@ -46,12 +46,15 @@ enum class AiProvider(
                 R.string.ai_step_protect_title, R.string.ai_step_mistral_privacy,
                 "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training"
             ),
-            AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_mistral_key, "https://console.mistral.ai/api-keys")
+            AiGuideStep(
+                R.string.ai_step_key_title, R.string.ai_step_mistral_key,
+                "https://console.mistral.ai/home?profile_dialog=api-keys"
+            )
         )
     ),
     BERGET(
         "Berget AI", R.string.ai_country_sweden, Group.GUIDED, Level.EASY,
-        "https://api.berget.ai/v1", "",
+        "https://api.berget.ai/v1", "google/gemma-4-31B-it",
         R.string.ai_cost_berget, R.string.ai_privacy_berget,
         "https://berget.ai/en/privacy", "https://console.berget.ai/",
         listOf(
@@ -113,22 +116,28 @@ enum class AiProvider(
         "Google Gemini", R.string.ai_country_usa, Group.OUTSIDE_EUROPE, Level.ADVANCED,
         "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-3.1-flash-lite",
         R.string.ai_cost_gemini, R.string.ai_privacy_gemini,
-        "https://ai.google.dev/gemini-api/terms", "https://aistudio.google.com/apikey",
-        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_generic_key, "https://aistudio.google.com/apikey"))
+        "https://ai.google.dev/gemini-api/terms", "https://aistudio.google.com/billing",
+        listOf(
+            AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_gemini_key, "https://aistudio.google.com/apikey"),
+            AiGuideStep(R.string.ai_step_credit_title, R.string.ai_step_gemini_credit, "https://aistudio.google.com/billing")
+        )
     ),
     OPENAI(
         "OpenAI", R.string.ai_country_usa, Group.OUTSIDE_EUROPE, Level.ADVANCED,
         "https://api.openai.com/v1", "gpt-5.4-mini",
-        R.string.ai_cost_subscription_excluded, R.string.ai_privacy_see_policy,
+        R.string.ai_cost_openai, R.string.ai_privacy_openai,
         "https://developers.openai.com/api/docs/guides/your-data", "https://platform.openai.com/api-keys",
-        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_generic_key, "https://platform.openai.com/api-keys"))
+        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_openai_key, "https://platform.openai.com/api-keys"))
     ),
     CLAUDE(
         "Claude", R.string.ai_country_usa, Group.OUTSIDE_EUROPE, Level.ADVANCED,
         "https://api.anthropic.com/v1", "claude-opus-5-6",
-        R.string.ai_cost_subscription_excluded, R.string.ai_privacy_see_policy,
-        "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training", "https://platform.claude.com/keys/api-keys",
-        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_generic_key, "https://platform.claude.com/keys/api-keys"))
+        R.string.ai_cost_claude, R.string.ai_privacy_claude,
+        "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training", CLAUDE_BILLING_URL,
+        listOf(
+            AiGuideStep(R.string.ai_step_credit_title, R.string.ai_step_claude_credit, CLAUDE_BILLING_URL),
+            AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_claude_key, "https://platform.claude.com/keys/api-keys")
+        )
     );
 
     enum class Group { TRIAL, GUIDED, ADVANCED, ON_DEVICE, OUTSIDE_EUROPE }
@@ -171,6 +180,7 @@ data class AiGuideStep(
 
 private const val PRODUCT_ID = "{product_id}"
 private const val MISTRAL_BILLING_URL = "https://admin.mistral.ai/organization/billing"
+private const val CLAUDE_BILLING_URL = "https://platform.claude.com/spending/billing"
 private const val LUMO_API_URL = "https://lumo.proton.me/docs/api"
 private const val INFOMANIAK_PRODUCT_URL = "https://manager.infomaniak.com/v3/ng/products/cloud/ai-tools"
 private const val IONOS_GUIDE_URL = "https://docs.ionos.com/cloud/ai/ai-model-hub/dcd-how-tos/get-started"
