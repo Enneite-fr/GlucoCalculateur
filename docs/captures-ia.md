@@ -14,12 +14,12 @@ pour voir leur emplacement, compiler avec `-PemplacementsCaptures=true`.
 
 | Service | Étape | Ce que la capture doit montrer | Nom |
 | --- | --- | --- | --- |
-| Mistral AI | Créez votre compte | Le bouton de l'offre gratuite « Experiment » | `ia_mistral_compte` |
+| Mistral AI | Créez votre compte | L'achat de crédit et l'option « pay-as-you-go » | `ia_mistral_compte` |
 | Mistral AI | Protégez vos photos | L'option « Anonymous improvement data » désactivée | `ia_mistral_confidentialite` |
 | Mistral AI | Créez puis copiez votre clé | Le bouton de création, puis la clé masquée | `ia_mistral_cle` |
 | Berget AI | Créez votre compte | L'inscription | `ia_berget_compte` |
 | Berget AI | Créez puis copiez votre clé | La page des clés | `ia_berget_cle` |
-| Infomaniak | Créez votre compte | La page AI Tools et l'emplacement de l'ID produit | `ia_infomaniak_produit` |
+| Infomaniak | Créez votre compte | La page de commande d'AI Tools | `ia_infomaniak_produit` |
 | Infomaniak | Créez puis copiez votre clé | La création du token, avec l'accès AI Tools | `ia_infomaniak_cle` |
 | Scaleway | Créez puis copiez votre clé | La création de la clé et sa partie secrète masquée | `ia_scaleway_cle` |
 | OVHcloud | Créez puis copiez votre clé | Le menu AI Endpoints et la création de la clé | `ia_ovh_cle` |

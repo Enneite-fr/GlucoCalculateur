@@ -22,6 +22,7 @@ enum class AiProvider(
     val defaultModel: String = "",
     @StringRes val cost: Int = R.string.ai_cost_paid,
     @StringRes val privacy: Int = R.string.ai_privacy_custom,
+    /** Page sur les données envoyées par l'API, de préférence à la politique générale du site. */
     val privacyUrl: String? = null,
     /** Page où l'utilisateur gère son compte, ses crédits et ses clés. */
     val accountUrl: String? = null,
@@ -32,18 +33,15 @@ enum class AiProvider(
         "OVHcloud", R.string.ai_country_france, Group.TRIAL, Level.EASY,
         "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "Qwen3.5-397B-A17B",
         R.string.ai_cost_ovh_free, R.string.ai_privacy_ovh,
-        "https://www.ovhcloud.com/en-ie/terms-and-conditions/privacy-policy/"
+        "https://www.ovhcloud.com/fr/terms-and-conditions/privacy-policy/"
     ),
     MISTRAL(
-        "Mistral AI", R.string.ai_country_france, Group.GUIDED, Level.EASY,
+        "Mistral AI", R.string.ai_country_france, Group.GUIDED, Level.MEDIUM,
         "https://api.mistral.ai/v1", "mistral-large-4-0",
         R.string.ai_cost_mistral, R.string.ai_privacy_mistral,
-        "https://legal.mistral.ai/terms/privacy-policy", "https://console.mistral.ai/api-keys",
+        "https://legal.mistral.ai/terms/privacy-policy", MISTRAL_BILLING_URL,
         listOf(
-            AiGuideStep(
-                R.string.ai_step_account_title, R.string.ai_step_mistral_account,
-                "https://help.mistral.ai/en/articles/455206-how-can-i-try-the-api-for-free-with-the-experiment-plan"
-            ),
+            AiGuideStep(R.string.ai_step_account_title, R.string.ai_step_mistral_account, MISTRAL_BILLING_URL),
             AiGuideStep(
                 R.string.ai_step_protect_title, R.string.ai_step_mistral_privacy,
                 "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training"
@@ -57,7 +55,7 @@ enum class AiProvider(
         R.string.ai_cost_berget, R.string.ai_privacy_berget,
         "https://berget.ai/en/privacy", "https://console.berget.ai/",
         listOf(
-            AiGuideStep(R.string.ai_step_account_title, R.string.ai_step_berget_account, "https://console.berget.ai/"),
+            AiGuideStep(R.string.ai_step_account_title, R.string.ai_step_berget_account, "https://berget.ai/signup"),
             AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_berget_key, "https://console.berget.ai/")
         )
     ),
@@ -67,7 +65,10 @@ enum class AiProvider(
         R.string.ai_cost_infomaniak, R.string.ai_privacy_infomaniak,
         "https://infomaniak.com/fr/cgv/politique-de-confidentialite", INFOMANIAK_PRODUCT_URL,
         listOf(
-            AiGuideStep(R.string.ai_step_account_title, R.string.ai_step_infomaniak_account, INFOMANIAK_PRODUCT_URL),
+            AiGuideStep(
+                R.string.ai_step_account_title, R.string.ai_step_infomaniak_account,
+                "https://shop.infomaniak.com/order2/ai-tools"
+            ),
             AiGuideStep(
                 R.string.ai_step_key_title, R.string.ai_step_infomaniak_key,
                 "https://manager.infomaniak.com/v3/ng/profile/user/token/list"
@@ -78,28 +79,28 @@ enum class AiProvider(
         "Lumo (Proton)", R.string.ai_country_switzerland_eu, Group.GUIDED, Level.MEDIUM,
         "https://lumo-api.proton.me/v1", "lumo-lite",
         R.string.ai_cost_lumo, R.string.ai_privacy_lumo,
-        "https://proton.me/lumo/privacy-policy", "https://lumo.proton.me/",
-        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_lumo_key, "https://lumo.proton.me/"))
+        "https://proton.me/lumo/privacy-policy", LUMO_API_URL,
+        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_lumo_key, LUMO_API_URL))
     ),
     SCALEWAY(
         "Scaleway", R.string.ai_country_france, Group.ADVANCED, Level.ADVANCED,
         "https://api.scaleway.ai/v1", "mistral-small-3.2-24b-instruct-2506",
         R.string.ai_cost_scaleway, R.string.ai_privacy_scaleway,
-        "https://www.scaleway.com/en/privacy-policy", "https://console.scaleway.com/",
+        "https://www.scaleway.com/en/docs/generative-apis/reference-content/data-privacy/", "https://console.scaleway.com/",
         listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_scaleway_key, "https://console.scaleway.com/"))
     ),
     OVHCLOUD(
         "OVHcloud", R.string.ai_country_france, Group.ADVANCED, Level.ADVANCED,
         "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", "Qwen3.5-397B-A17B",
         R.string.ai_cost_ovh, R.string.ai_privacy_ovh,
-        "https://www.ovhcloud.com/en-ie/terms-and-conditions/privacy-policy/", "https://www.ovh.com/manager/",
-        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_ovh_key, "https://www.ovh.com/manager/"))
+        "https://www.ovhcloud.com/fr/terms-and-conditions/privacy-policy/", "https://console.eu.ovhcloud.com/",
+        listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_ovh_key, "https://console.eu.ovhcloud.com/"))
     ),
     IONOS(
         "IONOS", R.string.ai_country_germany, Group.ADVANCED, Level.ADVANCED,
         "https://openai.inference.de-txl.ionos.com/v1", "mistralai/Mistral-Small-24B-Instruct",
         R.string.ai_cost_usage, R.string.ai_privacy_ionos,
-        "https://www.ionos.com/PrivacyPolicy", IONOS_GUIDE_URL,
+        "https://docs.ionos.com/cloud/ai/ai-model-hub/governance-and-compliance/data-handling", IONOS_GUIDE_URL,
         listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_ionos_key, IONOS_GUIDE_URL))
     ),
 
@@ -119,14 +120,14 @@ enum class AiProvider(
         "OpenAI", R.string.ai_country_usa, Group.OUTSIDE_EUROPE, Level.ADVANCED,
         "https://api.openai.com/v1", "gpt-5.4-mini",
         R.string.ai_cost_subscription_excluded, R.string.ai_privacy_see_policy,
-        "https://openai.com/policies/eu-privacy-policy", "https://platform.openai.com/api-keys",
+        "https://developers.openai.com/api/docs/guides/your-data", "https://platform.openai.com/api-keys",
         listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_generic_key, "https://platform.openai.com/api-keys"))
     ),
     CLAUDE(
         "Claude", R.string.ai_country_usa, Group.OUTSIDE_EUROPE, Level.ADVANCED,
         "https://api.anthropic.com/v1", "claude-opus-5-6",
         R.string.ai_cost_subscription_excluded, R.string.ai_privacy_see_policy,
-        "https://www.anthropic.com/privacy", "https://platform.claude.com/keys/api-keys",
+        "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training", "https://platform.claude.com/keys/api-keys",
         listOf(AiGuideStep(R.string.ai_step_key_title, R.string.ai_step_generic_key, "https://platform.claude.com/keys/api-keys"))
     );
 
@@ -154,7 +155,7 @@ enum class AiProvider(
         productId.trim().takeIf { id -> id.isNotEmpty() && id.all { it in '0'..'9' } }?.let { baseUrl.replace(PRODUCT_ID, it) }
 
     companion object {
-        const val CHECKED_ON = "2026-12-25"
+        const val CHECKED_ON = "2026-12-26"
 
         fun inGroup(group: Group): List<AiProvider> = entries.filter { it.group == group && it.enabled }
     }
@@ -169,5 +170,7 @@ data class AiGuideStep(
 )
 
 private const val PRODUCT_ID = "{product_id}"
+private const val MISTRAL_BILLING_URL = "https://admin.mistral.ai/organization/billing"
+private const val LUMO_API_URL = "https://lumo.proton.me/docs/api"
 private const val INFOMANIAK_PRODUCT_URL = "https://manager.infomaniak.com/v3/ng/products/cloud/ai-tools"
 private const val IONOS_GUIDE_URL = "https://docs.ionos.com/cloud/ai/ai-model-hub/dcd-how-tos/get-started"
