@@ -26,7 +26,7 @@ class AiProviderTest {
     fun everyKeyServiceIsGuidedOverHttps() {
         AiProvider.entries.filter { it.needsKey }.forEach { provider ->
             assertTrue(provider.name, provider.steps.isNotEmpty() && provider.privacyUrl != null && provider.accountUrl != null)
-            (provider.steps.map { it.url } + provider.baseUrl).forEach { assertTrue(it, it.startsWith("https://")) }
+            (provider.steps.map { it.url } + provider.baseUrl + listOfNotNull(provider.privacyUrl, provider.accountUrl)).forEach { assertTrue(it, it.startsWith("https://")) }
         }
     }
 
