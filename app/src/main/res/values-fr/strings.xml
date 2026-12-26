@@ -65,6 +65,12 @@
     <string name="credits_section">Crédits &amp; Infos</string>
     <string name="version_label">Version : %1$s</string>
     <string name="github_link">Code source sur GitHub</string>
+    <string name="report_section">Signaler un problème</string>
+    <string name="report_text">Décrivez ce qui s\'est passé sur GitHub. Un compte GitHub gratuit est nécessaire.</string>
+    <string name="report_text_play">Décrivez ce qui s\'est passé sur GitHub, avec un compte gratuit. Sans compte GitHub, laissez un commentaire sur le Play Store.</string>
+    <string name="report_github">Signaler sur GitHub</string>
+    <string name="report_play">Commenter sur le Play Store</string>
+    <string name="report_public_hint">Votre message sera public : n\'y mettez ni clé d\'IA, ni information de santé. L\'app n\'envoie rien elle-même.</string>
     <string name="food_data_source">Aliments fournis : sélection issue de la table de composition nutritionnelle des aliments Ciqual de l\'Anses, sous Licence Ouverte.</string>
     <string name="ciqual_link">Table Ciqual</string>
     <string name="technologies_label">Technologies utilisées :</string>

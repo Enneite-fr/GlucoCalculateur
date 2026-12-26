@@ -62,6 +62,12 @@
     <string name="credits_section">Credits &amp; Info</string>
     <string name="version_label">Version: %1$s</string>
     <string name="github_link">Source code on GitHub</string>
+    <string name="report_section">Report a problem</string>
+    <string name="report_text">Describe what happened on GitHub. A free GitHub account is required.</string>
+    <string name="report_text_play">Describe what happened on GitHub, with a free account. Without a GitHub account, leave a review on the Play Store.</string>
+    <string name="report_github">Report on GitHub</string>
+    <string name="report_play">Review on the Play Store</string>
+    <string name="report_public_hint">Your message will be public: do not include an AI key or health information. The app sends nothing itself.</string>
     <string name="food_data_source">Included foods: selected from the Ciqual nutritional composition table published by Anses, under the French Open Licence.</string>
     <string name="ciqual_link">Ciqual table</string>
     <string name="technologies_label">Technologies used:</string>
