@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 11
-        versionName = "1.5.2"
+        versionCode = 12
+        versionName = "1.6.0"
 
         // Services en attente de confirmation et emplacements des captures : voir gradle.properties.
         listOf("OVH_SANS_CLE" to "ovhSansCle", "LUMO" to "lumo", "EMPLACEMENTS_CAPTURES" to "emplacementsCaptures")
@@ -94,6 +94,12 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
+    }
+    bundle {
+        // Google Play ne livrerait sinon que les langues du téléphone, et celle choisie dans l'app pourrait manquer.
+        language {
+            enableSplit = false
+        }
     }
     buildFeatures {
         compose = true

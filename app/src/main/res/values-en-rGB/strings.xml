@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seulement les textes dont l'orthographe britannique diffère de values/strings.xml. -->
+<resources>
+    <string name="photo_analyze">Analyse a photo</string>
+    <string name="photo_connect_info">To analyse a photo, first connect the AI of your choice.</string>
+    <string name="photo_analyzing">Analysing the photo… Keep the app on screen.</string>
+    <string name="photo_nothing_found">No food recognised. Try another photo or add the foods yourself.</string>
+    <string name="photo_start">Analyse the photo</string>
+    <string name="photo_restart">Analyse again with this description</string>
+    <string name="photo_connected_on_device">The photo is analysed on this phone by %1$s.</string>
+    <string name="ai_privacy_nano">Gemini Nano runs on the phone, without a key: the photo and description do not leave it. It recognises foods less well than the other services. Google receives technical usage measurements.</string>
+    <string name="ai_step_scaleway_key">1. Open the Scaleway console and sign in.\n2. In your organisation\'s menu, open \"IAM &amp; API keys\", then \"API keys\".\n3. Create a key allowed to use \"Generative APIs\".\n4. Copy its secret part (\"Secret Key\").</string>
+    <string name="ai_welcome_text">It recognises the foods in your photos. You always check the result.</string>
+    <string name="ai_welcome_device_hint">Gemini Nano, by Google, without an account or key. The photo stays on the phone, but foods are recognised less well.</string>
+    <string name="ai_error_key">Key not recognised</string>
+</resources>

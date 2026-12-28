@@ -4,7 +4,6 @@ import android.os.Parcelable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,6 +41,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import com.example.glucocalculateur.ui.components.ButtonPair
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.FoodNames
@@ -145,13 +145,19 @@ fun MealEditorScreen(
             )
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
-                OutlinedButton(onClick = { showDate = true }, modifier = Modifier.weight(1f)) {
+            ButtonPair {
+                OutlinedButton(
+                    onClick = { showDate = true },
+                    contentPadding = PaddingValues(Dimens.spaceM)
+                ) {
                     Icon(Icons.Outlined.CalendarToday, contentDescription = null)
                     Spacer(Modifier.width(Dimens.spaceS))
                     Text(formats.mediumDate(DateUtils.localDate(draft.timestamp)))
                 }
-                OutlinedButton(onClick = { showTime = true }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = { showTime = true },
+                    contentPadding = PaddingValues(Dimens.spaceM)
+                ) {
                     Icon(Icons.Outlined.Schedule, contentDescription = null)
                     Spacer(Modifier.width(Dimens.spaceS))
                     Text(formats.time(DateUtils.localTime(draft.timestamp)))

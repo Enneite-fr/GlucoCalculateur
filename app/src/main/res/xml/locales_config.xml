@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
-    <locale android:name="fr-FR" />
+    <locale android:name="de-DE" />
+    <locale android:name="de-AT" />
+    <locale android:name="de-CH" />
     <locale android:name="en-US" />
     <locale android:name="en-GB" />
+    <locale android:name="en-IE" />
+    <locale android:name="es-ES" />
+    <locale android:name="fr-FR" />
+    <locale android:name="fr-BE" />
+    <locale android:name="fr-CH" />
+    <locale android:name="it-IT" />
+    <locale android:name="it-CH" />
+    <locale android:name="nl-NL" />
+    <locale android:name="nl-BE" />
 </locale-config>

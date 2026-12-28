@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -124,11 +123,12 @@ fun FloatingBottomBar(
                             tint = content,
                             modifier = Modifier.size(24.dp)
                         )
-                        Text(
+                        FittedLabel(
                             text = stringResource(destination.labelRes),
+                            // Le bas de la pilule est arrondi : un mot en pleine largeur y serait rogné.
+                            modifier = Modifier.padding(horizontal = 6.dp),
                             style = MaterialTheme.typography.labelSmall,
-                            color = content,
-                            maxLines = 1
+                            color = content
                         )
                     }
                 }
@@ -140,13 +140,13 @@ fun FloatingBottomBar(
 /** Rangée Exporter / Importer des paramètres. */
 @Composable
 fun ImportExportRow(onExport: () -> Unit, onImport: () -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
-        OutlinedButton(onClick = onExport, modifier = Modifier.weight(1f), contentPadding = PaddingValues(Dimens.spaceM)) {
+    ButtonPair(modifier = modifier) {
+        OutlinedButton(onClick = onExport, contentPadding = PaddingValues(Dimens.spaceM)) {
             Icon(Icons.Default.Download, contentDescription = null)
             Spacer(Modifier.width(Dimens.spaceS))
             Text(stringResource(R.string.export_btn))
         }
-        OutlinedButton(onClick = onImport, modifier = Modifier.weight(1f), contentPadding = PaddingValues(Dimens.spaceM)) {
+        OutlinedButton(onClick = onImport, contentPadding = PaddingValues(Dimens.spaceM)) {
             Icon(Icons.Default.Upload, contentDescription = null)
             Spacer(Modifier.width(Dimens.spaceS))
             Text(stringResource(R.string.import_btn))

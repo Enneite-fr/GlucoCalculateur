@@ -32,7 +32,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.glucocalculateur.ui.components.AppSnackbarHost
 import com.example.glucocalculateur.data.io.ImportReport
 import com.example.glucocalculateur.ui.AppLanguage
 import com.example.glucocalculateur.ui.GlucoCalculateurViewModel
@@ -252,7 +252,7 @@ fun GlucoCalculateurApp(viewModel: GlucoCalculateurViewModel) {
         }
 
         val onTabs = editor == null && !settingsOpen
-        SnackbarHost(
+        AppSnackbarHost(
             hostState = snackbarHostState,
             modifier = Modifier
                 .align(Alignment.BottomCenter)

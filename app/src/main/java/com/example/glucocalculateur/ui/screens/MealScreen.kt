@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -46,6 +48,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.glucocalculateur.ui.components.WrappingRow
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.MealLabels
@@ -201,19 +204,19 @@ fun MealScreen(
 @OptIn(ExperimentalFoundationApi::class)
 private fun LazyListScope.dayHeader(group: DayGroup, formats: DateFormats) {
     stickyHeader(key = "day-${group.date.toEpochDay()}") {
-        Row(
+        WrappingRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.background.copy(alpha = 0.96f))
                 .padding(horizontal = Dimens.screenPadding, vertical = Dimens.spaceS)
                 .semantics(mergeDescendants = true) { heading() },
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
                 text = formats.fullDate(group.date),
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.padding(end = Dimens.spaceM)
             )
             if (group.meals.isNotEmpty()) {
                 Text(
@@ -284,7 +287,7 @@ private fun WeekStrip(
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainer
         ) {
-            Column(modifier = Modifier.padding(horizontal = Dimens.spaceM, vertical = Dimens.spaceS)) {
+            Column(modifier = Modifier.padding(horizontal = Dimens.spaceS, vertical = Dimens.spaceS)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = formats.monthYear(selectedDay),
@@ -292,7 +295,7 @@ private fun WeekStrip(
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .weight(1f)
-                            .padding(start = Dimens.spaceS)
+                            .padding(start = Dimens.spaceM)
                     )
                     IconButton(onClick = onOpenCalendar) {
                         Icon(
@@ -302,17 +305,21 @@ private fun WeekStrip(
                         )
                     }
                 }
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                Row(modifier = Modifier.fillMaxWidth()) {
                     days.forEach { day ->
                         val selected = day == selectedDay
                         val description = formats.fullDate(day)
                         Column(
+                            // Parts égales : sur un écran étroit, sept jours de 48 dp ne tiendraient pas.
                             modifier = Modifier
+                                .weight(1f)
+                                .wrapContentWidth()
+                                .width(Dimens.minTouchTarget)
                                 .clip(MaterialTheme.shapes.medium)
                                 .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
                                 .selectable(selected = selected, role = Role.Tab) { onDaySelected(day) }
-                                .sizeIn(minWidth = Dimens.minTouchTarget, minHeight = Dimens.minTouchTarget)
-                                .padding(vertical = Dimens.spaceS, horizontal = Dimens.spaceXs)
+                                .heightIn(min = Dimens.minTouchTarget)
+                                .padding(vertical = Dimens.spaceS)
                                 .semantics(mergeDescendants = true) { contentDescription = description },
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
@@ -324,6 +331,7 @@ private fun WeekStrip(
                             )
                             Text(
                                 text = day.dayOfMonth.toString(),
+                                maxLines = 1,
                                 style = MaterialTheme.typography.titleMedium,
                                 color = when {
                                     selected -> MaterialTheme.colorScheme.onPrimary

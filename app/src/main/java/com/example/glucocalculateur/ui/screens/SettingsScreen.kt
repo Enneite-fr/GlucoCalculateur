@@ -10,7 +10,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,8 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -32,7 +29,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -47,12 +43,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.glucocalculateur.R
@@ -61,7 +55,9 @@ import com.example.glucocalculateur.photo.setup.SetupGoal
 import com.example.glucocalculateur.ui.AppLanguage
 import com.example.glucocalculateur.ui.GlucoCalculateurViewModel
 import com.example.glucocalculateur.ui.ThemeMode
+import com.example.glucocalculateur.ui.components.FittedLabel
 import com.example.glucocalculateur.ui.components.ImportExportRow
+import com.example.glucocalculateur.ui.components.LanguagePicker
 import com.example.glucocalculateur.ui.theme.Dimens
 import java.time.LocalDate
 
@@ -149,7 +145,7 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                             onClick = { viewModel.setThemeMode(mode) },
                             shape = SegmentedButtonDefaults.itemShape(index = index, count = ThemeMode.entries.size),
                             label = {
-                                Text(
+                                FittedLabel(
                                     stringResource(
                                         when (mode) {
                                             ThemeMode.LIGHT -> R.string.theme_light
@@ -165,28 +161,7 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
             }
 
             SettingsCard(title = stringResource(R.string.language_region_section)) {
-                Column(modifier = Modifier.selectableGroup()) {
-                    AppLanguage.entries.forEach { lang ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .selectable(
-                                    selected = lang == language,
-                                    role = Role.RadioButton,
-                                    onClick = { if (lang != language) lang.apply() }
-                                )
-                                .padding(vertical = Dimens.spaceXs),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = lang == language, onClick = null)
-                            Spacer(Modifier.width(Dimens.spaceM))
-                            Text(
-                                lang.nativeName ?: stringResource(R.string.language_system),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                        }
-                    }
-                }
+                LanguagePicker(selected = language, onSelect = AppLanguage::apply)
                 Hint(stringResource(R.string.number_format_note))
             }
 

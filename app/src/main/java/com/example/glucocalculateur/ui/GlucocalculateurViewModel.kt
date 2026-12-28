@@ -3,6 +3,7 @@ package com.example.glucocalculateur.ui
 import android.app.Application
 import android.content.Context
 import android.net.Uri
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -186,7 +187,7 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
     }
 
     fun importMealsCsv(uri: Uri) = import(uri) { text ->
-        val parsed = CsvCodec.parseMeals(text, FileDates.isMonthFirst(Locale.getDefault()))
+        val parsed = CsvCodec.parseMeals(text, FileDates.isMonthFirst(appLocale()))
         repository.importMeals(parsed.rows).let { it.copy(issues = parsed.issues + it.issues) }
     }
 
@@ -276,7 +277,12 @@ class GlucoCalculateurViewModel(application: Application) : AndroidViewModel(app
         }
     }
 
-    private fun string(id: Int): String = getApplication<Application>().getString(id)
+    /** Avant Android 13, le contexte de l'application garde la langue du téléphone et non celle choisie dans l'app. */
+    private fun localizedContext(): Context = ContextCompat.getContextForLanguage(getApplication())
 
-    private fun decimalSeparator(): Char = DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator
+    private fun string(id: Int): String = localizedContext().getString(id)
+
+    private fun appLocale(): Locale = localizedContext().resources.configuration.locales[0]
+
+    private fun decimalSeparator(): Char = DecimalFormatSymbols.getInstance(appLocale()).decimalSeparator
 }
