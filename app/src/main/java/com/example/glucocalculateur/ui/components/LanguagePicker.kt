@@ -34,7 +34,6 @@ fun LanguagePicker(selected: AppLanguage, onSelect: (AppLanguage) -> Unit, modif
             value = selected.displayName(),
             onValueChange = {},
             readOnly = true,
-            singleLine = true,
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
             modifier = Modifier

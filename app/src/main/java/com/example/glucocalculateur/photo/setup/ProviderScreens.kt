@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.example.glucocalculateur.ui.components.WrappingRow
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.photo.AiProvider
 import com.example.glucocalculateur.ui.currentLocale
@@ -106,11 +107,7 @@ private fun ProviderCard(provider: AiProvider, onPick: (AiProvider) -> Unit) {
                 Text(stringResource(provider.privacy), style = MaterialTheme.typography.bodyMedium)
                 provider.privacyUrl?.let { OpenPageButton(it, stringResource(R.string.ai_privacy_policy)) }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            WrappingRow(horizontalArrangement = Arrangement.SpaceBetween) {
                 val more = stringResource(if (expanded) R.string.ai_less else R.string.ai_more)
                 val choose = stringResource(R.string.ai_choose)
                 // Le nom du service est ajouté pour TalkBack : tous les boutons ont le même texte.

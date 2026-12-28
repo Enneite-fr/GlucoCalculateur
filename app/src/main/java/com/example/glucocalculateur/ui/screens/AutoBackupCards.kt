@@ -51,6 +51,8 @@ import com.example.glucocalculateur.data.backup.BackupFrequency
 import com.example.glucocalculateur.data.backup.BackupWriter
 import com.example.glucocalculateur.domain.DateUtils
 import com.example.glucocalculateur.ui.GlucoCalculateurViewModel
+import com.example.glucocalculateur.ui.components.ButtonPair
+import com.example.glucocalculateur.ui.components.FittedLabel
 import com.example.glucocalculateur.ui.rememberDateFormats
 import com.example.glucocalculateur.ui.theme.Dimens
 
@@ -150,16 +152,14 @@ fun FolderBackupCard(
             }
             if (state.enabled) FrequencyPicker(state.frequency, onFrequencyChange)
             BackupStatus(state)
-            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
+            ButtonPair {
                 OutlinedButton(
                     onClick = onBackupNow,
                     enabled = !running,
-                    modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(Dimens.spaceM)
                 ) { Text(stringResource(R.string.backup_now), textAlign = TextAlign.Center) }
                 OutlinedButton(
                     onClick = onRestore,
-                    modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(Dimens.spaceM)
                 ) { Text(stringResource(R.string.restore_btn), textAlign = TextAlign.Center) }
             }
@@ -177,7 +177,7 @@ private fun FrequencyPicker(selected: BackupFrequency, onChange: (BackupFrequenc
                 onClick = { if (selected != frequency) onChange(frequency) },
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = BackupFrequency.entries.size),
                 label = {
-                    Text(
+                    FittedLabel(
                         stringResource(
                             when (frequency) {
                                 BackupFrequency.DAILY -> R.string.backup_daily

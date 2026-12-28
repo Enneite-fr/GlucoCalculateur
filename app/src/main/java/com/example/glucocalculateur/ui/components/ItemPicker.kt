@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.MealItemDraft
@@ -105,7 +106,7 @@ fun ItemPicker(
             TopAppBar(
                 title = {
                     Column {
-                        Text(title)
+                        Text(title, maxLines = if (addedCount > 0) 1 else 2, overflow = TextOverflow.Ellipsis)
                         if (addedCount > 0) {
                             Text(
                                 pluralStringResource(R.plurals.items_added, addedCount, addedCount),

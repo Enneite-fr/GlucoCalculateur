@@ -55,6 +55,7 @@ import com.example.glucocalculateur.photo.setup.SetupGoal
 import com.example.glucocalculateur.ui.AppLanguage
 import com.example.glucocalculateur.ui.GlucoCalculateurViewModel
 import com.example.glucocalculateur.ui.ThemeMode
+import com.example.glucocalculateur.ui.components.FittedLabel
 import com.example.glucocalculateur.ui.components.ImportExportRow
 import com.example.glucocalculateur.ui.components.LanguagePicker
 import com.example.glucocalculateur.ui.theme.Dimens
@@ -144,7 +145,7 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                             onClick = { viewModel.setThemeMode(mode) },
                             shape = SegmentedButtonDefaults.itemShape(index = index, count = ThemeMode.entries.size),
                             label = {
-                                Text(
+                                FittedLabel(
                                     stringResource(
                                         when (mode) {
                                             ThemeMode.LIGHT -> R.string.theme_light

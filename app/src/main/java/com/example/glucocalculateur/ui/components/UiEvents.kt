@@ -6,7 +6,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -110,6 +112,16 @@ fun UiEventsEffect(
         }
     }
 }
+
+/** Un bouton au texte long passe sous le message, pour ne pas le réduire à une colonne étroite. */
+@Composable
+fun AppSnackbarHost(hostState: SnackbarHostState, modifier: Modifier = Modifier) {
+    SnackbarHost(hostState, modifier) { data ->
+        Snackbar(data, actionOnNewLine = data.visuals.actionLabel.orEmpty().length > MAX_INLINE_ACTION_LENGTH)
+    }
+}
+
+private const val MAX_INLINE_ACTION_LENGTH = 10
 
 /** Détail des éléments ignorés lors d'un import. */
 @Composable

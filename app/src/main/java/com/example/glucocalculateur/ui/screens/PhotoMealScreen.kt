@@ -76,6 +76,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.glucocalculateur.ui.components.ButtonPair
+import com.example.glucocalculateur.ui.components.WrappingRow
 import com.example.glucocalculateur.R
 import com.example.glucocalculateur.data.FoodEntity
 import com.example.glucocalculateur.data.FoodNames
@@ -558,7 +560,7 @@ private fun CaptureSection(connectedTo: ConnectedAi?, analyzing: Boolean, onConn
             Button(onClick = onConnect) { Text(stringResource(R.string.photo_connect)) }
             return@Column
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.spaceS)) {
+        ButtonPair {
             OutlinedButton(
                 enabled = !analyzing,
                 onClick = {
@@ -569,7 +571,7 @@ private fun CaptureSection(connectedTo: ConnectedAi?, analyzing: Boolean, onConn
                         true
                     }
                 },
-                modifier = Modifier.weight(1f)
+                contentPadding = PaddingValues(Dimens.spaceM)
             ) {
                 Icon(Icons.Outlined.PhotoCamera, contentDescription = null)
                 Spacer(Modifier.width(Dimens.spaceS))
@@ -580,7 +582,7 @@ private fun CaptureSection(connectedTo: ConnectedAi?, analyzing: Boolean, onConn
                 onClick = {
                     gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 },
-                modifier = Modifier.weight(1f)
+                contentPadding = PaddingValues(Dimens.spaceM)
             ) {
                 Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
                 Spacer(Modifier.width(Dimens.spaceS))
@@ -704,7 +706,7 @@ private fun PlateLineCard(
                     color = if (line.source is PlateSource.New) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.error
                 )
             }
-            Row {
+            WrappingRow(horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = onWeigh) {
                     Text(
                         when {
@@ -714,12 +716,13 @@ private fun PlateLineCard(
                         }
                     )
                 }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = onPick) {
-                    Text(stringResource(if (line.source == null) R.string.photo_pick else R.string.photo_change))
-                }
-                if (line.source == null) {
-                    TextButton(onClick = onCreate) { Text(stringResource(R.string.photo_create)) }
+                Row {
+                    TextButton(onClick = onPick) {
+                        Text(stringResource(if (line.source == null) R.string.photo_pick else R.string.photo_change))
+                    }
+                    if (line.source == null) {
+                        TextButton(onClick = onCreate) { Text(stringResource(R.string.photo_create)) }
+                    }
                 }
             }
         }
