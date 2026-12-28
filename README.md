@@ -51,7 +51,7 @@ L'app demande votre accord avant le premier envoi à chaque service. La photo et
 
 ### Réglages
 
-Dans les paramètres, vous pouvez choisir le thème clair ou sombre et la langue : français, anglais, allemand, espagnol, italien ou néerlandais. Le pays choisi fixe le séparateur décimal et le format des dates et des heures. Les noms des aliments fournis restent en français.
+Dans les paramètres, vous pouvez choisir le thème clair ou sombre et la langue : français, allemand, anglais, danois, espagnol, finnois, italien, néerlandais, norvégien, polonais, portugais (Portugal ou Brésil) ou suédois. Le pays choisi fixe le séparateur décimal et le format des dates et des heures. Les noms des aliments fournis restent en français.
 
 ### Installation
 
@@ -173,7 +173,7 @@ The app asks for your consent before the first upload to each service. The photo
 
 ### Settings
 
-In the settings, you can choose a light or dark theme and the language: French, English, German, Spanish, Italian or Dutch. The country you choose sets the decimal separator and the date and time formats. The names of the included foods remain in French.
+In the settings, you can choose a light or dark theme and the language: French, Danish, Dutch, English, Finnish, German, Italian, Norwegian, Polish, Portuguese (Portugal or Brazil), Spanish or Swedish. The country you choose sets the decimal separator and the date and time formats. The names of the included foods remain in French.
 
 ### Installation
 

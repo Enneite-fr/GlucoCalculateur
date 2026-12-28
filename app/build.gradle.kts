@@ -48,8 +48,8 @@ android {
         minSdk = 28
         targetSdk = 36
         // À chaque publication : augmenter versionCode de 1 et ajuster versionName.
-        versionCode = 12
-        versionName = "1.6.0"
+        versionCode = 13
+        versionName = "1.7.0"
 
         // Services en attente de confirmation et emplacements des captures : voir gradle.properties.
         listOf("OVH_SANS_CLE" to "ovhSansCle", "LUMO" to "lumo", "EMPLACEMENTS_CAPTURES" to "emplacementsCaptures")

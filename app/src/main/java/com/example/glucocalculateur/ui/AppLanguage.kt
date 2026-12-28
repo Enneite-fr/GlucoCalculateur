@@ -16,6 +16,7 @@ import java.util.Locale
  */
 enum class AppLanguage(val tag: String, val nativeName: String?) {
     SYSTEM("", null),
+    DANISH_DK("da-DK", "Dansk (Danmark)"),
     GERMAN_DE("de-DE", "Deutsch (Deutschland)"),
     GERMAN_AT("de-AT", "Deutsch (Österreich)"),
     GERMAN_CH("de-CH", "Deutsch (Schweiz)"),
@@ -29,7 +30,13 @@ enum class AppLanguage(val tag: String, val nativeName: String?) {
     ITALIAN_IT("it-IT", "Italiano (Italia)"),
     ITALIAN_CH("it-CH", "Italiano (Svizzera)"),
     DUTCH_NL("nl-NL", "Nederlands (Nederland)"),
-    DUTCH_BE("nl-BE", "Nederlands (België)");
+    DUTCH_BE("nl-BE", "Nederlands (België)"),
+    NORWEGIAN_NO("nb-NO", "Norsk bokmål (Norge)"),
+    POLISH_PL("pl-PL", "Polski (Polska)"),
+    PORTUGUESE_PT("pt-PT", "Português (Portugal)"),
+    PORTUGUESE_BR("pt-BR", "Português (Brasil)"),
+    FINNISH_FI("fi-FI", "Suomi (Suomi)"),
+    SWEDISH_SE("sv-SE", "Svenska (Sverige)");
 
     fun apply() {
         AppCompatDelegate.setApplicationLocales(
