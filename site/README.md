@@ -21,6 +21,11 @@ Page statique servie sur <https://glucocalculateur.enneite.fr>. Ni compilation, 
 La configuration écoute en HTTP sur le port 80. Le HTTPS est à gérer par votre reverse proxy, ou à ajouter dans ce
 fichier avec votre certificat.
 
+## Ouvrir le lien Google Play
+
+L'app est en test fermé : la page annonce « Bientôt sur Google Play ». Quand la fiche sera publique, cherchez
+`Google Play :` dans `public/index.html`. Les deux commentaires contiennent les lignes à mettre à la place.
+
 ## Modifier la page
 
 Les textes sont dans `public/index.html`. Les captures viennent de `docs/captures/`, réduites à 540 px de large et

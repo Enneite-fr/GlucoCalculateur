@@ -31,7 +31,7 @@ section,footer,.accueil{padding-inline:max(5vw,18px)}
 section{padding-block:clamp(52px,7vw,96px)}
 
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:.6em 1.5em;border:2px solid currentColor;border-radius:99px;font-weight:650;text-decoration:none}
-.bouton svg{width:1.1em;height:1.1em}
+.bientot{display:inline-flex;align-items:center;min-height:52px;padding-inline:.4em;font-weight:600;color:var(--lavande)}
 .bouton.plein{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
 .bouton:hover{text-decoration:underline}
 .tel{border:7px solid var(--cadre);border-radius:34px;background:var(--cadre)}
@@ -100,7 +100,8 @@ dd{margin-top:6px;color:var(--doux)}
 .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:32px}
 .choix>div{display:flex;flex-direction:column;align-items:flex-start}
 .choix p{margin:6px 0 20px;color:#ece5fb}
-.choix .bouton{margin-top:auto}
+.choix .bouton,.choix .bientot{margin-top:auto}
+.choix .bientot{padding-inline:0}
 .fixe{white-space:nowrap}
 .avis{margin-top:48px;padding-top:24px;border-top:1px solid #8b78b0;max-width:none;color:#ece5fb}
 footer{background:#2f2248;color:#ddd2f2;padding-block:28px;font-size:.95rem}
