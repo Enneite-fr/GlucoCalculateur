@@ -1,0 +1,133 @@
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* Couleurs de l'icône de l'app : violet #57427f et lavande #d9ccf5. */
+:root{
+  color-scheme:light dark;
+  --violet:#57427f;
+  --lavande:#d9ccf5;
+  --fond:light-dark(#fff,#17131f);
+  --texte:light-dark(#1f1830,#f0ebfa);
+  --doux:light-dark(#574f68,#bdb3cf);
+  --teinte:light-dark(#d9ccf5,#2c2340);
+  --accent:light-dark(#57427f,#d9ccf5);
+  --sur-accent:light-dark(#fff,#2a1d47);
+  --cadre:light-dark(#1b1527,#4a4060);
+  --trait:light-dark(#ddd5ec,#3b3150);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.6vw,3.25rem);font-weight:750}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:720}
+h3,dt{font-size:1.2rem;font-weight:680;line-height:1.3}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.cadre,.accueil>*{max-width:1160px;margin-inline:auto}
+section,footer,.accueil{padding-inline:max(5vw,18px)}
+section{padding-block:clamp(52px,7vw,96px)}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:.6em 1.5em;border:2px solid currentColor;border-radius:99px;font-weight:650;text-decoration:none}
+.bientot{display:inline-flex;align-items:center;min-height:52px;padding-inline:.4em;font-weight:600;color:var(--lavande)}
+.bouton.plein{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
+.bouton:hover{text-decoration:underline}
+.tel{border:7px solid var(--cadre);border-radius:34px;background:var(--cadre)}
+
+/* Accueil */
+.accueil{background:var(--violet);color:#fff;overflow:hidden}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:16px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.marque{gap:.55em;font-weight:700;font-size:1.1rem}
+.marque svg{height:30px;color:var(--lavande)}
+.liens{display:flex;gap:26px;font-size:1rem}
+.ouverture{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.propos{padding-block:40px 56px}
+.propos p{margin-top:20px;font-size:1.15rem;color:#ece5fb;max-width:32em}
+.boutons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.accueil .plein{background:#fff;border-color:#fff;color:#3c2a61}
+.propos .mention{font-size:1rem}
+.telephones{display:grid;grid-template-columns:1fr 1fr;gap:20px;height:560px;align-items:start}
+.telephones .tel:first-child{margin-top:28px}
+.telephones .tel:last-child{margin-top:110px}
+
+/* Exemple de calcul */
+.exemple .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:center}
+.exemple h2+p{margin-top:18px;color:var(--doux);font-size:1.1rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.3rem;font-weight:650}
+.total strong{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:780;letter-spacing:-.03em;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.assiette li{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin-top:18px}
+.assiette small{color:var(--doux);font-size:.95rem;margin-left:.35em;white-space:nowrap}
+.assiette b{font-variant-numeric:tabular-nums}
+.assiette i{grid-column:1/-1;height:14px;border-radius:7px;background:var(--accent)}
+.p1{width:80.5%}.p2{width:16.8%}.p3{width:2.7%}
+
+/* Les trois onglets */
+.fonctions{padding-top:0;padding-bottom:0}
+.fonctions h2{max-width:20em}
+.onglets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin-top:36px}
+.onglets h3{font-size:1.5rem}
+.onglets article>p{margin-top:6px;color:var(--doux)}
+.onglets ul{margin-top:14px}
+.onglets li{padding-block:10px;border-top:1px solid var(--trait)}
+.vue{height:400px;overflow:hidden}
+.vue .tel{width:min(100%,290px);margin-inline:auto}
+
+/* Photo */
+.photo{background:var(--teinte)}
+.intro{max-width:44em}
+.intro p{margin-top:16px;font-size:1.1rem}
+.photo ol{counter-reset:etape;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}
+.photo li{counter-increment:etape}
+.photo li::before{content:counter(etape);display:grid;place-items:center;width:48px;height:48px;margin-bottom:14px;border-radius:50%;background:var(--accent);color:var(--sur-accent);font-weight:700;font-size:1.25rem}
+.photo li p,.precisions p{margin-top:6px}
+.precisions{display:grid;grid-template-columns:3fr 2fr;gap:28px clamp(24px,5vw,72px);margin-top:44px;padding-top:32px;border-top:2px solid var(--accent)}
+
+/* Données et réglages */
+.chapeau{margin-top:18px;max-width:46em;font-size:1.1rem;color:var(--doux)}
+dl{display:grid;gap:30px clamp(28px,5vw,72px);margin-top:38px}
+dd{margin-top:6px;color:var(--doux)}
+.donnees dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reglages{padding-top:0}
+.reglages dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Télécharger et pied de page */
+.telecharger{background:var(--violet);color:#fff}
+.telecharger .plein{background:#fff;border-color:#fff;color:#3c2a61}
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px);margin-top:32px}
+.choix>div{display:flex;flex-direction:column;align-items:flex-start}
+.choix p{margin:6px 0 20px;color:#ece5fb}
+.choix .bouton,.choix .bientot{margin-top:auto}
+.choix .bientot{padding-inline:0}
+.fixe{white-space:nowrap}
+.avis{margin-top:48px;padding-top:24px;border-top:1px solid #8b78b0;max-width:none;color:#ece5fb}
+footer{background:#2f2248;color:#ddd2f2;padding-block:28px;font-size:.95rem}
+footer .cadre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px}
+footer ul{display:flex;flex-wrap:wrap;gap:0 24px}
+footer li a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:860px){
+  .ouverture,.exemple .cadre,.precisions{grid-template-columns:minmax(0,1fr)}
+  .propos{padding-block:24px 0}
+  .telephones{height:400px;max-width:480px;width:100%;margin-inline:auto}
+  .telephones .tel:last-child{margin-top:80px}
+  .onglets,.photo ol,.reglages dl{grid-template-columns:minmax(0,1fr)}
+  /* Chaque capture suit le texte de son onglet. */
+  .onglets>:nth-child(1){order:1}.onglets>:nth-child(4){order:2}
+  .onglets>:nth-child(2){order:3}.onglets>:nth-child(5){order:4}
+  .onglets>:nth-child(3){order:5}.onglets>:nth-child(6){order:6}
+  .photo li{display:grid;grid-template-columns:48px 1fr;column-gap:18px}
+  .photo li::before{grid-row:1/3}
+  .photo li p{grid-column:2}
+}
+@media(max-width:560px){
+  .liens{display:none}
+  .donnees dl,.choix{grid-template-columns:minmax(0,1fr)}
+  .telephones{height:330px;gap:14px}
+  .tel{border-width:5px;border-radius:24px}
+  .boutons .bouton{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

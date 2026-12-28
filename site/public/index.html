@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlucoCalculateur</title>
+<meta name="description" content="Application Android gratuite qui calcule les glucides de vos repas à partir du poids des aliments. Sans compte, sans publicité, vos données restent sur votre téléphone.">
+<meta name="theme-color" content="#57427f">
+<link rel="canonical" href="https://glucocalculateur.enneite.fr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://glucocalculateur.enneite.fr/">
+<meta property="og:title" content="GlucoCalculateur">
+<meta property="og:description" content="Les glucides de vos repas, calculés à partir du poids. Application Android gratuite, sans compte ni publicité.">
+<meta property="og:image" content="https://glucocalculateur.enneite.fr/images/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="accueil">
+  <nav aria-label="Navigation principale">
+    <a class="marque" href="#contenu">
+      <svg viewBox="31 23 46 61" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M54,25C54,25 33,49 33,61C33,72.6 42.4,82 54,82C65.6,82 75,72.6 75,61C75,49 54,25 54,25ZM53.1,50H54.9V76A0.9,0.9 0 0,1 53.1,76ZM54,39A3,5 0 1,1 54,49A3,5 0 1,1 54,39ZM46.33,48.4A3,5 -35 1,1 52.07,56.6A3,5 -35 1,1 46.33,48.4ZM61.67,48.4A3,5 35 1,1 55.93,56.6A3,5 35 1,1 61.67,48.4ZM46.33,56.9A3,5 -35 1,1 52.07,65.1A3,5 -35 1,1 46.33,56.9ZM61.67,56.9A3,5 35 1,1 55.93,65.1A3,5 35 1,1 61.67,56.9ZM46.33,65.4A3,5 -35 1,1 52.07,73.6A3,5 -35 1,1 46.33,65.4ZM61.67,65.4A3,5 35 1,1 55.93,73.6A3,5 35 1,1 61.67,65.4Z"/></svg>
+      GlucoCalculateur
+    </a>
+    <div class="liens">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#photo">Photo</a>
+      <a href="#donnees">Vos données</a>
+      <a href="#telecharger">Télécharger</a>
+      <a href="https://github.com/Enneite-fr/GlucoCalculateur">GitHub</a>
+    </div>
+  </nav>
+  <div class="ouverture" id="contenu">
+    <div class="propos">
+      <h1>Les glucides de vos repas, calculés à partir du poids</h1>
+      <p>Indiquez ce que vous mangez et en quelle quantité. L’app fait le calcul, affiche le total et garde l’historique de vos repas.</p>
+      <div class="boutons">
+        <a class="bouton plein" href="https://github.com/Enneite-fr/GlucoCalculateur/releases/latest">Télécharger l’app</a>
+        <!-- Google Play : à l'ouverture de la fiche, remplacer la ligne « bientot » par :
+        <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.enneite.glucocalculateur">Google Play</a> -->
+        <span class="bientot">Bientôt sur Google Play</span>
+      </div>
+      <p class="mention">Gratuite, sans publicité et sans compte. À partir d’Android 9.</p>
+    </div>
+    <div class="telephones">
+      <img class="tel" src="images/repas.webp" width="540" height="1130" alt="L’écran des repas : la journée du 24 décembre totalise 124,48 g de glucides, répartis entre petit-déjeuner, déjeuner et collation.">
+      <img class="tel" src="images/repas-composition.webp" width="540" height="1130" alt="La composition d’un déjeuner : riz basmati, courgette et compote, pour 61,34 g de glucides.">
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="exemple">
+  <div class="cadre">
+    <div>
+      <h2>Vous pesez, l’app calcule</h2>
+      <p>Pour chaque aliment, elle multiplie le poids par sa teneur en glucides, puis additionne le tout. Le total change dès que vous ajoutez un aliment ou modifiez un poids.</p>
+    </div>
+    <div class="assiette">
+      <p class="total"><span>Déjeuner</span> <strong>61,34 g</strong></p>
+      <ul>
+        <li><span>Riz basmati cuit <small>150 g</small></span><b>49,35 g</b><i class="p1"></i></li>
+        <li><span>Compote de pommes <small>100 g</small></span><b>10,31 g</b><i class="p2"></i></li>
+        <li><span>Courgette cuite <small>120 g</small></span><b>1,68 g</b><i class="p3"></i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fonctions" id="fonctions">
+  <div class="cadre">
+    <h2>Repas, recettes, aliments : tout tient en trois onglets</h2>
+    <div class="onglets">
+      <article>
+        <h3>Repas</h3>
+        <p>Le total de glucides de chaque repas et de chaque journée.</p>
+        <ul>
+          <li>Ajoutez des aliments et vos recettes, avec leur poids</li>
+          <li>Notez le nom, la date et l’heure du repas</li>
+          <li>Retrouvez un jour passé dans le calendrier</li>
+          <li>Ouvrez un repas pour voir les glucides de chaque aliment</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Recettes</h3>
+        <p>Les glucides de vos plats maison, pour 100 g.</p>
+        <ul>
+          <li>Indiquez les ingrédients et leur poids, l’app s’occupe du reste</li>
+          <li>Dupliquez une recette pour en faire une variante</li>
+          <li>Ajoutez une part à un repas comme un simple aliment</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Aliments</h3>
+        <p>Environ 500 aliments fournis, prêts à l’emploi.</p>
+        <ul>
+          <li>Des valeurs issues de la table Ciqual de l’Anses</li>
+          <li>Modifiez-les et ajoutez vos propres aliments</li>
+          <li>Trouvez vite avec la recherche et le tri par nom ou par glucides</li>
+        </ul>
+      </article>
+      <div class="vue"><img class="tel" loading="lazy" src="images/theme-sombre.webp" width="540" height="1130" alt="Les repas de deux journées, affichés en thème sombre."></div>
+      <div class="vue"><img class="tel" loading="lazy" src="images/recettes.webp" width="540" height="1130" alt="La liste des recettes et le détail des crêpes : 22,58 g de glucides pour 100 g."></div>
+      <div class="vue"><img class="tel" loading="lazy" src="images/aliments.webp" width="540" height="1130" alt="La recherche « riz » dans la liste des aliments."></div>
+    </div>
+  </div>
+</section>
+
+<section class="photo" id="photo">
+  <div class="cadre">
+    <div class="intro">
+      <h2>Une photo pour aller plus vite</h2>
+      <p>Si vous le souhaitez, une intelligence artificielle reconnaît les aliments d’un repas ou d’une recette et propose leur poids. C’est facultatif : l’app fonctionne très bien sans.</p>
+    </div>
+    <ol>
+      <li><h3>Photographiez</h3><p>Prenez l’assiette en photo ou choisissez une image. Vous pouvez ajouter quelques mots, comme « riz complet, 150 g ».</p></li>
+      <li><h3>Vérifiez</h3><p>Corrigez les aliments et les poids proposés, ajoutez un oubli, créez un aliment qui manque.</p></li>
+      <li><h3>Enregistrez</h3><p>L’app calcule les glucides et les ajoute au repas. L’assiette peut aussi devenir une recette.</p></li>
+    </ol>
+    <div class="precisions">
+      <div>
+        <h3>Vous choisissez l’IA</h3>
+        <p>L’app n’en fournit pas : elle vous guide pas à pas pour connecter un service, dont plusieurs en Europe comme Mistral AI, Berget AI, Infomaniak ou Lumo. La plupart sont payants ou offrent un essai limité. Sur les téléphones compatibles, Gemini Nano analyse la photo gratuitement, sans qu’elle quitte l’appareil ; Google reçoit seulement des informations techniques d’utilisation.</p>
+      </div>
+      <div>
+        <h3>L’IA peut se tromper</h3>
+        <p>Surtout sur les poids, et elle ne voit pas une sauce ou du sucre cachés. Vérifiez chaque ligne et pesez vos aliments chaque fois que possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="donnees" id="donnees">
+  <div class="cadre">
+    <h2>Vos données restent sur votre téléphone</h2>
+    <p class="chapeau">Pas de compte à créer, pas de publicité, pas de suivi. Internet ne sert qu’à l’analyse de photos, si vous l’activez : l’app demande votre accord avant le premier envoi à chaque service, et retire le lieu et la date de la photo.</p>
+    <dl>
+      <div><dt>Sauvegarde Android</dt><dd>Si elle est activée sur votre téléphone, vous retrouvez tout en changeant d’appareil ou en réinstallant l’app.</dd></div>
+      <div><dt>Sauvegarde automatique</dt><dd>Chaque jour ou chaque semaine, dans le dossier de votre choix. Les 10 dernières sont gardées et se restaurent sans effacer vos données actuelles.</dd></div>
+      <div><dt>Un seul fichier pour tout</dt><dd>Exportez aliments, recettes et repas ensemble, puis importez-les où vous voulez.</dd></div>
+      <div><dt>Compatible avec un tableur</dt><dd>Exportez, modifiez et importez vos listes d’aliments, de recettes et de repas.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="reglages">
+  <div class="cadre">
+    <h2>À votre façon</h2>
+    <dl>
+      <div><dt>12 langues</dt><dd>Français, allemand, anglais, danois, espagnol, finnois, italien, néerlandais, norvégien, polonais, portugais et suédois. Les noms des aliments fournis restent en français.</dd></div>
+      <div><dt>Les formats de votre pays</dt><dd>Les nombres, les dates et les heures s’écrivent comme chez vous.</dd></div>
+      <div><dt>Clair ou sombre</dt><dd>Choisissez le thème ou laissez-le suivre celui du téléphone. À partir d’Android 12, l’app reprend aussi vos couleurs.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="telecharger" id="telecharger">
+  <div class="cadre">
+    <h2>Télécharger GlucoCalculateur</h2>
+    <div class="choix">
+      <div>
+        <h3>Depuis GitHub</h3>
+        <p>Ouvrez cette page sur votre téléphone, téléchargez le fichier <span class="fixe">« .apk »</span> de la dernière version, puis ouvrez-le. Autorisez l’installation si Android le demande.</p>
+        <a class="bouton plein" href="https://github.com/Enneite-fr/GlucoCalculateur/releases/latest">Voir la dernière version</a>
+      </div>
+      <div>
+        <h3>Sur Google Play</h3>
+        <!-- Google Play : à l'ouverture de la fiche, remplacer les deux lignes suivantes par :
+        <p>Le plus simple : l’app s’installe et se met à jour toute seule.</p>
+        <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.enneite.glucocalculateur">Ouvrir Google Play</a> -->
+        <p>L’app y est en cours de test. Elle sera bientôt ouverte à tous.</p>
+        <span class="bientot">Bientôt disponible</span>
+      </div>
+    </div>
+    <p class="avis"><strong>À savoir.</strong> GlucoCalculateur est une aide au calcul, pas un dispositif médical. Elle ne donne ni diagnostic ni conseil médical. Vérifiez les valeurs des aliments que vous utilisez et suivez les recommandations de votre équipe soignante.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cadre">
+    <p>Une application libre et gratuite, réalisée avec l’aide d’IA.<br>Aliments fournis : Anses, <a href="https://ciqual.anses.fr/">table Ciqual</a>, <a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2.0">Licence Ouverte</a>.</p>
+    <ul>
+      <li><a href="https://github.com/Enneite-fr/GlucoCalculateur">Code source</a></li>
+      <li><a href="https://github.com/Enneite-fr/GlucoCalculateur/blob/master/PRIVACY.md">Confidentialité</a></li>
+      <li><a href="https://github.com/Enneite-fr/GlucoCalculateur/issues">Signaler un problème</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
