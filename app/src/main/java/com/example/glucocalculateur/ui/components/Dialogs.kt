@@ -1,9 +1,11 @@
 package com.example.glucocalculateur.ui.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -42,6 +44,7 @@ import com.example.glucocalculateur.ui.Formatter
 import com.example.glucocalculateur.ui.currentLocale
 import com.example.glucocalculateur.ui.formatCarbs
 import com.example.glucocalculateur.ui.formatNumber
+import com.example.glucocalculateur.ui.rememberDateFormats
 import com.example.glucocalculateur.ui.theme.Dimens
 import com.example.glucocalculateur.ui.theme.carbColor
 import java.time.LocalDate
@@ -191,6 +194,7 @@ fun AppDatePickerDialog(
     onConfirm: (LocalDate) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val formats = rememberDateFormats()
     val state = rememberDatePickerState(initialSelectedDateMillis = DateUtils.dateToPickerMillis(initialDate))
     DatePickerDialog(
         onDismissRequest = onDismiss,
@@ -204,6 +208,13 @@ fun AppDatePickerDialog(
         // Avec une grande police, le calendrier défile et laisse les boutons visibles.
         DatePicker(
             state = state,
+            // Le titre d'origine est coupé quand la date est longue, comme « 28 de dez. de 2026 ».
+            headline = {
+                Box(Modifier.padding(start = Dimens.spaceXl, end = Dimens.spaceM, bottom = Dimens.spaceM)) {
+                    val selected = state.selectedDateMillis?.let(DateUtils::pickerMillisToDate) ?: initialDate
+                    FittedLabel(formats.mediumDate(selected))
+                }
+            },
             modifier = Modifier
                 .weight(1f, fill = false)
                 .verticalScroll(rememberScrollState())

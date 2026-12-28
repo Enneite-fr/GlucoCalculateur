@@ -113,15 +113,21 @@ fun UiEventsEffect(
     }
 }
 
-/** Un bouton au texte long passe sous le message, pour ne pas le réduire à une colonne étroite. */
+/** Avec un texte long, le bouton passe sous le message, pour ne pas le réduire à une colonne étroite. */
 @Composable
 fun AppSnackbarHost(hostState: SnackbarHostState, modifier: Modifier = Modifier) {
     SnackbarHost(hostState, modifier) { data ->
-        Snackbar(data, actionOnNewLine = data.visuals.actionLabel.orEmpty().length > MAX_INLINE_ACTION_LENGTH)
+        val visuals = data.visuals
+        Snackbar(
+            data,
+            actionOnNewLine = visuals.actionLabel.orEmpty().length > MAX_INLINE_ACTION_LENGTH ||
+                visuals.message.length > MAX_INLINE_MESSAGE_LENGTH
+        )
     }
 }
 
 private const val MAX_INLINE_ACTION_LENGTH = 10
+private const val MAX_INLINE_MESSAGE_LENGTH = 40
 
 /** Détail des éléments ignorés lors d'un import. */
 @Composable

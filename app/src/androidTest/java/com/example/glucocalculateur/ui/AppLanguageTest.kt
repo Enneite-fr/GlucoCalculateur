@@ -64,12 +64,33 @@ class AppLanguageTest {
         assertEquals("Comidas", AppLanguage.SPANISH_ES.text(R.string.tab_meals))
         assertEquals("Pasti", AppLanguage.ITALIAN_CH.text(R.string.tab_meals))
         assertEquals("Maaltijden", AppLanguage.DUTCH_BE.text(R.string.tab_meals))
+        assertEquals("Måltider", AppLanguage.DANISH_DK.text(R.string.tab_meals))
+        assertEquals("Oppskrifter", AppLanguage.NORWEGIAN_NO.text(R.string.tab_recipes))
+        assertEquals("Recept", AppLanguage.SWEDISH_SE.text(R.string.tab_recipes))
+        assertEquals("Ateriat", AppLanguage.FINNISH_FI.text(R.string.tab_meals))
+        assertEquals("Posiłki", AppLanguage.POLISH_PL.text(R.string.tab_meals))
 
         assertEquals("Schließen", AppLanguage.GERMAN_DE.text(R.string.close))
         assertEquals("Schliessen", AppLanguage.GERMAN_CH.text(R.string.close))
         assertEquals("Analyze a photo", AppLanguage.ENGLISH_US.text(R.string.photo_analyze))
         assertEquals("Analyse a photo", AppLanguage.ENGLISH_GB.text(R.string.photo_analyze))
         assertEquals("Analyse a photo", AppLanguage.ENGLISH_IE.text(R.string.photo_analyze))
+        assertEquals("Guardar", AppLanguage.PORTUGUESE_PT.text(R.string.save_btn))
+        assertEquals("Salvar", AppLanguage.PORTUGUESE_BR.text(R.string.save_btn))
+    }
+
+    /** Le polonais accorde le nom selon le nombre : 1, puis 2 à 4, puis 5 et plus. */
+    @Test
+    fun polishPluralsFollowTheCount() {
+        val configuration = Configuration(context.resources.configuration)
+            .apply { setLocale(AppLanguage.POLISH_PL.locale()) }
+        val resources = context.createConfigurationContext(configuration).resources
+        fun count(n: Int) = resources.getQuantityString(R.plurals.ingredients_count, n, n)
+
+        assertEquals("1 składnik", count(1))
+        assertEquals("3 składniki", count(3))
+        assertEquals("5 składników", count(5))
+        assertEquals("22 składniki", count(22))
     }
 
     /** Les réglages d'Android doivent proposer les mêmes langues que l'application. */
