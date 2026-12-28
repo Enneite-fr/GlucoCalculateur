@@ -1,5 +1,6 @@
 package com.example.glucocalculateur.ui.screens
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -68,6 +69,11 @@ private const val GITHUB_URL = "https://github.com/Enneite-fr/GlucoCalculateur"
 
 /** Politique de confidentialité publique : la même adresse est à déclarer dans Play Console. */
 private const val PRIVACY_URL = "$GITHUB_URL/blob/master/PRIVACY.md"
+
+/** Formulaire de signalement : `.github/ISSUE_TEMPLATE/bug.md`. */
+private const val ISSUE_URL = "$GITHUB_URL/issues/new?template=bug.md"
+private const val PLAY_STORE_PACKAGE = "com.android.vending"
+private const val PLAY_STORE_URL = "https://play.google.com/store/apps/details?id="
 
 /** Source des aliments fournis : sa mention est exigée par la Licence Ouverte. */
 private const val CIQUAL_URL = "https://ciqual.anses.fr/"
@@ -231,6 +237,8 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
                 Hint(stringResource(R.string.export_json_subtitle))
             }
 
+            ReportCard()
+
             LegalCard()
 
             CreditsCard()
@@ -239,6 +247,33 @@ fun SettingsScreen(viewModel: GlucoCalculateurViewModel, onBack: () -> Unit) {
 
     if (connectingAi) photoAnalyzer.ConnectionScreen(SetupGoal.CONNECT) { connectingAi = false }
 }
+
+/** Le Play Store n'accepte un commentaire que des personnes qui y ont installé l'application : le bouton leur est réservé. */
+@Composable
+private fun ReportCard() {
+    val context = LocalContext.current
+    val fromPlayStore = remember { installerOf(context) == PLAY_STORE_PACKAGE }
+    SettingsCard(title = stringResource(R.string.report_section)) {
+        Text(
+            stringResource(if (fromPlayStore) R.string.report_text_play else R.string.report_text),
+            style = MaterialTheme.typography.bodyMedium
+        )
+        LinkButton(label = stringResource(R.string.report_github), url = ISSUE_URL)
+        if (fromPlayStore) {
+            LinkButton(label = stringResource(R.string.report_play), url = PLAY_STORE_URL + context.packageName)
+        }
+        Hint(stringResource(R.string.report_public_hint))
+    }
+}
+
+private fun installerOf(context: Context): String? = runCatching {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+    } else {
+        @Suppress("DEPRECATION")
+        context.packageManager.getInstallerPackageName(context.packageName)
+    }
+}.getOrNull()
 
 /** Avertissement médical et politique de confidentialité, exigés dans l'application par Google Play. */
 @Composable

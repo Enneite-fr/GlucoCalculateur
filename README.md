@@ -43,7 +43,7 @@ L'app ne fournit pas d'IA : vous connectez la vôtre.
    - **hors Europe**, dans les réglages avancés : Google Gemini, OpenAI et Claude.
 3. Collez votre clé : l'app la teste aussitôt. Gemini Nano n'en demande pas.
 
-Mistral AI propose un accès gratuit sans carte bancaire. Les autres services sont payants ou offrent un essai limité, et un abonnement comme ChatGPT Plus ou Claude Pro ne suffit pas.
+Ces services sont payants ou offrent un essai limité, sauf Gemini Nano, et un abonnement comme ChatGPT Plus ou Claude Pro ne suffit pas.
 
 L'app demande votre accord avant le premier envoi à chaque service. La photo et la description lui parviennent directement, sans le lieu ni la date de la photo. La clé est chiffrée sur le téléphone et exclue de toutes les sauvegardes. Avec Gemini Nano, la photo reste sur le téléphone, mais Google reçoit des mesures techniques d'utilisation.
 
@@ -165,7 +165,7 @@ The app does not include an AI: you connect your own.
    - **outside Europe**, in the advanced settings: Google Gemini, OpenAI and Claude.
 3. Paste your key: the app tests it right away. Gemini Nano does not need one.
 
-Mistral AI has free access without a bank card. The other services charge or offer a limited trial, and a subscription such as ChatGPT Plus or Claude Pro is not enough.
+These services charge or offer a limited trial, except Gemini Nano, and a subscription such as ChatGPT Plus or Claude Pro is not enough.
 
 The app asks for your consent before the first upload to each service. The photo and description go to it directly, without the photo's location or date. The key is encrypted on the phone and excluded from every backup. With Gemini Nano, the photo stays on the phone, but Google receives technical usage measurements.
 
