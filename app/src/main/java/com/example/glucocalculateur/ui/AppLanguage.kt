@@ -9,12 +9,27 @@ import java.util.Locale
 /**
  * Langue de l'application, appliquée par AppCompat (`setApplicationLocales`) : Android recrée
  * l'activité et conserve le choix (`autoStoreLocales`), sans manipulation manuelle de la configuration.
+ *
+ * Le pays fixe le séparateur décimal et le format des dates et des heures : « 10,5 » en Allemagne, « 10.5 »
+ * en Suisse alémanique. Toute langue ajoutée ici doit l'être aussi dans `res/xml/locales_config.xml`.
+ * La première entrée d'une langue sert de repli pour ses autres pays.
  */
 enum class AppLanguage(val tag: String, val nativeName: String?) {
     SYSTEM("", null),
-    FRENCH_FR("fr-FR", "Français (France)"),
+    GERMAN_DE("de-DE", "Deutsch (Deutschland)"),
+    GERMAN_AT("de-AT", "Deutsch (Österreich)"),
+    GERMAN_CH("de-CH", "Deutsch (Schweiz)"),
     ENGLISH_US("en-US", "English (United States)"),
-    ENGLISH_GB("en-GB", "English (United Kingdom)");
+    ENGLISH_GB("en-GB", "English (United Kingdom)"),
+    ENGLISH_IE("en-IE", "English (Ireland)"),
+    SPANISH_ES("es-ES", "Español (España)"),
+    FRENCH_FR("fr-FR", "Français (France)"),
+    FRENCH_BE("fr-BE", "Français (Belgique)"),
+    FRENCH_CH("fr-CH", "Français (Suisse)"),
+    ITALIAN_IT("it-IT", "Italiano (Italia)"),
+    ITALIAN_CH("it-CH", "Italiano (Svizzera)"),
+    DUTCH_NL("nl-NL", "Nederlands (Nederland)"),
+    DUTCH_BE("nl-BE", "Nederlands (België)");
 
     fun apply() {
         AppCompatDelegate.setApplicationLocales(

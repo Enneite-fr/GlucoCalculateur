@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seulement les textes qui contiennent un ß en Allemagne : la Suisse écrit ss. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="Typos">
+    <string name="close">Schliessen</string>
+    <string name="error_positive">Muss grösser als 0 sein</string>
+    <string name="ai_privacy_claude">Anthropic gibt an, über die API gesendete Daten standardmässig nicht zum Training zu verwenden.</string>
+    <string name="ai_group_outside_europe">Ausserhalb Europas</string>
+</resources>

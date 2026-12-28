@@ -95,6 +95,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
+    bundle {
+        // Google Play ne livrerait sinon que les langues du téléphone, et celle choisie dans l'app pourrait manquer.
+        language {
+            enableSplit = false
+        }
+    }
     buildFeatures {
         compose = true
         buildConfig = true
