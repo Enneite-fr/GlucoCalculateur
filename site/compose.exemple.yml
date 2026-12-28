@@ -1,0 +1,12 @@
+# Exemple d'un nginx partagé entre plusieurs pages, à lancer depuis ce dossier :
+#   docker compose -f compose.exemple.yml up -d
+# Pour ajouter un site : une ligne pour ses fichiers, une ligne pour sa configuration.
+services:
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./public:/usr/share/nginx/glucocalculateur:ro
+      - ./nginx/glucocalculateur.conf:/etc/nginx/conf.d/glucocalculateur.conf:ro
